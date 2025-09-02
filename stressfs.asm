@@ -38,7 +38,7 @@ main(int argc, char *argv[])
   char path[] = "stressfs0";
   24:	66 89 85 e6 fd ff ff 	mov    %ax,-0x21a(%ebp)
   printf(1, "stressfs starting\n");
-  2b:	68 18 08 00 00       	push   $0x818
+  2b:	68 d0 08 00 00       	push   $0x8d0
   30:	6a 01                	push   $0x1
   char path[] = "stressfs0";
   32:	c7 85 de fd ff ff 73 	movl   $0x65727473,-0x222(%ebp)
@@ -73,7 +73,7 @@ main(int argc, char *argv[])
   fd = open(path, O_CREATE | O_RDWR);
   7c:	bb 14 00 00 00       	mov    $0x14,%ebx
   printf(1, "write %d\n", i);
-  81:	68 2b 08 00 00       	push   $0x82b
+  81:	68 e3 08 00 00       	push   $0x8e3
   86:	6a 01                	push   $0x1
   88:	e8 63 04 00 00       	call   4f0 <printf>
   path[8] += i;
@@ -111,7 +111,7 @@ main(int argc, char *argv[])
   printf(1, "read\n");
   d0:	58                   	pop    %eax
   d1:	5a                   	pop    %edx
-  d2:	68 35 08 00 00       	push   $0x835
+  d2:	68 ed 08 00 00       	push   $0x8ed
   d7:	6a 01                	push   $0x1
   d9:	e8 12 04 00 00       	call   4f0 <printf>
 
@@ -684,10 +684,11 @@ SYSCALL(uptime)
  42b:	b8 0e 00 00 00       	mov    $0xe,%eax
  430:	cd 40                	int    $0x40
  432:	c3                   	ret    
- 433:	66 90                	xchg   %ax,%ax
- 435:	66 90                	xchg   %ax,%ax
- 437:	66 90                	xchg   %ax,%ax
- 439:	66 90                	xchg   %ax,%ax
+
+00000433 <pinfo>:
+ 433:	b8 1d 00 00 00       	mov    $0x1d,%eax
+ 438:	cd 40                	int    $0x40
+ 43a:	c3                   	ret    
  43b:	66 90                	xchg   %ax,%ax
  43d:	66 90                	xchg   %ax,%ax
  43f:	90                   	nop
@@ -738,7 +739,7 @@ printint(int fd, int xx, int base, int sgn)
  472:	31 d2                	xor    %edx,%edx
  474:	89 cf                	mov    %ecx,%edi
  476:	f7 75 c4             	divl   -0x3c(%ebp)
- 479:	0f b6 92 9c 08 00 00 	movzbl 0x89c(%edx),%edx
+ 479:	0f b6 92 54 09 00 00 	movzbl 0x954(%edx),%edx
  480:	89 45 c0             	mov    %eax,-0x40(%ebp)
  483:	89 d8                	mov    %ebx,%eax
  485:	8d 5b 01             	lea    0x1(%ebx),%ebx
@@ -871,7 +872,7 @@ printf(int fd, const char *fmt, ...)
  561:	83 e8 63             	sub    $0x63,%eax
  564:	83 f8 15             	cmp    $0x15,%eax
  567:	77 17                	ja     580 <printf+0x90>
- 569:	ff 24 85 44 08 00 00 	jmp    *0x844(,%eax,4)
+ 569:	ff 24 85 fc 08 00 00 	jmp    *0x8fc(,%eax,4)
         putc(fd, c);
       }
       state = 0;
@@ -999,7 +1000,7 @@ printf(int fd, const char *fmt, ...)
  673:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
  677:	90                   	nop
           s = "(null)";
- 678:	ba 3b 08 00 00       	mov    $0x83b,%edx
+ 678:	ba f3 08 00 00       	mov    $0x8f3,%edx
         while(*s != 0){
  67d:	89 5d d4             	mov    %ebx,-0x2c(%ebp)
  680:	b8 28 00 00 00       	mov    $0x28,%eax
@@ -1020,7 +1021,7 @@ free(void *ap)
 
   bp = (Header*)ap - 1;
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
- 691:	a1 54 0b 00 00       	mov    0xb54,%eax
+ 691:	a1 70 0c 00 00       	mov    0xc70,%eax
 {
  696:	89 e5                	mov    %esp,%ebp
  698:	57                   	push   %edi
@@ -1065,7 +1066,7 @@ free(void *ap)
 }
  6d1:	5b                   	pop    %ebx
   freep = p;
- 6d2:	89 15 54 0b 00 00    	mov    %edx,0xb54
+ 6d2:	89 15 70 0c 00 00    	mov    %edx,0xc70
 }
  6d8:	5e                   	pop    %esi
  6d9:	5f                   	pop    %edi
@@ -1097,7 +1098,7 @@ free(void *ap)
     p->s.size += bp->s.size;
  709:	03 43 fc             	add    -0x4(%ebx),%eax
   freep = p;
- 70c:	89 15 54 0b 00 00    	mov    %edx,0xb54
+ 70c:	89 15 70 0c 00 00    	mov    %edx,0xc70
     p->s.size += bp->s.size;
  712:	89 42 04             	mov    %eax,0x4(%edx)
     p->s.ptr = bp->s.ptr;
@@ -1130,7 +1131,7 @@ malloc(uint nbytes)
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
  729:	8b 45 08             	mov    0x8(%ebp),%eax
   if((prevp = freep) == 0){
- 72c:	8b 3d 54 0b 00 00    	mov    0xb54,%edi
+ 72c:	8b 3d 70 0c 00 00    	mov    0xc70,%edi
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
  732:	8d 70 07             	lea    0x7(%eax),%esi
  735:	c1 ee 03             	shr    $0x3,%esi
@@ -1167,7 +1168,7 @@ malloc(uint nbytes)
       return (void*)(p + 1);
     }
     if(p == freep)
- 771:	8b 3d 54 0b 00 00    	mov    0xb54,%edi
+ 771:	8b 3d 70 0c 00 00    	mov    0xc70,%edi
  777:	89 c2                	mov    %eax,%edx
  779:	39 d7                	cmp    %edx,%edi
  77b:	75 eb                	jne    768 <malloc+0x48>
@@ -1187,7 +1188,7 @@ malloc(uint nbytes)
  799:	50                   	push   %eax
  79a:	e8 f1 fe ff ff       	call   690 <free>
   return freep;
- 79f:	8b 15 54 0b 00 00    	mov    0xb54,%edx
+ 79f:	8b 15 70 0c 00 00    	mov    0xc70,%edx
       if((p = morecore(nunits)) == 0)
  7a5:	83 c4 10             	add    $0x10,%esp
  7a8:	85 d2                	test   %edx,%edx
@@ -1219,7 +1220,7 @@ malloc(uint nbytes)
         p->s.size = nunits;
  7cc:	89 70 04             	mov    %esi,0x4(%eax)
       freep = prevp;
- 7cf:	89 15 54 0b 00 00    	mov    %edx,0xb54
+ 7cf:	89 15 70 0c 00 00    	mov    %edx,0xc70
 }
  7d5:	8d 65 f4             	lea    -0xc(%ebp),%esp
       return (void*)(p + 1);
@@ -1231,17 +1232,17 @@ malloc(uint nbytes)
  7de:	5d                   	pop    %ebp
  7df:	c3                   	ret    
     base.s.ptr = freep = prevp = &base;
- 7e0:	c7 05 54 0b 00 00 58 	movl   $0xb58,0xb54
- 7e7:	0b 00 00 
+ 7e0:	c7 05 70 0c 00 00 74 	movl   $0xc74,0xc70
+ 7e7:	0c 00 00 
     base.s.size = 0;
- 7ea:	bf 58 0b 00 00       	mov    $0xb58,%edi
+ 7ea:	bf 74 0c 00 00       	mov    $0xc74,%edi
     base.s.ptr = freep = prevp = &base;
- 7ef:	c7 05 58 0b 00 00 58 	movl   $0xb58,0xb58
- 7f6:	0b 00 00 
+ 7ef:	c7 05 74 0c 00 00 74 	movl   $0xc74,0xc74
+ 7f6:	0c 00 00 
   for(p = prevp->s.ptr; ; prevp = p, p = p->s.ptr){
  7f9:	89 fa                	mov    %edi,%edx
     base.s.size = 0;
- 7fb:	c7 05 5c 0b 00 00 00 	movl   $0x0,0xb5c
+ 7fb:	c7 05 78 0c 00 00 00 	movl   $0x0,0xc78
  802:	00 00 00 
     if(p->s.size >= nunits){
  805:	e9 42 ff ff ff       	jmp    74c <malloc+0x2c>
@@ -1250,3 +1251,96 @@ malloc(uint nbytes)
  810:	8b 08                	mov    (%eax),%ecx
  812:	89 0a                	mov    %ecx,(%edx)
  814:	eb b9                	jmp    7cf <malloc+0xaf>
+ 816:	66 90                	xchg   %ax,%ax
+ 818:	66 90                	xchg   %ax,%ax
+ 81a:	66 90                	xchg   %ax,%ax
+ 81c:	66 90                	xchg   %ax,%ax
+ 81e:	66 90                	xchg   %ax,%ax
+
+00000820 <pinfo_main>:
+#include "stat.h"
+#include "user.h"
+#include "proc_info.h"
+int
+pinfo_main(int argc, char **argv)
+{
+ 820:	55                   	push   %ebp
+ 821:	89 e5                	mov    %esp,%ebp
+ 823:	57                   	push   %edi
+ 824:	83 ec 34             	sub    $0x34,%esp
+if (argc != 2) {
+ 827:	83 7d 08 02          	cmpl   $0x2,0x8(%ebp)
+ 82b:	74 13                	je     840 <pinfo_main+0x20>
+printf(2, "Usage: pinfo <pid>\n");
+ 82d:	50                   	push   %eax
+ 82e:	50                   	push   %eax
+ 82f:	68 65 09 00 00       	push   $0x965
+ 834:	6a 02                	push   $0x2
+ 836:	e8 b5 fc ff ff       	call   4f0 <printf>
+exit();
+ 83b:	e8 53 fb ff ff       	call   393 <exit>
+}
+int pid = atoi(argv[1]);
+ 840:	8b 45 0c             	mov    0xc(%ebp),%eax
+ 843:	83 ec 0c             	sub    $0xc,%esp
+struct proc_info info = {};
+ 846:	8d 7d d0             	lea    -0x30(%ebp),%edi
+int pid = atoi(argv[1]);
+ 849:	ff 70 04             	push   0x4(%eax)
+ 84c:	e8 cf fa ff ff       	call   320 <atoi>
+struct proc_info info = {};
+ 851:	b9 0a 00 00 00       	mov    $0xa,%ecx
+int pid = atoi(argv[1]);
+ 856:	89 c2                	mov    %eax,%edx
+struct proc_info info = {};
+ 858:	31 c0                	xor    %eax,%eax
+ 85a:	f3 ab                	rep stos %eax,%es:(%edi)
+if (pinfo(pid, &info) < 0) {
+ 85c:	8d 45 d0             	lea    -0x30(%ebp),%eax
+ 85f:	59                   	pop    %ecx
+ 860:	5f                   	pop    %edi
+ 861:	50                   	push   %eax
+ 862:	52                   	push   %edx
+ 863:	e8 cb fb ff ff       	call   433 <pinfo>
+ 868:	83 c4 10             	add    $0x10,%esp
+ 86b:	85 c0                	test   %eax,%eax
+ 86d:	78 4d                	js     8bc <pinfo_main+0x9c>
+printf(2, "Invalid PID\n");
+exit();
+}
+printf(1, "PID: %d\n", info.pid);
+ 86f:	50                   	push   %eax
+ 870:	ff 75 d0             	push   -0x30(%ebp)
+ 873:	68 86 09 00 00       	push   $0x986
+ 878:	6a 01                	push   $0x1
+ 87a:	e8 71 fc ff ff       	call   4f0 <printf>
+printf(1, "Name: %s\n", info.name);
+ 87f:	83 c4 0c             	add    $0xc,%esp
+ 882:	8d 45 d4             	lea    -0x2c(%ebp),%eax
+ 885:	50                   	push   %eax
+ 886:	68 8f 09 00 00       	push   $0x98f
+ 88b:	6a 01                	push   $0x1
+ 88d:	e8 5e fc ff ff       	call   4f0 <printf>
+printf(1, "State: %s\n", info.state);
+ 892:	83 c4 0c             	add    $0xc,%esp
+ 895:	8d 45 e4             	lea    -0x1c(%ebp),%eax
+ 898:	50                   	push   %eax
+ 899:	68 99 09 00 00       	push   $0x999
+ 89e:	6a 01                	push   $0x1
+ 8a0:	e8 4b fc ff ff       	call   4f0 <printf>
+printf(1, "Size: %d\n", (int)info.sz);
+ 8a5:	83 c4 0c             	add    $0xc,%esp
+ 8a8:	ff 75 f4             	push   -0xc(%ebp)
+ 8ab:	68 a4 09 00 00       	push   $0x9a4
+ 8b0:	6a 01                	push   $0x1
+ 8b2:	e8 39 fc ff ff       	call   4f0 <printf>
+exit();
+ 8b7:	e8 d7 fa ff ff       	call   393 <exit>
+printf(2, "Invalid PID\n");
+ 8bc:	52                   	push   %edx
+ 8bd:	52                   	push   %edx
+ 8be:	68 79 09 00 00       	push   $0x979
+ 8c3:	6a 02                	push   $0x2
+ 8c5:	e8 26 fc ff ff       	call   4f0 <printf>
+exit();
+ 8ca:	e8 c4 fa ff ff       	call   393 <exit>

@@ -532,3 +532,32 @@ procdump(void)
     cprintf("\n");
   }
 }
+
+
+int
+get_proc_info_kernel(int pid, struct proc_info *info)
+{
+struct proc *p;
+acquire(&ptable.lock); // lock the whole process table
+for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
+if(p->pid == pid && p->state != UNUSED){
+info->pid = p->pid;
+safestrcpy(info->name, p->name, sizeof(info->name));
+char *st = "UNKNOWN";
+switch(p->state){
+case UNUSED: st = "UNUSED"; break;
+case EMBRYO: st = "EMBRYO"; break;
+case SLEEPING: st = "SLEEPING"; break;
+case RUNNABLE: st = "RUNNABLE"; break;
+case RUNNING: st = "RUNNING"; break;
+case ZOMBIE: st = "ZOMBIE"; break;
+}
+safestrcpy(info->state, st, sizeof(info->state));
+info->sz = p->sz;
+release(&ptable.lock);
+return 0;
+}
+}
+release(&ptable.lock);
+return -1;
+}

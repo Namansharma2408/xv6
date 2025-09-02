@@ -1,5 +1,7 @@
+#include "proc_info.h"
 struct stat;
 struct rtcdate;
+struct proc_info;
 
 // system calls
 int fork(void);
@@ -37,3 +39,4 @@ void* memset(void*, int, uint);
 void* malloc(uint);
 void free(void*);
 int atoi(const char*);
+int pinfo(int pid, struct proc_info *info);

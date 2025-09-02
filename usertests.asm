@@ -19,7 +19,7 @@ main(int argc, char *argv[])
        d:	51                   	push   %ecx
        e:	83 ec 0c             	sub    $0xc,%esp
   printf(1, "usertests starting\n");
-      11:	68 46 4d 00 00       	push   $0x4d46
+      11:	68 fe 4d 00 00       	push   $0x4dfe
       16:	6a 01                	push   $0x1
       18:	e8 13 3a 00 00       	call   3a30 <printf>
 
@@ -27,7 +27,7 @@ main(int argc, char *argv[])
       1d:	59                   	pop    %ecx
       1e:	58                   	pop    %eax
       1f:	6a 00                	push   $0x0
-      21:	68 5a 4d 00 00       	push   $0x4d5a
+      21:	68 12 4e 00 00       	push   $0x4e12
       26:	e8 e8 38 00 00       	call   3913 <open>
       2b:	83 c4 10             	add    $0x10,%esp
       2e:	85 c0                	test   %eax,%eax
@@ -35,7 +35,7 @@ main(int argc, char *argv[])
     printf(1, "already ran user tests -- rebuild fs.img\n");
       32:	52                   	push   %edx
       33:	52                   	push   %edx
-      34:	68 c4 54 00 00       	push   $0x54c4
+      34:	68 7c 55 00 00       	push   $0x557c
       39:	6a 01                	push   $0x1
       3b:	e8 f0 39 00 00       	call   3a30 <printf>
     exit();
@@ -45,7 +45,7 @@ main(int argc, char *argv[])
       45:	50                   	push   %eax
       46:	50                   	push   %eax
       47:	68 00 02 00 00       	push   $0x200
-      4c:	68 5a 4d 00 00       	push   $0x4d5a
+      4c:	68 12 4e 00 00       	push   $0x4e12
       51:	e8 bd 38 00 00       	call   3913 <open>
       56:	89 04 24             	mov    %eax,(%esp)
       59:	e8 9d 38 00 00       	call   38fb <close>
@@ -144,40 +144,40 @@ main(int argc, char *argv[])
      121:	89 e5                	mov    %esp,%ebp
      123:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "iput test\n");
-     126:	68 ec 3d 00 00       	push   $0x3dec
-     12b:	ff 35 48 5e 00 00    	push   0x5e48
+     126:	68 a4 3e 00 00       	push   $0x3ea4
+     12b:	ff 35 64 5f 00 00    	push   0x5f64
      131:	e8 fa 38 00 00       	call   3a30 <printf>
   if(mkdir("iputdir") < 0){
-     136:	c7 04 24 7f 3d 00 00 	movl   $0x3d7f,(%esp)
+     136:	c7 04 24 37 3e 00 00 	movl   $0x3e37,(%esp)
      13d:	e8 f9 37 00 00       	call   393b <mkdir>
      142:	83 c4 10             	add    $0x10,%esp
      145:	85 c0                	test   %eax,%eax
      147:	78 58                	js     1a1 <iputtest+0x81>
   if(chdir("iputdir") < 0){
      149:	83 ec 0c             	sub    $0xc,%esp
-     14c:	68 7f 3d 00 00       	push   $0x3d7f
+     14c:	68 37 3e 00 00       	push   $0x3e37
      151:	e8 ed 37 00 00       	call   3943 <chdir>
      156:	83 c4 10             	add    $0x10,%esp
      159:	85 c0                	test   %eax,%eax
      15b:	0f 88 85 00 00 00    	js     1e6 <iputtest+0xc6>
   if(unlink("../iputdir") < 0){
      161:	83 ec 0c             	sub    $0xc,%esp
-     164:	68 7c 3d 00 00       	push   $0x3d7c
+     164:	68 34 3e 00 00       	push   $0x3e34
      169:	e8 b5 37 00 00       	call   3923 <unlink>
      16e:	83 c4 10             	add    $0x10,%esp
      171:	85 c0                	test   %eax,%eax
      173:	78 5a                	js     1cf <iputtest+0xaf>
   if(chdir("/") < 0){
      175:	83 ec 0c             	sub    $0xc,%esp
-     178:	68 a1 3d 00 00       	push   $0x3da1
+     178:	68 59 3e 00 00       	push   $0x3e59
      17d:	e8 c1 37 00 00       	call   3943 <chdir>
      182:	83 c4 10             	add    $0x10,%esp
      185:	85 c0                	test   %eax,%eax
      187:	78 2f                	js     1b8 <iputtest+0x98>
   printf(stdout, "iput test ok\n");
      189:	83 ec 08             	sub    $0x8,%esp
-     18c:	68 24 3e 00 00       	push   $0x3e24
-     191:	ff 35 48 5e 00 00    	push   0x5e48
+     18c:	68 dc 3e 00 00       	push   $0x3edc
+     191:	ff 35 64 5f 00 00    	push   0x5f64
      197:	e8 94 38 00 00       	call   3a30 <printf>
 }
      19c:	83 c4 10             	add    $0x10,%esp
@@ -186,32 +186,32 @@ main(int argc, char *argv[])
     printf(stdout, "mkdir failed\n");
      1a1:	50                   	push   %eax
      1a2:	50                   	push   %eax
-     1a3:	68 58 3d 00 00       	push   $0x3d58
-     1a8:	ff 35 48 5e 00 00    	push   0x5e48
+     1a3:	68 10 3e 00 00       	push   $0x3e10
+     1a8:	ff 35 64 5f 00 00    	push   0x5f64
      1ae:	e8 7d 38 00 00       	call   3a30 <printf>
     exit();
      1b3:	e8 1b 37 00 00       	call   38d3 <exit>
     printf(stdout, "chdir / failed\n");
      1b8:	50                   	push   %eax
      1b9:	50                   	push   %eax
-     1ba:	68 a3 3d 00 00       	push   $0x3da3
-     1bf:	ff 35 48 5e 00 00    	push   0x5e48
+     1ba:	68 5b 3e 00 00       	push   $0x3e5b
+     1bf:	ff 35 64 5f 00 00    	push   0x5f64
      1c5:	e8 66 38 00 00       	call   3a30 <printf>
     exit();
      1ca:	e8 04 37 00 00       	call   38d3 <exit>
     printf(stdout, "unlink ../iputdir failed\n");
      1cf:	52                   	push   %edx
      1d0:	52                   	push   %edx
-     1d1:	68 87 3d 00 00       	push   $0x3d87
-     1d6:	ff 35 48 5e 00 00    	push   0x5e48
+     1d1:	68 3f 3e 00 00       	push   $0x3e3f
+     1d6:	ff 35 64 5f 00 00    	push   0x5f64
      1dc:	e8 4f 38 00 00       	call   3a30 <printf>
     exit();
      1e1:	e8 ed 36 00 00       	call   38d3 <exit>
     printf(stdout, "chdir iputdir failed\n");
      1e6:	51                   	push   %ecx
      1e7:	51                   	push   %ecx
-     1e8:	68 66 3d 00 00       	push   $0x3d66
-     1ed:	ff 35 48 5e 00 00    	push   0x5e48
+     1e8:	68 1e 3e 00 00       	push   $0x3e1e
+     1ed:	ff 35 64 5f 00 00    	push   0x5f64
      1f3:	e8 38 38 00 00       	call   3a30 <printf>
     exit();
      1f8:	e8 d6 36 00 00       	call   38d3 <exit>
@@ -223,8 +223,8 @@ main(int argc, char *argv[])
      201:	89 e5                	mov    %esp,%ebp
      203:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "exitiput test\n");
-     206:	68 b3 3d 00 00       	push   $0x3db3
-     20b:	ff 35 48 5e 00 00    	push   0x5e48
+     206:	68 6b 3e 00 00       	push   $0x3e6b
+     20b:	ff 35 64 5f 00 00    	push   0x5f64
      211:	e8 1a 38 00 00       	call   3a30 <printf>
   pid = fork();
      216:	e8 b0 36 00 00       	call   38cb <fork>
@@ -236,21 +236,21 @@ main(int argc, char *argv[])
      226:	75 50                	jne    278 <exitiputtest+0x78>
     if(mkdir("iputdir") < 0){
      228:	83 ec 0c             	sub    $0xc,%esp
-     22b:	68 7f 3d 00 00       	push   $0x3d7f
+     22b:	68 37 3e 00 00       	push   $0x3e37
      230:	e8 06 37 00 00       	call   393b <mkdir>
      235:	83 c4 10             	add    $0x10,%esp
      238:	85 c0                	test   %eax,%eax
      23a:	0f 88 87 00 00 00    	js     2c7 <exitiputtest+0xc7>
     if(chdir("iputdir") < 0){
      240:	83 ec 0c             	sub    $0xc,%esp
-     243:	68 7f 3d 00 00       	push   $0x3d7f
+     243:	68 37 3e 00 00       	push   $0x3e37
      248:	e8 f6 36 00 00       	call   3943 <chdir>
      24d:	83 c4 10             	add    $0x10,%esp
      250:	85 c0                	test   %eax,%eax
      252:	0f 88 86 00 00 00    	js     2de <exitiputtest+0xde>
     if(unlink("../iputdir") < 0){
      258:	83 ec 0c             	sub    $0xc,%esp
-     25b:	68 7c 3d 00 00       	push   $0x3d7c
+     25b:	68 34 3e 00 00       	push   $0x3e34
      260:	e8 be 36 00 00       	call   3923 <unlink>
      265:	83 c4 10             	add    $0x10,%esp
      268:	85 c0                	test   %eax,%eax
@@ -262,8 +262,8 @@ main(int argc, char *argv[])
      278:	e8 5e 36 00 00       	call   38db <wait>
   printf(stdout, "exitiput test ok\n");
      27d:	83 ec 08             	sub    $0x8,%esp
-     280:	68 d6 3d 00 00       	push   $0x3dd6
-     285:	ff 35 48 5e 00 00    	push   0x5e48
+     280:	68 8e 3e 00 00       	push   $0x3e8e
+     285:	ff 35 64 5f 00 00    	push   0x5f64
      28b:	e8 a0 37 00 00       	call   3a30 <printf>
 }
      290:	83 c4 10             	add    $0x10,%esp
@@ -272,32 +272,32 @@ main(int argc, char *argv[])
      295:	8d 76 00             	lea    0x0(%esi),%esi
       printf(stdout, "unlink ../iputdir failed\n");
      298:	83 ec 08             	sub    $0x8,%esp
-     29b:	68 87 3d 00 00       	push   $0x3d87
-     2a0:	ff 35 48 5e 00 00    	push   0x5e48
+     29b:	68 3f 3e 00 00       	push   $0x3e3f
+     2a0:	ff 35 64 5f 00 00    	push   0x5f64
      2a6:	e8 85 37 00 00       	call   3a30 <printf>
       exit();
      2ab:	e8 23 36 00 00       	call   38d3 <exit>
     printf(stdout, "fork failed\n");
      2b0:	51                   	push   %ecx
      2b1:	51                   	push   %ecx
-     2b2:	68 99 4c 00 00       	push   $0x4c99
-     2b7:	ff 35 48 5e 00 00    	push   0x5e48
+     2b2:	68 51 4d 00 00       	push   $0x4d51
+     2b7:	ff 35 64 5f 00 00    	push   0x5f64
      2bd:	e8 6e 37 00 00       	call   3a30 <printf>
     exit();
      2c2:	e8 0c 36 00 00       	call   38d3 <exit>
       printf(stdout, "mkdir failed\n");
      2c7:	52                   	push   %edx
      2c8:	52                   	push   %edx
-     2c9:	68 58 3d 00 00       	push   $0x3d58
-     2ce:	ff 35 48 5e 00 00    	push   0x5e48
+     2c9:	68 10 3e 00 00       	push   $0x3e10
+     2ce:	ff 35 64 5f 00 00    	push   0x5f64
      2d4:	e8 57 37 00 00       	call   3a30 <printf>
       exit();
      2d9:	e8 f5 35 00 00       	call   38d3 <exit>
       printf(stdout, "child chdir failed\n");
      2de:	50                   	push   %eax
      2df:	50                   	push   %eax
-     2e0:	68 c2 3d 00 00       	push   $0x3dc2
-     2e5:	ff 35 48 5e 00 00    	push   0x5e48
+     2e0:	68 7a 3e 00 00       	push   $0x3e7a
+     2e5:	ff 35 64 5f 00 00    	push   0x5f64
      2eb:	e8 40 37 00 00       	call   3a30 <printf>
       exit();
      2f0:	e8 de 35 00 00       	call   38d3 <exit>
@@ -310,11 +310,11 @@ main(int argc, char *argv[])
      301:	89 e5                	mov    %esp,%ebp
      303:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "openiput test\n");
-     306:	68 e8 3d 00 00       	push   $0x3de8
-     30b:	ff 35 48 5e 00 00    	push   0x5e48
+     306:	68 a0 3e 00 00       	push   $0x3ea0
+     30b:	ff 35 64 5f 00 00    	push   0x5f64
      311:	e8 1a 37 00 00       	call   3a30 <printf>
   if(mkdir("oidir") < 0){
-     316:	c7 04 24 f7 3d 00 00 	movl   $0x3df7,(%esp)
+     316:	c7 04 24 af 3e 00 00 	movl   $0x3eaf,(%esp)
      31d:	e8 19 36 00 00       	call   393b <mkdir>
      322:	83 c4 10             	add    $0x10,%esp
      325:	85 c0                	test   %eax,%eax
@@ -329,7 +329,7 @@ main(int argc, char *argv[])
     int fd = open("oidir", O_RDWR);
      338:	83 ec 08             	sub    $0x8,%esp
      33b:	6a 02                	push   $0x2
-     33d:	68 f7 3d 00 00       	push   $0x3df7
+     33d:	68 af 3e 00 00       	push   $0x3eaf
      342:	e8 cc 35 00 00       	call   3913 <open>
     if(fd >= 0){
      347:	83 c4 10             	add    $0x10,%esp
@@ -337,8 +337,8 @@ main(int argc, char *argv[])
      34c:	78 62                	js     3b0 <openiputtest+0xb0>
       printf(stdout, "open directory for write succeeded\n");
      34e:	83 ec 08             	sub    $0x8,%esp
-     351:	68 7c 4d 00 00       	push   $0x4d7c
-     356:	ff 35 48 5e 00 00    	push   0x5e48
+     351:	68 34 4e 00 00       	push   $0x4e34
+     356:	ff 35 64 5f 00 00    	push   0x5f64
      35c:	e8 cf 36 00 00       	call   3a30 <printf>
       exit();
      361:	e8 6d 35 00 00       	call   38d3 <exit>
@@ -349,7 +349,7 @@ main(int argc, char *argv[])
      373:	6a 01                	push   $0x1
      375:	e8 e9 35 00 00       	call   3963 <sleep>
   if(unlink("oidir") != 0){
-     37a:	c7 04 24 f7 3d 00 00 	movl   $0x3df7,(%esp)
+     37a:	c7 04 24 af 3e 00 00 	movl   $0x3eaf,(%esp)
      381:	e8 9d 35 00 00       	call   3923 <unlink>
      386:	83 c4 10             	add    $0x10,%esp
      389:	85 c0                	test   %eax,%eax
@@ -358,8 +358,8 @@ main(int argc, char *argv[])
      38d:	e8 49 35 00 00       	call   38db <wait>
   printf(stdout, "openiput test ok\n");
      392:	83 ec 08             	sub    $0x8,%esp
-     395:	68 20 3e 00 00       	push   $0x3e20
-     39a:	ff 35 48 5e 00 00    	push   0x5e48
+     395:	68 d8 3e 00 00       	push   $0x3ed8
+     39a:	ff 35 64 5f 00 00    	push   0x5f64
      3a0:	e8 8b 36 00 00       	call   3a30 <printf>
 }
      3a5:	83 c4 10             	add    $0x10,%esp
@@ -371,24 +371,24 @@ main(int argc, char *argv[])
     printf(stdout, "fork failed\n");
      3b5:	52                   	push   %edx
      3b6:	52                   	push   %edx
-     3b7:	68 99 4c 00 00       	push   $0x4c99
-     3bc:	ff 35 48 5e 00 00    	push   0x5e48
+     3b7:	68 51 4d 00 00       	push   $0x4d51
+     3bc:	ff 35 64 5f 00 00    	push   0x5f64
      3c2:	e8 69 36 00 00       	call   3a30 <printf>
     exit();
      3c7:	e8 07 35 00 00       	call   38d3 <exit>
     printf(stdout, "mkdir oidir failed\n");
      3cc:	51                   	push   %ecx
      3cd:	51                   	push   %ecx
-     3ce:	68 fd 3d 00 00       	push   $0x3dfd
-     3d3:	ff 35 48 5e 00 00    	push   0x5e48
+     3ce:	68 b5 3e 00 00       	push   $0x3eb5
+     3d3:	ff 35 64 5f 00 00    	push   0x5f64
      3d9:	e8 52 36 00 00       	call   3a30 <printf>
     exit();
      3de:	e8 f0 34 00 00       	call   38d3 <exit>
     printf(stdout, "unlink failed\n");
      3e3:	50                   	push   %eax
      3e4:	50                   	push   %eax
-     3e5:	68 11 3e 00 00       	push   $0x3e11
-     3ea:	ff 35 48 5e 00 00    	push   0x5e48
+     3e5:	68 c9 3e 00 00       	push   $0x3ec9
+     3ea:	ff 35 64 5f 00 00    	push   0x5f64
      3f0:	e8 3b 36 00 00       	call   3a30 <printf>
     exit();
      3f5:	e8 d9 34 00 00       	call   38d3 <exit>
@@ -400,14 +400,14 @@ main(int argc, char *argv[])
      401:	89 e5                	mov    %esp,%ebp
      403:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "open test\n");
-     406:	68 32 3e 00 00       	push   $0x3e32
-     40b:	ff 35 48 5e 00 00    	push   0x5e48
+     406:	68 ea 3e 00 00       	push   $0x3eea
+     40b:	ff 35 64 5f 00 00    	push   0x5f64
      411:	e8 1a 36 00 00       	call   3a30 <printf>
   fd = open("echo", 0);
      416:	58                   	pop    %eax
      417:	5a                   	pop    %edx
      418:	6a 00                	push   $0x0
-     41a:	68 3d 3e 00 00       	push   $0x3e3d
+     41a:	68 f5 3e 00 00       	push   $0x3ef5
      41f:	e8 ef 34 00 00       	call   3913 <open>
   if(fd < 0){
      424:	83 c4 10             	add    $0x10,%esp
@@ -421,7 +421,7 @@ main(int argc, char *argv[])
      434:	5a                   	pop    %edx
      435:	59                   	pop    %ecx
      436:	6a 00                	push   $0x0
-     438:	68 55 3e 00 00       	push   $0x3e55
+     438:	68 0d 3f 00 00       	push   $0x3f0d
      43d:	e8 d1 34 00 00       	call   3913 <open>
   if(fd >= 0){
      442:	83 c4 10             	add    $0x10,%esp
@@ -429,8 +429,8 @@ main(int argc, char *argv[])
      447:	79 2f                	jns    478 <opentest+0x78>
   printf(stdout, "open test ok\n");
      449:	83 ec 08             	sub    $0x8,%esp
-     44c:	68 80 3e 00 00       	push   $0x3e80
-     451:	ff 35 48 5e 00 00    	push   0x5e48
+     44c:	68 38 3f 00 00       	push   $0x3f38
+     451:	ff 35 64 5f 00 00    	push   0x5f64
      457:	e8 d4 35 00 00       	call   3a30 <printf>
 }
      45c:	83 c4 10             	add    $0x10,%esp
@@ -439,16 +439,16 @@ main(int argc, char *argv[])
     printf(stdout, "open echo failed!\n");
      461:	50                   	push   %eax
      462:	50                   	push   %eax
-     463:	68 42 3e 00 00       	push   $0x3e42
-     468:	ff 35 48 5e 00 00    	push   0x5e48
+     463:	68 fa 3e 00 00       	push   $0x3efa
+     468:	ff 35 64 5f 00 00    	push   0x5f64
      46e:	e8 bd 35 00 00       	call   3a30 <printf>
     exit();
      473:	e8 5b 34 00 00       	call   38d3 <exit>
     printf(stdout, "open doesnotexist succeeded!\n");
      478:	50                   	push   %eax
      479:	50                   	push   %eax
-     47a:	68 62 3e 00 00       	push   $0x3e62
-     47f:	ff 35 48 5e 00 00    	push   0x5e48
+     47a:	68 1a 3f 00 00       	push   $0x3f1a
+     47f:	ff 35 64 5f 00 00    	push   0x5f64
      485:	e8 a6 35 00 00       	call   3a30 <printf>
     exit();
      48a:	e8 44 34 00 00       	call   38d3 <exit>
@@ -462,14 +462,14 @@ main(int argc, char *argv[])
      494:	53                   	push   %ebx
   printf(stdout, "small file test\n");
      495:	83 ec 08             	sub    $0x8,%esp
-     498:	68 8e 3e 00 00       	push   $0x3e8e
-     49d:	ff 35 48 5e 00 00    	push   0x5e48
+     498:	68 46 3f 00 00       	push   $0x3f46
+     49d:	ff 35 64 5f 00 00    	push   0x5f64
      4a3:	e8 88 35 00 00       	call   3a30 <printf>
   fd = open("small", O_CREATE|O_RDWR);
      4a8:	58                   	pop    %eax
      4a9:	5a                   	pop    %edx
      4aa:	68 02 02 00 00       	push   $0x202
-     4af:	68 9f 3e 00 00       	push   $0x3e9f
+     4af:	68 57 3f 00 00       	push   $0x3f57
      4b4:	e8 5a 34 00 00       	call   3913 <open>
   if(fd >= 0){
      4b9:	83 c4 10             	add    $0x10,%esp
@@ -481,15 +481,15 @@ main(int argc, char *argv[])
   for(i = 0; i < 100; i++){
      4c9:	31 db                	xor    %ebx,%ebx
     printf(stdout, "creat small succeeded; ok\n");
-     4cb:	68 a5 3e 00 00       	push   $0x3ea5
-     4d0:	ff 35 48 5e 00 00    	push   0x5e48
+     4cb:	68 5d 3f 00 00       	push   $0x3f5d
+     4d0:	ff 35 64 5f 00 00    	push   0x5f64
      4d6:	e8 55 35 00 00       	call   3a30 <printf>
      4db:	83 c4 10             	add    $0x10,%esp
      4de:	66 90                	xchg   %ax,%ax
     if(write(fd, "aaaaaaaaaa", 10) != 10){
      4e0:	83 ec 04             	sub    $0x4,%esp
      4e3:	6a 0a                	push   $0xa
-     4e5:	68 dc 3e 00 00       	push   $0x3edc
+     4e5:	68 94 3f 00 00       	push   $0x3f94
      4ea:	56                   	push   %esi
      4eb:	e8 03 34 00 00       	call   38f3 <write>
      4f0:	83 c4 10             	add    $0x10,%esp
@@ -498,7 +498,7 @@ main(int argc, char *argv[])
     if(write(fd, "bbbbbbbbbb", 10) != 10){
      4fc:	83 ec 04             	sub    $0x4,%esp
      4ff:	6a 0a                	push   $0xa
-     501:	68 e7 3e 00 00       	push   $0x3ee7
+     501:	68 9f 3f 00 00       	push   $0x3f9f
      506:	56                   	push   %esi
      507:	e8 e7 33 00 00       	call   38f3 <write>
      50c:	83 c4 10             	add    $0x10,%esp
@@ -510,8 +510,8 @@ main(int argc, char *argv[])
      51e:	75 c0                	jne    4e0 <writetest+0x50>
   printf(stdout, "writes ok\n");
      520:	83 ec 08             	sub    $0x8,%esp
-     523:	68 f2 3e 00 00       	push   $0x3ef2
-     528:	ff 35 48 5e 00 00    	push   0x5e48
+     523:	68 aa 3f 00 00       	push   $0x3faa
+     528:	ff 35 64 5f 00 00    	push   0x5f64
      52e:	e8 fd 34 00 00       	call   3a30 <printf>
   close(fd);
      533:	89 34 24             	mov    %esi,(%esp)
@@ -520,7 +520,7 @@ main(int argc, char *argv[])
      53b:	5b                   	pop    %ebx
      53c:	5e                   	pop    %esi
      53d:	6a 00                	push   $0x0
-     53f:	68 9f 3e 00 00       	push   $0x3e9f
+     53f:	68 57 3f 00 00       	push   $0x3f57
      544:	e8 ca 33 00 00       	call   3913 <open>
   if(fd >= 0){
      549:	83 c4 10             	add    $0x10,%esp
@@ -531,13 +531,13 @@ main(int argc, char *argv[])
      550:	0f 88 b1 00 00 00    	js     607 <writetest+0x177>
     printf(stdout, "open small succeeded ok\n");
      556:	83 ec 08             	sub    $0x8,%esp
-     559:	68 fd 3e 00 00       	push   $0x3efd
-     55e:	ff 35 48 5e 00 00    	push   0x5e48
+     559:	68 b5 3f 00 00       	push   $0x3fb5
+     55e:	ff 35 64 5f 00 00    	push   0x5f64
      564:	e8 c7 34 00 00       	call   3a30 <printf>
   i = read(fd, buf, 2000);
      569:	83 c4 0c             	add    $0xc,%esp
      56c:	68 d0 07 00 00       	push   $0x7d0
-     571:	68 80 85 00 00       	push   $0x8580
+     571:	68 a0 86 00 00       	push   $0x86a0
      576:	53                   	push   %ebx
      577:	e8 6f 33 00 00       	call   38eb <read>
   if(i == 2000){
@@ -546,22 +546,22 @@ main(int argc, char *argv[])
      584:	0f 85 94 00 00 00    	jne    61e <writetest+0x18e>
     printf(stdout, "read succeeded ok\n");
      58a:	83 ec 08             	sub    $0x8,%esp
-     58d:	68 31 3f 00 00       	push   $0x3f31
-     592:	ff 35 48 5e 00 00    	push   0x5e48
+     58d:	68 e9 3f 00 00       	push   $0x3fe9
+     592:	ff 35 64 5f 00 00    	push   0x5f64
      598:	e8 93 34 00 00       	call   3a30 <printf>
   close(fd);
      59d:	89 1c 24             	mov    %ebx,(%esp)
      5a0:	e8 56 33 00 00       	call   38fb <close>
   if(unlink("small") < 0){
-     5a5:	c7 04 24 9f 3e 00 00 	movl   $0x3e9f,(%esp)
+     5a5:	c7 04 24 57 3f 00 00 	movl   $0x3f57,(%esp)
      5ac:	e8 72 33 00 00       	call   3923 <unlink>
      5b1:	83 c4 10             	add    $0x10,%esp
      5b4:	85 c0                	test   %eax,%eax
      5b6:	78 7d                	js     635 <writetest+0x1a5>
   printf(stdout, "small file test ok\n");
      5b8:	83 ec 08             	sub    $0x8,%esp
-     5bb:	68 59 3f 00 00       	push   $0x3f59
-     5c0:	ff 35 48 5e 00 00    	push   0x5e48
+     5bb:	68 11 40 00 00       	push   $0x4011
+     5c0:	ff 35 64 5f 00 00    	push   0x5f64
      5c6:	e8 65 34 00 00       	call   3a30 <printf>
 }
      5cb:	83 c4 10             	add    $0x10,%esp
@@ -573,48 +573,48 @@ main(int argc, char *argv[])
       printf(stdout, "error: write aa %d new file failed\n", i);
      5d5:	83 ec 04             	sub    $0x4,%esp
      5d8:	53                   	push   %ebx
-     5d9:	68 a0 4d 00 00       	push   $0x4da0
-     5de:	ff 35 48 5e 00 00    	push   0x5e48
+     5d9:	68 58 4e 00 00       	push   $0x4e58
+     5de:	ff 35 64 5f 00 00    	push   0x5f64
      5e4:	e8 47 34 00 00       	call   3a30 <printf>
       exit();
      5e9:	e8 e5 32 00 00       	call   38d3 <exit>
       printf(stdout, "error: write bb %d new file failed\n", i);
      5ee:	83 ec 04             	sub    $0x4,%esp
      5f1:	53                   	push   %ebx
-     5f2:	68 c4 4d 00 00       	push   $0x4dc4
-     5f7:	ff 35 48 5e 00 00    	push   0x5e48
+     5f2:	68 7c 4e 00 00       	push   $0x4e7c
+     5f7:	ff 35 64 5f 00 00    	push   0x5f64
      5fd:	e8 2e 34 00 00       	call   3a30 <printf>
       exit();
      602:	e8 cc 32 00 00       	call   38d3 <exit>
     printf(stdout, "error: open small failed!\n");
      607:	51                   	push   %ecx
      608:	51                   	push   %ecx
-     609:	68 16 3f 00 00       	push   $0x3f16
-     60e:	ff 35 48 5e 00 00    	push   0x5e48
+     609:	68 ce 3f 00 00       	push   $0x3fce
+     60e:	ff 35 64 5f 00 00    	push   0x5f64
      614:	e8 17 34 00 00       	call   3a30 <printf>
     exit();
      619:	e8 b5 32 00 00       	call   38d3 <exit>
     printf(stdout, "read failed\n");
      61e:	52                   	push   %edx
      61f:	52                   	push   %edx
-     620:	68 5d 42 00 00       	push   $0x425d
-     625:	ff 35 48 5e 00 00    	push   0x5e48
+     620:	68 15 43 00 00       	push   $0x4315
+     625:	ff 35 64 5f 00 00    	push   0x5f64
      62b:	e8 00 34 00 00       	call   3a30 <printf>
     exit();
      630:	e8 9e 32 00 00       	call   38d3 <exit>
     printf(stdout, "unlink small failed\n");
      635:	50                   	push   %eax
      636:	50                   	push   %eax
-     637:	68 44 3f 00 00       	push   $0x3f44
-     63c:	ff 35 48 5e 00 00    	push   0x5e48
+     637:	68 fc 3f 00 00       	push   $0x3ffc
+     63c:	ff 35 64 5f 00 00    	push   0x5f64
      642:	e8 e9 33 00 00       	call   3a30 <printf>
     exit();
      647:	e8 87 32 00 00       	call   38d3 <exit>
     printf(stdout, "error: creat small failed!\n");
      64c:	50                   	push   %eax
      64d:	50                   	push   %eax
-     64e:	68 c0 3e 00 00       	push   $0x3ec0
-     653:	ff 35 48 5e 00 00    	push   0x5e48
+     64e:	68 78 3f 00 00       	push   $0x3f78
+     653:	ff 35 64 5f 00 00    	push   0x5f64
      659:	e8 d2 33 00 00       	call   3a30 <printf>
     exit();
      65e:	e8 70 32 00 00       	call   38d3 <exit>
@@ -629,14 +629,14 @@ main(int argc, char *argv[])
      674:	53                   	push   %ebx
   printf(stdout, "big files test\n");
      675:	83 ec 08             	sub    $0x8,%esp
-     678:	68 6d 3f 00 00       	push   $0x3f6d
-     67d:	ff 35 48 5e 00 00    	push   0x5e48
+     678:	68 25 40 00 00       	push   $0x4025
+     67d:	ff 35 64 5f 00 00    	push   0x5f64
      683:	e8 a8 33 00 00       	call   3a30 <printf>
   fd = open("big", O_CREATE|O_RDWR);
      688:	58                   	pop    %eax
      689:	5a                   	pop    %edx
      68a:	68 02 02 00 00       	push   $0x202
-     68f:	68 e7 3f 00 00       	push   $0x3fe7
+     68f:	68 9f 40 00 00       	push   $0x409f
      694:	e8 7a 32 00 00       	call   3913 <open>
   if(fd < 0){
      699:	83 c4 10             	add    $0x10,%esp
@@ -650,10 +650,10 @@ main(int argc, char *argv[])
     if(write(fd, buf, 512) != 512){
      6b0:	83 ec 04             	sub    $0x4,%esp
     ((int*)buf)[0] = i;
-     6b3:	89 1d 80 85 00 00    	mov    %ebx,0x8580
+     6b3:	89 1d a0 86 00 00    	mov    %ebx,0x86a0
     if(write(fd, buf, 512) != 512){
      6b9:	68 00 02 00 00       	push   $0x200
-     6be:	68 80 85 00 00       	push   $0x8580
+     6be:	68 a0 86 00 00       	push   $0x86a0
      6c3:	56                   	push   %esi
      6c4:	e8 2a 32 00 00       	call   38f3 <write>
      6c9:	83 c4 10             	add    $0x10,%esp
@@ -671,7 +671,7 @@ main(int argc, char *argv[])
      6eb:	5b                   	pop    %ebx
      6ec:	5e                   	pop    %esi
      6ed:	6a 00                	push   $0x0
-     6ef:	68 e7 3f 00 00       	push   $0x3fe7
+     6ef:	68 9f 40 00 00       	push   $0x409f
      6f4:	e8 1a 32 00 00       	call   3913 <open>
   if(fd < 0){
      6f9:	83 c4 10             	add    $0x10,%esp
@@ -688,7 +688,7 @@ main(int argc, char *argv[])
      710:	3d 00 02 00 00       	cmp    $0x200,%eax
      715:	0f 85 9f 00 00 00    	jne    7ba <writetest1+0x14a>
     if(((int*)buf)[0] != n){
-     71b:	a1 80 85 00 00       	mov    0x8580,%eax
+     71b:	a1 a0 86 00 00       	mov    0x86a0,%eax
      720:	39 f0                	cmp    %esi,%eax
      722:	75 7f                	jne    7a3 <writetest1+0x133>
     n++;
@@ -696,7 +696,7 @@ main(int argc, char *argv[])
     i = read(fd, buf, 512);
      727:	83 ec 04             	sub    $0x4,%esp
      72a:	68 00 02 00 00       	push   $0x200
-     72f:	68 80 85 00 00       	push   $0x8580
+     72f:	68 a0 86 00 00       	push   $0x86a0
      734:	53                   	push   %ebx
      735:	e8 b1 31 00 00       	call   38eb <read>
     if(i == 0){
@@ -711,15 +711,15 @@ main(int argc, char *argv[])
      750:	53                   	push   %ebx
      751:	e8 a5 31 00 00       	call   38fb <close>
   if(unlink("big") < 0){
-     756:	c7 04 24 e7 3f 00 00 	movl   $0x3fe7,(%esp)
+     756:	c7 04 24 9f 40 00 00 	movl   $0x409f,(%esp)
      75d:	e8 c1 31 00 00       	call   3923 <unlink>
      762:	83 c4 10             	add    $0x10,%esp
      765:	85 c0                	test   %eax,%eax
      767:	0f 88 af 00 00 00    	js     81c <writetest1+0x1ac>
   printf(stdout, "big files ok\n");
      76d:	83 ec 08             	sub    $0x8,%esp
-     770:	68 0e 40 00 00       	push   $0x400e
-     775:	ff 35 48 5e 00 00    	push   0x5e48
+     770:	68 c6 40 00 00       	push   $0x40c6
+     775:	ff 35 64 5f 00 00    	push   0x5f64
      77b:	e8 b0 32 00 00       	call   3a30 <printf>
 }
      780:	83 c4 10             	add    $0x10,%esp
@@ -731,56 +731,56 @@ main(int argc, char *argv[])
       printf(stdout, "error: write big file failed\n", i);
      78a:	83 ec 04             	sub    $0x4,%esp
      78d:	53                   	push   %ebx
-     78e:	68 97 3f 00 00       	push   $0x3f97
-     793:	ff 35 48 5e 00 00    	push   0x5e48
+     78e:	68 4f 40 00 00       	push   $0x404f
+     793:	ff 35 64 5f 00 00    	push   0x5f64
      799:	e8 92 32 00 00       	call   3a30 <printf>
       exit();
      79e:	e8 30 31 00 00       	call   38d3 <exit>
       printf(stdout, "read content of block %d is %d\n",
      7a3:	50                   	push   %eax
      7a4:	56                   	push   %esi
-     7a5:	68 e8 4d 00 00       	push   $0x4de8
-     7aa:	ff 35 48 5e 00 00    	push   0x5e48
+     7a5:	68 a0 4e 00 00       	push   $0x4ea0
+     7aa:	ff 35 64 5f 00 00    	push   0x5f64
      7b0:	e8 7b 32 00 00       	call   3a30 <printf>
       exit();
      7b5:	e8 19 31 00 00       	call   38d3 <exit>
       printf(stdout, "read failed %d\n", i);
      7ba:	83 ec 04             	sub    $0x4,%esp
      7bd:	50                   	push   %eax
-     7be:	68 eb 3f 00 00       	push   $0x3feb
-     7c3:	ff 35 48 5e 00 00    	push   0x5e48
+     7be:	68 a3 40 00 00       	push   $0x40a3
+     7c3:	ff 35 64 5f 00 00    	push   0x5f64
      7c9:	e8 62 32 00 00       	call   3a30 <printf>
       exit();
      7ce:	e8 00 31 00 00       	call   38d3 <exit>
         printf(stdout, "read only %d blocks from big", n);
      7d3:	52                   	push   %edx
      7d4:	68 8b 00 00 00       	push   $0x8b
-     7d9:	68 ce 3f 00 00       	push   $0x3fce
-     7de:	ff 35 48 5e 00 00    	push   0x5e48
+     7d9:	68 86 40 00 00       	push   $0x4086
+     7de:	ff 35 64 5f 00 00    	push   0x5f64
      7e4:	e8 47 32 00 00       	call   3a30 <printf>
         exit();
      7e9:	e8 e5 30 00 00       	call   38d3 <exit>
     printf(stdout, "error: open big failed!\n");
      7ee:	51                   	push   %ecx
      7ef:	51                   	push   %ecx
-     7f0:	68 b5 3f 00 00       	push   $0x3fb5
-     7f5:	ff 35 48 5e 00 00    	push   0x5e48
+     7f0:	68 6d 40 00 00       	push   $0x406d
+     7f5:	ff 35 64 5f 00 00    	push   0x5f64
      7fb:	e8 30 32 00 00       	call   3a30 <printf>
     exit();
      800:	e8 ce 30 00 00       	call   38d3 <exit>
     printf(stdout, "error: creat big failed!\n");
      805:	50                   	push   %eax
      806:	50                   	push   %eax
-     807:	68 7d 3f 00 00       	push   $0x3f7d
-     80c:	ff 35 48 5e 00 00    	push   0x5e48
+     807:	68 35 40 00 00       	push   $0x4035
+     80c:	ff 35 64 5f 00 00    	push   0x5f64
      812:	e8 19 32 00 00       	call   3a30 <printf>
     exit();
      817:	e8 b7 30 00 00       	call   38d3 <exit>
     printf(stdout, "unlink big failed\n");
      81c:	50                   	push   %eax
      81d:	50                   	push   %eax
-     81e:	68 fb 3f 00 00       	push   $0x3ffb
-     823:	ff 35 48 5e 00 00    	push   0x5e48
+     81e:	68 b3 40 00 00       	push   $0x40b3
+     823:	ff 35 64 5f 00 00    	push   0x5f64
      829:	e8 02 32 00 00       	call   3a30 <printf>
     exit();
      82e:	e8 a0 30 00 00       	call   38d3 <exit>
@@ -797,25 +797,25 @@ main(int argc, char *argv[])
 {
      849:	83 ec 0c             	sub    $0xc,%esp
   printf(stdout, "many creates, followed by unlink test\n");
-     84c:	68 08 4e 00 00       	push   $0x4e08
-     851:	ff 35 48 5e 00 00    	push   0x5e48
+     84c:	68 c0 4e 00 00       	push   $0x4ec0
+     851:	ff 35 64 5f 00 00    	push   0x5f64
      857:	e8 d4 31 00 00       	call   3a30 <printf>
   name[0] = 'a';
-     85c:	c6 05 70 85 00 00 61 	movb   $0x61,0x8570
+     85c:	c6 05 90 86 00 00 61 	movb   $0x61,0x8690
   name[2] = '\0';
      863:	83 c4 10             	add    $0x10,%esp
-     866:	c6 05 72 85 00 00 00 	movb   $0x0,0x8572
+     866:	c6 05 92 86 00 00 00 	movb   $0x0,0x8692
   for(i = 0; i < 52; i++){
      86d:	8d 76 00             	lea    0x0(%esi),%esi
     fd = open(name, O_CREATE|O_RDWR);
      870:	83 ec 08             	sub    $0x8,%esp
     name[1] = '0' + i;
-     873:	88 1d 71 85 00 00    	mov    %bl,0x8571
+     873:	88 1d 91 86 00 00    	mov    %bl,0x8691
   for(i = 0; i < 52; i++){
      879:	83 c3 01             	add    $0x1,%ebx
     fd = open(name, O_CREATE|O_RDWR);
      87c:	68 02 02 00 00       	push   $0x202
-     881:	68 70 85 00 00       	push   $0x8570
+     881:	68 90 86 00 00       	push   $0x8690
      886:	e8 88 30 00 00       	call   3913 <open>
     close(fd);
      88b:	89 04 24             	mov    %eax,(%esp)
@@ -825,20 +825,20 @@ main(int argc, char *argv[])
      896:	80 fb 64             	cmp    $0x64,%bl
      899:	75 d5                	jne    870 <createtest+0x30>
   name[0] = 'a';
-     89b:	c6 05 70 85 00 00 61 	movb   $0x61,0x8570
+     89b:	c6 05 90 86 00 00 61 	movb   $0x61,0x8690
   name[2] = '\0';
      8a2:	bb 30 00 00 00       	mov    $0x30,%ebx
-     8a7:	c6 05 72 85 00 00 00 	movb   $0x0,0x8572
+     8a7:	c6 05 92 86 00 00 00 	movb   $0x0,0x8692
   for(i = 0; i < 52; i++){
      8ae:	66 90                	xchg   %ax,%ax
     unlink(name);
      8b0:	83 ec 0c             	sub    $0xc,%esp
     name[1] = '0' + i;
-     8b3:	88 1d 71 85 00 00    	mov    %bl,0x8571
+     8b3:	88 1d 91 86 00 00    	mov    %bl,0x8691
   for(i = 0; i < 52; i++){
      8b9:	83 c3 01             	add    $0x1,%ebx
     unlink(name);
-     8bc:	68 70 85 00 00       	push   $0x8570
+     8bc:	68 90 86 00 00       	push   $0x8690
      8c1:	e8 5d 30 00 00       	call   3923 <unlink>
   for(i = 0; i < 52; i++){
      8c6:	83 c4 10             	add    $0x10,%esp
@@ -846,8 +846,8 @@ main(int argc, char *argv[])
      8cc:	75 e2                	jne    8b0 <createtest+0x70>
   printf(stdout, "many creates, followed by unlink; ok\n");
      8ce:	83 ec 08             	sub    $0x8,%esp
-     8d1:	68 30 4e 00 00       	push   $0x4e30
-     8d6:	ff 35 48 5e 00 00    	push   0x5e48
+     8d1:	68 e8 4e 00 00       	push   $0x4ee8
+     8d6:	ff 35 64 5f 00 00    	push   0x5f64
      8dc:	e8 4f 31 00 00       	call   3a30 <printf>
 }
      8e1:	8b 5d fc             	mov    -0x4(%ebp),%ebx
@@ -862,40 +862,40 @@ main(int argc, char *argv[])
      8f1:	89 e5                	mov    %esp,%ebp
      8f3:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "mkdir test\n");
-     8f6:	68 1c 40 00 00       	push   $0x401c
-     8fb:	ff 35 48 5e 00 00    	push   0x5e48
+     8f6:	68 d4 40 00 00       	push   $0x40d4
+     8fb:	ff 35 64 5f 00 00    	push   0x5f64
      901:	e8 2a 31 00 00       	call   3a30 <printf>
   if(mkdir("dir0") < 0){
-     906:	c7 04 24 28 40 00 00 	movl   $0x4028,(%esp)
+     906:	c7 04 24 e0 40 00 00 	movl   $0x40e0,(%esp)
      90d:	e8 29 30 00 00       	call   393b <mkdir>
      912:	83 c4 10             	add    $0x10,%esp
      915:	85 c0                	test   %eax,%eax
      917:	78 58                	js     971 <dirtest+0x81>
   if(chdir("dir0") < 0){
      919:	83 ec 0c             	sub    $0xc,%esp
-     91c:	68 28 40 00 00       	push   $0x4028
+     91c:	68 e0 40 00 00       	push   $0x40e0
      921:	e8 1d 30 00 00       	call   3943 <chdir>
      926:	83 c4 10             	add    $0x10,%esp
      929:	85 c0                	test   %eax,%eax
      92b:	0f 88 85 00 00 00    	js     9b6 <dirtest+0xc6>
   if(chdir("..") < 0){
      931:	83 ec 0c             	sub    $0xc,%esp
-     934:	68 cd 45 00 00       	push   $0x45cd
+     934:	68 85 46 00 00       	push   $0x4685
      939:	e8 05 30 00 00       	call   3943 <chdir>
      93e:	83 c4 10             	add    $0x10,%esp
      941:	85 c0                	test   %eax,%eax
      943:	78 5a                	js     99f <dirtest+0xaf>
   if(unlink("dir0") < 0){
      945:	83 ec 0c             	sub    $0xc,%esp
-     948:	68 28 40 00 00       	push   $0x4028
+     948:	68 e0 40 00 00       	push   $0x40e0
      94d:	e8 d1 2f 00 00       	call   3923 <unlink>
      952:	83 c4 10             	add    $0x10,%esp
      955:	85 c0                	test   %eax,%eax
      957:	78 2f                	js     988 <dirtest+0x98>
   printf(stdout, "mkdir test ok\n");
      959:	83 ec 08             	sub    $0x8,%esp
-     95c:	68 65 40 00 00       	push   $0x4065
-     961:	ff 35 48 5e 00 00    	push   0x5e48
+     95c:	68 1d 41 00 00       	push   $0x411d
+     961:	ff 35 64 5f 00 00    	push   0x5f64
      967:	e8 c4 30 00 00       	call   3a30 <printf>
 }
      96c:	83 c4 10             	add    $0x10,%esp
@@ -904,32 +904,32 @@ main(int argc, char *argv[])
     printf(stdout, "mkdir failed\n");
      971:	50                   	push   %eax
      972:	50                   	push   %eax
-     973:	68 58 3d 00 00       	push   $0x3d58
-     978:	ff 35 48 5e 00 00    	push   0x5e48
+     973:	68 10 3e 00 00       	push   $0x3e10
+     978:	ff 35 64 5f 00 00    	push   0x5f64
      97e:	e8 ad 30 00 00       	call   3a30 <printf>
     exit();
      983:	e8 4b 2f 00 00       	call   38d3 <exit>
     printf(stdout, "unlink dir0 failed\n");
      988:	50                   	push   %eax
      989:	50                   	push   %eax
-     98a:	68 51 40 00 00       	push   $0x4051
-     98f:	ff 35 48 5e 00 00    	push   0x5e48
+     98a:	68 09 41 00 00       	push   $0x4109
+     98f:	ff 35 64 5f 00 00    	push   0x5f64
      995:	e8 96 30 00 00       	call   3a30 <printf>
     exit();
      99a:	e8 34 2f 00 00       	call   38d3 <exit>
     printf(stdout, "chdir .. failed\n");
      99f:	52                   	push   %edx
      9a0:	52                   	push   %edx
-     9a1:	68 40 40 00 00       	push   $0x4040
-     9a6:	ff 35 48 5e 00 00    	push   0x5e48
+     9a1:	68 f8 40 00 00       	push   $0x40f8
+     9a6:	ff 35 64 5f 00 00    	push   0x5f64
      9ac:	e8 7f 30 00 00       	call   3a30 <printf>
     exit();
      9b1:	e8 1d 2f 00 00       	call   38d3 <exit>
     printf(stdout, "chdir dir0 failed\n");
      9b6:	51                   	push   %ecx
      9b7:	51                   	push   %ecx
-     9b8:	68 2d 40 00 00       	push   $0x402d
-     9bd:	ff 35 48 5e 00 00    	push   0x5e48
+     9b8:	68 e5 40 00 00       	push   $0x40e5
+     9bd:	ff 35 64 5f 00 00    	push   0x5f64
      9c3:	e8 68 30 00 00       	call   3a30 <printf>
     exit();
      9c8:	e8 06 2f 00 00       	call   38d3 <exit>
@@ -941,14 +941,14 @@ main(int argc, char *argv[])
      9d1:	89 e5                	mov    %esp,%ebp
      9d3:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "exec test\n");
-     9d6:	68 74 40 00 00       	push   $0x4074
-     9db:	ff 35 48 5e 00 00    	push   0x5e48
+     9d6:	68 2c 41 00 00       	push   $0x412c
+     9db:	ff 35 64 5f 00 00    	push   0x5f64
      9e1:	e8 4a 30 00 00       	call   3a30 <printf>
   if(exec("echo", echoargv) < 0){
      9e6:	5a                   	pop    %edx
      9e7:	59                   	pop    %ecx
-     9e8:	68 4c 5e 00 00       	push   $0x5e4c
-     9ed:	68 3d 3e 00 00       	push   $0x3e3d
+     9e8:	68 68 5f 00 00       	push   $0x5f68
+     9ed:	68 f5 3e 00 00       	push   $0x3ef5
      9f2:	e8 14 2f 00 00       	call   390b <exec>
      9f7:	83 c4 10             	add    $0x10,%esp
      9fa:	85 c0                	test   %eax,%eax
@@ -959,8 +959,8 @@ main(int argc, char *argv[])
     printf(stdout, "exec echo failed\n");
      a00:	50                   	push   %eax
      a01:	50                   	push   %eax
-     a02:	68 7f 40 00 00       	push   $0x407f
-     a07:	ff 35 48 5e 00 00    	push   0x5e48
+     a02:	68 37 41 00 00       	push   $0x4137
+     a07:	ff 35 64 5f 00 00    	push   0x5f64
      a0d:	e8 1e 30 00 00       	call   3a30 <printf>
     exit();
      a12:	e8 bc 2e 00 00       	call   38d3 <exit>
@@ -1006,7 +1006,7 @@ main(int argc, char *argv[])
      a69:	83 c4 10             	add    $0x10,%esp
      a6c:	83 ec 04             	sub    $0x4,%esp
      a6f:	56                   	push   %esi
-     a70:	68 80 85 00 00       	push   $0x8580
+     a70:	68 a0 86 00 00       	push   $0x86a0
      a75:	ff 75 e0             	push   -0x20(%ebp)
      a78:	e8 6e 2e 00 00       	call   38eb <read>
      a7d:	83 c4 10             	add    $0x10,%esp
@@ -1020,7 +1020,7 @@ main(int argc, char *argv[])
         if((buf[i] & 0xff) != (seq++ & 0xff)){
      a90:	89 da                	mov    %ebx,%edx
      a92:	83 c3 01             	add    $0x1,%ebx
-     a95:	38 90 80 85 00 00    	cmp    %dl,0x8580(%eax)
+     a95:	38 90 a0 86 00 00    	cmp    %dl,0x86a0(%eax)
      a9b:	75 18                	jne    ab5 <pipe1+0x95>
       for(i = 0; i < n; i++){
      a9d:	83 c0 01             	add    $0x1,%eax
@@ -1036,7 +1036,7 @@ main(int argc, char *argv[])
      ab3:	eb b7                	jmp    a6c <pipe1+0x4c>
           printf(1, "pipe1 oops 2\n");
      ab5:	83 ec 08             	sub    $0x8,%esp
-     ab8:	68 ae 40 00 00       	push   $0x40ae
+     ab8:	68 66 41 00 00       	push   $0x4166
      abd:	6a 01                	push   $0x1
      abf:	e8 6c 2f 00 00       	call   3a30 <printf>
      ac4:	83 c4 10             	add    $0x10,%esp
@@ -1063,7 +1063,7 @@ main(int argc, char *argv[])
       for(i = 0; i < 1033; i++)
      aeb:	83 c0 01             	add    $0x1,%eax
         buf[i] = seq++;
-     aee:	88 90 7f 85 00 00    	mov    %dl,0x857f(%eax)
+     aee:	88 90 9f 86 00 00    	mov    %dl,0x869f(%eax)
       for(i = 0; i < 1033; i++)
      af4:	3d 09 04 00 00       	cmp    $0x409,%eax
      af9:	75 ed                	jne    ae8 <pipe1+0xc8>
@@ -1073,7 +1073,7 @@ main(int argc, char *argv[])
      afe:	81 c3 09 04 00 00    	add    $0x409,%ebx
       if(write(fds[1], buf, 1033) != 1033){
      b04:	68 09 04 00 00       	push   $0x409
-     b09:	68 80 85 00 00       	push   $0x8580
+     b09:	68 a0 86 00 00       	push   $0x86a0
      b0e:	ff 75 e4             	push   -0x1c(%ebp)
      b11:	e8 dd 2d 00 00       	call   38f3 <write>
      b16:	83 c4 10             	add    $0x10,%esp
@@ -1096,7 +1096,7 @@ main(int argc, char *argv[])
   printf(1, "pipe1 ok\n");
      b46:	5a                   	pop    %edx
      b47:	59                   	pop    %ecx
-     b48:	68 d3 40 00 00       	push   $0x40d3
+     b48:	68 8b 41 00 00       	push   $0x418b
      b4d:	6a 01                	push   $0x1
      b4f:	e8 dc 2e 00 00       	call   3a30 <printf>
      b54:	83 c4 10             	add    $0x10,%esp
@@ -1104,7 +1104,7 @@ main(int argc, char *argv[])
       printf(1, "pipe1 oops 3 total %d\n", total);
      b5c:	53                   	push   %ebx
      b5d:	ff 75 d4             	push   -0x2c(%ebp)
-     b60:	68 bc 40 00 00       	push   $0x40bc
+     b60:	68 74 41 00 00       	push   $0x4174
      b65:	6a 01                	push   $0x1
      b67:	e8 c4 2e 00 00       	call   3a30 <printf>
       exit();
@@ -1112,7 +1112,7 @@ main(int argc, char *argv[])
     printf(1, "pipe() failed\n");
      b71:	57                   	push   %edi
      b72:	57                   	push   %edi
-     b73:	68 91 40 00 00       	push   $0x4091
+     b73:	68 49 41 00 00       	push   $0x4149
      b78:	6a 01                	push   $0x1
      b7a:	e8 b1 2e 00 00       	call   3a30 <printf>
     exit();
@@ -1120,7 +1120,7 @@ main(int argc, char *argv[])
     printf(1, "fork() failed\n");
      b84:	50                   	push   %eax
      b85:	50                   	push   %eax
-     b86:	68 dd 40 00 00       	push   $0x40dd
+     b86:	68 95 41 00 00       	push   $0x4195
      b8b:	6a 01                	push   $0x1
      b8d:	e8 9e 2e 00 00       	call   3a30 <printf>
     exit();
@@ -1128,7 +1128,7 @@ main(int argc, char *argv[])
         printf(1, "pipe1 oops 1\n");
      b97:	56                   	push   %esi
      b98:	56                   	push   %esi
-     b99:	68 a0 40 00 00       	push   $0x40a0
+     b99:	68 58 41 00 00       	push   $0x4158
      b9e:	6a 01                	push   $0x1
      ba0:	e8 8b 2e 00 00       	call   3a30 <printf>
         exit();
@@ -1144,7 +1144,7 @@ main(int argc, char *argv[])
      bb5:	53                   	push   %ebx
      bb6:	83 ec 24             	sub    $0x24,%esp
   printf(1, "preempt: ");
-     bb9:	68 ec 40 00 00       	push   $0x40ec
+     bb9:	68 a4 41 00 00       	push   $0x41a4
      bbe:	6a 01                	push   $0x1
      bc0:	e8 6b 2e 00 00       	call   3a30 <printf>
   pid1 = fork();
@@ -1189,7 +1189,7 @@ main(int argc, char *argv[])
     if(write(pfds[1], "x", 1) != 1)
      c15:	83 c4 0c             	add    $0xc,%esp
      c18:	6a 01                	push   $0x1
-     c1a:	68 b1 46 00 00       	push   $0x46b1
+     c1a:	68 69 47 00 00       	push   $0x4769
      c1f:	ff 75 e4             	push   -0x1c(%ebp)
      c22:	e8 cc 2c 00 00       	call   38f3 <write>
      c27:	83 c4 10             	add    $0x10,%esp
@@ -1211,7 +1211,7 @@ main(int argc, char *argv[])
   if(read(pfds[0], buf, sizeof(buf)) != 1){
      c53:	83 c4 0c             	add    $0xc,%esp
      c56:	68 00 20 00 00       	push   $0x2000
-     c5b:	68 80 85 00 00       	push   $0x8580
+     c5b:	68 a0 86 00 00       	push   $0x86a0
      c60:	ff 75 e0             	push   -0x20(%ebp)
      c63:	e8 83 2c 00 00       	call   38eb <read>
      c68:	83 c4 10             	add    $0x10,%esp
@@ -1224,7 +1224,7 @@ main(int argc, char *argv[])
   printf(1, "kill... ");
      c7b:	58                   	pop    %eax
      c7c:	5a                   	pop    %edx
-     c7d:	68 1d 41 00 00       	push   $0x411d
+     c7d:	68 d5 41 00 00       	push   $0x41d5
      c82:	6a 01                	push   $0x1
      c84:	e8 a7 2d 00 00       	call   3a30 <printf>
   kill(pid1);
@@ -1239,7 +1239,7 @@ main(int argc, char *argv[])
   printf(1, "wait... ");
      ca1:	59                   	pop    %ecx
      ca2:	5b                   	pop    %ebx
-     ca3:	68 26 41 00 00       	push   $0x4126
+     ca3:	68 de 41 00 00       	push   $0x41de
      ca8:	6a 01                	push   $0x1
      caa:	e8 81 2d 00 00       	call   3a30 <printf>
   wait();
@@ -1251,7 +1251,7 @@ main(int argc, char *argv[])
   printf(1, "preempt ok\n");
      cbe:	5e                   	pop    %esi
      cbf:	5f                   	pop    %edi
-     cc0:	68 2f 41 00 00       	push   $0x412f
+     cc0:	68 e7 41 00 00       	push   $0x41e7
      cc5:	6a 01                	push   $0x1
      cc7:	e8 64 2d 00 00       	call   3a30 <printf>
      ccc:	83 c4 10             	add    $0x10,%esp
@@ -1264,14 +1264,14 @@ main(int argc, char *argv[])
      cd6:	c3                   	ret    
     printf(1, "preempt read error");
      cd7:	83 ec 08             	sub    $0x8,%esp
-     cda:	68 0a 41 00 00       	push   $0x410a
+     cda:	68 c2 41 00 00       	push   $0x41c2
      cdf:	6a 01                	push   $0x1
      ce1:	e8 4a 2d 00 00       	call   3a30 <printf>
      ce6:	83 c4 10             	add    $0x10,%esp
      ce9:	eb e4                	jmp    ccf <preempt+0x11f>
       printf(1, "preempt write error");
      ceb:	83 ec 08             	sub    $0x8,%esp
-     cee:	68 f6 40 00 00       	push   $0x40f6
+     cee:	68 ae 41 00 00       	push   $0x41ae
      cf3:	6a 01                	push   $0x1
      cf5:	e8 36 2d 00 00       	call   3a30 <printf>
      cfa:	83 c4 10             	add    $0x10,%esp
@@ -1305,7 +1305,7 @@ main(int argc, char *argv[])
      d39:	79 e5                	jns    d20 <exitwait+0x10>
       printf(1, "fork failed\n");
      d3b:	83 ec 08             	sub    $0x8,%esp
-     d3e:	68 99 4c 00 00       	push   $0x4c99
+     d3e:	68 51 4d 00 00       	push   $0x4d51
      d43:	6a 01                	push   $0x1
      d45:	e8 e6 2c 00 00       	call   3a30 <printf>
       return;
@@ -1319,7 +1319,7 @@ main(int argc, char *argv[])
      d54:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
         printf(1, "wait wrong pid\n");
      d58:	83 ec 08             	sub    $0x8,%esp
-     d5b:	68 3b 41 00 00       	push   $0x413b
+     d5b:	68 f3 41 00 00       	push   $0x41f3
      d60:	6a 01                	push   $0x1
      d62:	e8 c9 2c 00 00       	call   3a30 <printf>
         return;
@@ -1332,7 +1332,7 @@ main(int argc, char *argv[])
      d70:	c3                   	ret    
   printf(1, "exitwait ok\n");
      d71:	83 ec 08             	sub    $0x8,%esp
-     d74:	68 4b 41 00 00       	push   $0x414b
+     d74:	68 03 42 00 00       	push   $0x4203
      d79:	6a 01                	push   $0x1
      d7b:	e8 b0 2c 00 00       	call   3a30 <printf>
      d80:	83 c4 10             	add    $0x10,%esp
@@ -1355,7 +1355,7 @@ main(int argc, char *argv[])
      d96:	53                   	push   %ebx
   printf(1, "mem test\n");
      d97:	83 ec 08             	sub    $0x8,%esp
-     d9a:	68 58 41 00 00       	push   $0x4158
+     d9a:	68 10 42 00 00       	push   $0x4210
      d9f:	6a 01                	push   $0x1
      da1:	e8 8a 2c 00 00       	call   3a30 <printf>
   ppid = getpid();
@@ -1410,7 +1410,7 @@ main(int argc, char *argv[])
     printf(1, "mem ok\n");
      e11:	58                   	pop    %eax
      e12:	5a                   	pop    %edx
-     e13:	68 7c 41 00 00       	push   $0x417c
+     e13:	68 34 42 00 00       	push   $0x4234
      e18:	6a 01                	push   $0x1
      e1a:	e8 11 2c 00 00       	call   3a30 <printf>
     exit();
@@ -1418,7 +1418,7 @@ main(int argc, char *argv[])
      e24:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
       printf(1, "couldn't allocate mem?!!\n");
      e28:	83 ec 08             	sub    $0x8,%esp
-     e2b:	68 62 41 00 00       	push   $0x4162
+     e2b:	68 1a 42 00 00       	push   $0x421a
      e30:	6a 01                	push   $0x1
      e32:	e8 f9 2b 00 00       	call   3a30 <printf>
       kill(ppid);
@@ -1446,17 +1446,17 @@ main(int argc, char *argv[])
      e65:	53                   	push   %ebx
      e66:	83 ec 34             	sub    $0x34,%esp
   printf(1, "sharedfd test\n");
-     e69:	68 84 41 00 00       	push   $0x4184
+     e69:	68 3c 42 00 00       	push   $0x423c
      e6e:	6a 01                	push   $0x1
      e70:	e8 bb 2b 00 00       	call   3a30 <printf>
   unlink("sharedfd");
-     e75:	c7 04 24 93 41 00 00 	movl   $0x4193,(%esp)
+     e75:	c7 04 24 4b 42 00 00 	movl   $0x424b,(%esp)
      e7c:	e8 a2 2a 00 00       	call   3923 <unlink>
   fd = open("sharedfd", O_CREATE|O_RDWR);
      e81:	5b                   	pop    %ebx
      e82:	5e                   	pop    %esi
      e83:	68 02 02 00 00       	push   $0x202
-     e88:	68 93 41 00 00       	push   $0x4193
+     e88:	68 4b 42 00 00       	push   $0x424b
      e8d:	e8 81 2a 00 00       	call   3913 <open>
   if(fd < 0){
      e92:	83 c4 10             	add    $0x10,%esp
@@ -1499,7 +1499,7 @@ main(int argc, char *argv[])
      ee7:	74 e7                	je     ed0 <sharedfd+0x70>
       printf(1, "fstests: write sharedfd failed\n");
      ee9:	83 ec 08             	sub    $0x8,%esp
-     eec:	68 84 4e 00 00       	push   $0x4e84
+     eec:	68 3c 4f 00 00       	push   $0x4f3c
      ef1:	6a 01                	push   $0x1
      ef3:	e8 38 2b 00 00       	call   3a30 <printf>
       break;
@@ -1522,7 +1522,7 @@ main(int argc, char *argv[])
      f19:	58                   	pop    %eax
      f1a:	5a                   	pop    %edx
      f1b:	6a 00                	push   $0x0
-     f1d:	68 93 41 00 00       	push   $0x4193
+     f1d:	68 4b 42 00 00       	push   $0x424b
      f22:	e8 ec 29 00 00       	call   3913 <open>
   if(fd < 0){
      f27:	83 c4 10             	add    $0x10,%esp
@@ -1572,7 +1572,7 @@ main(int argc, char *argv[])
      f83:	ff 75 d0             	push   -0x30(%ebp)
      f86:	e8 70 29 00 00       	call   38fb <close>
   unlink("sharedfd");
-     f8b:	c7 04 24 93 41 00 00 	movl   $0x4193,(%esp)
+     f8b:	c7 04 24 4b 42 00 00 	movl   $0x424b,(%esp)
      f92:	e8 8c 29 00 00       	call   3923 <unlink>
   if(nc == 10000 && np == 10000){
      f97:	8b 55 d4             	mov    -0x2c(%ebp),%edx
@@ -1583,7 +1583,7 @@ main(int argc, char *argv[])
      fab:	75 53                	jne    1000 <sharedfd+0x1a0>
     printf(1, "sharedfd ok\n");
      fad:	83 ec 08             	sub    $0x8,%esp
-     fb0:	68 9c 41 00 00       	push   $0x419c
+     fb0:	68 54 42 00 00       	push   $0x4254
      fb5:	6a 01                	push   $0x1
      fb7:	e8 74 2a 00 00       	call   3a30 <printf>
      fbc:	83 c4 10             	add    $0x10,%esp
@@ -1596,7 +1596,7 @@ main(int argc, char *argv[])
      fc6:	c3                   	ret    
     printf(1, "fstests: cannot open sharedfd for writing");
      fc7:	83 ec 08             	sub    $0x8,%esp
-     fca:	68 58 4e 00 00       	push   $0x4e58
+     fca:	68 10 4f 00 00       	push   $0x4f10
      fcf:	6a 01                	push   $0x1
      fd1:	e8 5a 2a 00 00       	call   3a30 <printf>
     return;
@@ -1610,7 +1610,7 @@ main(int argc, char *argv[])
      fe0:	c3                   	ret    
     printf(1, "fstests: cannot open sharedfd for reading\n");
      fe1:	83 ec 08             	sub    $0x8,%esp
-     fe4:	68 a4 4e 00 00       	push   $0x4ea4
+     fe4:	68 5c 4f 00 00       	push   $0x4f5c
      fe9:	6a 01                	push   $0x1
      feb:	e8 40 2a 00 00       	call   3a30 <printf>
     return;
@@ -1627,7 +1627,7 @@ main(int argc, char *argv[])
     printf(1, "sharedfd oops %d %d\n", nc, np);
     1000:	53                   	push   %ebx
     1001:	52                   	push   %edx
-    1002:	68 a9 41 00 00       	push   $0x41a9
+    1002:	68 61 42 00 00       	push   $0x4261
     1007:	6a 01                	push   $0x1
     1009:	e8 22 2a 00 00       	call   3a30 <printf>
     exit();
@@ -1642,7 +1642,7 @@ main(int argc, char *argv[])
     1023:	57                   	push   %edi
     1024:	56                   	push   %esi
   printf(1, "fourfiles test\n");
-    1025:	be be 41 00 00       	mov    $0x41be,%esi
+    1025:	be 76 42 00 00       	mov    $0x4276,%esi
 {
     102a:	53                   	push   %ebx
   for(pi = 0; pi < 4; pi++){
@@ -1650,14 +1650,14 @@ main(int argc, char *argv[])
 {
     102d:	83 ec 34             	sub    $0x34,%esp
   char *names[] = { "f0", "f1", "f2", "f3" };
-    1030:	c7 45 d8 be 41 00 00 	movl   $0x41be,-0x28(%ebp)
+    1030:	c7 45 d8 76 42 00 00 	movl   $0x4276,-0x28(%ebp)
   printf(1, "fourfiles test\n");
-    1037:	68 c4 41 00 00       	push   $0x41c4
+    1037:	68 7c 42 00 00       	push   $0x427c
     103c:	6a 01                	push   $0x1
   char *names[] = { "f0", "f1", "f2", "f3" };
-    103e:	c7 45 dc 07 43 00 00 	movl   $0x4307,-0x24(%ebp)
-    1045:	c7 45 e0 0b 43 00 00 	movl   $0x430b,-0x20(%ebp)
-    104c:	c7 45 e4 c1 41 00 00 	movl   $0x41c1,-0x1c(%ebp)
+    103e:	c7 45 dc bf 43 00 00 	movl   $0x43bf,-0x24(%ebp)
+    1045:	c7 45 e0 c3 43 00 00 	movl   $0x43c3,-0x20(%ebp)
+    104c:	c7 45 e4 79 42 00 00 	movl   $0x4279,-0x1c(%ebp)
   printf(1, "fourfiles test\n");
     1053:	e8 d8 29 00 00       	call   3a30 <printf>
     1058:	83 c4 10             	add    $0x10,%esp
@@ -1710,7 +1710,7 @@ main(int argc, char *argv[])
     10bf:	90                   	nop
     10c0:	83 ec 04             	sub    $0x4,%esp
     10c3:	68 00 20 00 00       	push   $0x2000
-    10c8:	68 80 85 00 00       	push   $0x8580
+    10c8:	68 a0 86 00 00       	push   $0x86a0
     10cd:	ff 75 d4             	push   -0x2c(%ebp)
     10d0:	e8 16 28 00 00       	call   38eb <read>
     10d5:	83 c4 10             	add    $0x10,%esp
@@ -1721,7 +1721,7 @@ main(int argc, char *argv[])
     10de:	31 c0                	xor    %eax,%eax
         if(buf[j] != '0'+i){
     10e0:	83 fe 01             	cmp    $0x1,%esi
-    10e3:	0f be 88 80 85 00 00 	movsbl 0x8580(%eax),%ecx
+    10e3:	0f be 88 a0 86 00 00 	movsbl 0x86a0(%eax),%ecx
     10ea:	19 d2                	sbb    %edx,%edx
     10ec:	83 c2 31             	add    $0x31,%edx
     10ef:	39 d1                	cmp    %edx,%ecx
@@ -1751,7 +1751,7 @@ main(int argc, char *argv[])
     1129:	75 1a                	jne    1145 <fourfiles+0x125>
   printf(1, "fourfiles ok\n");
     112b:	83 ec 08             	sub    $0x8,%esp
-    112e:	68 02 42 00 00       	push   $0x4202
+    112e:	68 ba 42 00 00       	push   $0x42ba
     1133:	6a 01                	push   $0x1
     1135:	e8 f6 28 00 00       	call   3a30 <printf>
 }
@@ -1766,7 +1766,7 @@ main(int argc, char *argv[])
     114a:	e9 4f ff ff ff       	jmp    109e <fourfiles+0x7e>
           printf(1, "wrong char\n");
     114f:	83 ec 08             	sub    $0x8,%esp
-    1152:	68 e5 41 00 00       	push   $0x41e5
+    1152:	68 9d 42 00 00       	push   $0x429d
     1157:	6a 01                	push   $0x1
     1159:	e8 d2 28 00 00       	call   3a30 <printf>
           exit();
@@ -1789,13 +1789,13 @@ main(int argc, char *argv[])
     1180:	68 00 02 00 00       	push   $0x200
     1185:	53                   	push   %ebx
     1186:	bb 0c 00 00 00       	mov    $0xc,%ebx
-    118b:	68 80 85 00 00       	push   $0x8580
+    118b:	68 a0 86 00 00       	push   $0x86a0
     1190:	e8 ab 25 00 00       	call   3740 <memset>
     1195:	83 c4 10             	add    $0x10,%esp
         if((n = write(fd, buf, 500)) != 500){
     1198:	83 ec 04             	sub    $0x4,%esp
     119b:	68 f4 01 00 00       	push   $0x1f4
-    11a0:	68 80 85 00 00       	push   $0x8580
+    11a0:	68 a0 86 00 00       	push   $0x86a0
     11a5:	56                   	push   %esi
     11a6:	e8 48 27 00 00       	call   38f3 <write>
     11ab:	83 c4 10             	add    $0x10,%esp
@@ -1809,7 +1809,7 @@ main(int argc, char *argv[])
         printf(1, "create failed\n");
     11bf:	51                   	push   %ecx
     11c0:	51                   	push   %ecx
-    11c1:	68 5f 44 00 00       	push   $0x445f
+    11c1:	68 17 45 00 00       	push   $0x4517
     11c6:	6a 01                	push   $0x1
     11c8:	e8 63 28 00 00       	call   3a30 <printf>
         exit();
@@ -1817,7 +1817,7 @@ main(int argc, char *argv[])
     11d2:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
       printf(1, "fork failed\n");
     11d8:	83 ec 08             	sub    $0x8,%esp
-    11db:	68 99 4c 00 00       	push   $0x4c99
+    11db:	68 51 4d 00 00       	push   $0x4d51
     11e0:	6a 01                	push   $0x1
     11e2:	e8 49 28 00 00       	call   3a30 <printf>
       exit();
@@ -1825,7 +1825,7 @@ main(int argc, char *argv[])
       printf(1, "wrong length %d\n", total);
     11ec:	50                   	push   %eax
     11ed:	53                   	push   %ebx
-    11ee:	68 f1 41 00 00       	push   $0x41f1
+    11ee:	68 a9 42 00 00       	push   $0x42a9
     11f3:	6a 01                	push   $0x1
     11f5:	e8 36 28 00 00       	call   3a30 <printf>
       exit();
@@ -1833,7 +1833,7 @@ main(int argc, char *argv[])
           printf(1, "write failed %d\n", n);
     11ff:	52                   	push   %edx
     1200:	50                   	push   %eax
-    1201:	68 d4 41 00 00       	push   $0x41d4
+    1201:	68 8c 42 00 00       	push   $0x428c
     1206:	6a 01                	push   $0x1
     1208:	e8 23 28 00 00       	call   3a30 <printf>
           exit();
@@ -1853,7 +1853,7 @@ main(int argc, char *argv[])
 {
     1228:	83 ec 44             	sub    $0x44,%esp
   printf(1, "createdelete test\n");
-    122b:	68 10 42 00 00       	push   $0x4210
+    122b:	68 c8 42 00 00       	push   $0x42c8
     1230:	6a 01                	push   $0x1
     1232:	e8 f9 27 00 00       	call   3a30 <printf>
     1237:	83 c4 10             	add    $0x10,%esp
@@ -1961,7 +1961,7 @@ main(int argc, char *argv[])
     131f:	75 cf                	jne    12f0 <createdelete+0xd0>
   printf(1, "createdelete ok\n");
     1321:	83 ec 08             	sub    $0x8,%esp
-    1324:	68 23 42 00 00       	push   $0x4223
+    1324:	68 db 42 00 00       	push   $0x42db
     1329:	6a 01                	push   $0x1
     132b:	e8 00 27 00 00       	call   3a30 <printf>
 }
@@ -1979,7 +1979,7 @@ main(int argc, char *argv[])
         printf(1, "oops createdelete %s did exist\n", name);
     1344:	50                   	push   %eax
     1345:	57                   	push   %edi
-    1346:	68 f4 4e 00 00       	push   $0x4ef4
+    1346:	68 ac 4f 00 00       	push   $0x4fac
     134b:	6a 01                	push   $0x1
     134d:	e8 de 26 00 00       	call   3a30 <printf>
         exit();
@@ -2047,7 +2047,7 @@ main(int argc, char *argv[])
             printf(1, "unlink failed\n");
     13d5:	52                   	push   %edx
     13d6:	52                   	push   %edx
-    13d7:	68 11 3e 00 00       	push   $0x3e11
+    13d7:	68 c9 3e 00 00       	push   $0x3ec9
     13dc:	6a 01                	push   $0x1
     13de:	e8 4d 26 00 00       	call   3a30 <printf>
             exit();
@@ -2059,21 +2059,21 @@ main(int argc, char *argv[])
         printf(1, "oops createdelete %s didn't exist\n", name);
     13f5:	83 ec 04             	sub    $0x4,%esp
     13f8:	57                   	push   %edi
-    13f9:	68 d0 4e 00 00       	push   $0x4ed0
+    13f9:	68 88 4f 00 00       	push   $0x4f88
     13fe:	6a 01                	push   $0x1
     1400:	e8 2b 26 00 00       	call   3a30 <printf>
         exit();
     1405:	e8 c9 24 00 00       	call   38d3 <exit>
       printf(1, "fork failed\n");
     140a:	83 ec 08             	sub    $0x8,%esp
-    140d:	68 99 4c 00 00       	push   $0x4c99
+    140d:	68 51 4d 00 00       	push   $0x4d51
     1412:	6a 01                	push   $0x1
     1414:	e8 17 26 00 00       	call   3a30 <printf>
       exit();
     1419:	e8 b5 24 00 00       	call   38d3 <exit>
           printf(1, "create failed\n");
     141e:	83 ec 08             	sub    $0x8,%esp
-    1421:	68 5f 44 00 00       	push   $0x445f
+    1421:	68 17 45 00 00       	push   $0x4517
     1426:	6a 01                	push   $0x1
     1428:	e8 03 26 00 00       	call   3a30 <printf>
           exit();
@@ -2089,14 +2089,14 @@ main(int argc, char *argv[])
     1444:	53                   	push   %ebx
   printf(1, "unlinkread test\n");
     1445:	83 ec 08             	sub    $0x8,%esp
-    1448:	68 34 42 00 00       	push   $0x4234
+    1448:	68 ec 42 00 00       	push   $0x42ec
     144d:	6a 01                	push   $0x1
     144f:	e8 dc 25 00 00       	call   3a30 <printf>
   fd = open("unlinkread", O_CREATE | O_RDWR);
     1454:	5b                   	pop    %ebx
     1455:	5e                   	pop    %esi
     1456:	68 02 02 00 00       	push   $0x202
-    145b:	68 45 42 00 00       	push   $0x4245
+    145b:	68 fd 42 00 00       	push   $0x42fd
     1460:	e8 ae 24 00 00       	call   3913 <open>
   if(fd < 0){
     1465:	83 c4 10             	add    $0x10,%esp
@@ -2106,7 +2106,7 @@ main(int argc, char *argv[])
     1470:	83 ec 04             	sub    $0x4,%esp
     1473:	89 c3                	mov    %eax,%ebx
     1475:	6a 05                	push   $0x5
-    1477:	68 6a 42 00 00       	push   $0x426a
+    1477:	68 22 43 00 00       	push   $0x4322
     147c:	50                   	push   %eax
     147d:	e8 71 24 00 00       	call   38f3 <write>
   close(fd);
@@ -2116,7 +2116,7 @@ main(int argc, char *argv[])
     148a:	58                   	pop    %eax
     148b:	5a                   	pop    %edx
     148c:	6a 02                	push   $0x2
-    148e:	68 45 42 00 00       	push   $0x4245
+    148e:	68 fd 42 00 00       	push   $0x42fd
     1493:	e8 7b 24 00 00       	call   3913 <open>
   if(fd < 0){
     1498:	83 c4 10             	add    $0x10,%esp
@@ -2127,7 +2127,7 @@ main(int argc, char *argv[])
     149f:	0f 88 10 01 00 00    	js     15b5 <unlinkread+0x175>
   if(unlink("unlinkread") != 0){
     14a5:	83 ec 0c             	sub    $0xc,%esp
-    14a8:	68 45 42 00 00       	push   $0x4245
+    14a8:	68 fd 42 00 00       	push   $0x42fd
     14ad:	e8 71 24 00 00       	call   3923 <unlink>
     14b2:	83 c4 10             	add    $0x10,%esp
     14b5:	85 c0                	test   %eax,%eax
@@ -2135,7 +2135,7 @@ main(int argc, char *argv[])
   fd1 = open("unlinkread", O_CREATE | O_RDWR);
     14bd:	83 ec 08             	sub    $0x8,%esp
     14c0:	68 02 02 00 00       	push   $0x202
-    14c5:	68 45 42 00 00       	push   $0x4245
+    14c5:	68 fd 42 00 00       	push   $0x42fd
     14ca:	e8 44 24 00 00       	call   3913 <open>
   write(fd1, "yyy", 3);
     14cf:	83 c4 0c             	add    $0xc,%esp
@@ -2143,7 +2143,7 @@ main(int argc, char *argv[])
   fd1 = open("unlinkread", O_CREATE | O_RDWR);
     14d4:	89 c6                	mov    %eax,%esi
   write(fd1, "yyy", 3);
-    14d6:	68 a2 42 00 00       	push   $0x42a2
+    14d6:	68 5a 43 00 00       	push   $0x435a
     14db:	50                   	push   %eax
     14dc:	e8 12 24 00 00       	call   38f3 <write>
   close(fd1);
@@ -2152,19 +2152,19 @@ main(int argc, char *argv[])
   if(read(fd, buf, sizeof(buf)) != 5){
     14e9:	83 c4 0c             	add    $0xc,%esp
     14ec:	68 00 20 00 00       	push   $0x2000
-    14f1:	68 80 85 00 00       	push   $0x8580
+    14f1:	68 a0 86 00 00       	push   $0x86a0
     14f6:	53                   	push   %ebx
     14f7:	e8 ef 23 00 00       	call   38eb <read>
     14fc:	83 c4 10             	add    $0x10,%esp
     14ff:	83 f8 05             	cmp    $0x5,%eax
     1502:	0f 85 87 00 00 00    	jne    158f <unlinkread+0x14f>
   if(buf[0] != 'h'){
-    1508:	80 3d 80 85 00 00 68 	cmpb   $0x68,0x8580
+    1508:	80 3d a0 86 00 00 68 	cmpb   $0x68,0x86a0
     150f:	75 6b                	jne    157c <unlinkread+0x13c>
   if(write(fd, buf, 10) != 10){
     1511:	83 ec 04             	sub    $0x4,%esp
     1514:	6a 0a                	push   $0xa
-    1516:	68 80 85 00 00       	push   $0x8580
+    1516:	68 a0 86 00 00       	push   $0x86a0
     151b:	53                   	push   %ebx
     151c:	e8 d2 23 00 00       	call   38f3 <write>
     1521:	83 c4 10             	add    $0x10,%esp
@@ -2175,12 +2175,12 @@ main(int argc, char *argv[])
     152c:	53                   	push   %ebx
     152d:	e8 c9 23 00 00       	call   38fb <close>
   unlink("unlinkread");
-    1532:	c7 04 24 45 42 00 00 	movl   $0x4245,(%esp)
+    1532:	c7 04 24 fd 42 00 00 	movl   $0x42fd,(%esp)
     1539:	e8 e5 23 00 00       	call   3923 <unlink>
   printf(1, "unlinkread ok\n");
     153e:	58                   	pop    %eax
     153f:	5a                   	pop    %edx
-    1540:	68 ed 42 00 00       	push   $0x42ed
+    1540:	68 a5 43 00 00       	push   $0x43a5
     1545:	6a 01                	push   $0x1
     1547:	e8 e4 24 00 00       	call   3a30 <printf>
 }
@@ -2193,7 +2193,7 @@ main(int argc, char *argv[])
     printf(1, "create unlinkread failed\n");
     1556:	51                   	push   %ecx
     1557:	51                   	push   %ecx
-    1558:	68 50 42 00 00       	push   $0x4250
+    1558:	68 08 43 00 00       	push   $0x4308
     155d:	6a 01                	push   $0x1
     155f:	e8 cc 24 00 00       	call   3a30 <printf>
     exit();
@@ -2201,7 +2201,7 @@ main(int argc, char *argv[])
     printf(1, "unlinkread write failed\n");
     1569:	51                   	push   %ecx
     156a:	51                   	push   %ecx
-    156b:	68 d4 42 00 00       	push   $0x42d4
+    156b:	68 8c 43 00 00       	push   $0x438c
     1570:	6a 01                	push   $0x1
     1572:	e8 b9 24 00 00       	call   3a30 <printf>
     exit();
@@ -2209,7 +2209,7 @@ main(int argc, char *argv[])
     printf(1, "unlinkread wrong data\n");
     157c:	53                   	push   %ebx
     157d:	53                   	push   %ebx
-    157e:	68 bd 42 00 00       	push   $0x42bd
+    157e:	68 75 43 00 00       	push   $0x4375
     1583:	6a 01                	push   $0x1
     1585:	e8 a6 24 00 00       	call   3a30 <printf>
     exit();
@@ -2217,7 +2217,7 @@ main(int argc, char *argv[])
     printf(1, "unlinkread read failed");
     158f:	56                   	push   %esi
     1590:	56                   	push   %esi
-    1591:	68 a6 42 00 00       	push   $0x42a6
+    1591:	68 5e 43 00 00       	push   $0x435e
     1596:	6a 01                	push   $0x1
     1598:	e8 93 24 00 00       	call   3a30 <printf>
     exit();
@@ -2225,7 +2225,7 @@ main(int argc, char *argv[])
     printf(1, "unlink unlinkread failed\n");
     15a2:	50                   	push   %eax
     15a3:	50                   	push   %eax
-    15a4:	68 88 42 00 00       	push   $0x4288
+    15a4:	68 40 43 00 00       	push   $0x4340
     15a9:	6a 01                	push   $0x1
     15ab:	e8 80 24 00 00       	call   3a30 <printf>
     exit();
@@ -2233,7 +2233,7 @@ main(int argc, char *argv[])
     printf(1, "open unlinkread failed\n");
     15b5:	50                   	push   %eax
     15b6:	50                   	push   %eax
-    15b7:	68 70 42 00 00       	push   $0x4270
+    15b7:	68 28 43 00 00       	push   $0x4328
     15bc:	6a 01                	push   $0x1
     15be:	e8 6d 24 00 00       	call   3a30 <printf>
     exit();
@@ -2248,20 +2248,20 @@ main(int argc, char *argv[])
     15d3:	53                   	push   %ebx
     15d4:	83 ec 0c             	sub    $0xc,%esp
   printf(1, "linktest\n");
-    15d7:	68 fc 42 00 00       	push   $0x42fc
+    15d7:	68 b4 43 00 00       	push   $0x43b4
     15dc:	6a 01                	push   $0x1
     15de:	e8 4d 24 00 00       	call   3a30 <printf>
   unlink("lf1");
-    15e3:	c7 04 24 06 43 00 00 	movl   $0x4306,(%esp)
+    15e3:	c7 04 24 be 43 00 00 	movl   $0x43be,(%esp)
     15ea:	e8 34 23 00 00       	call   3923 <unlink>
   unlink("lf2");
-    15ef:	c7 04 24 0a 43 00 00 	movl   $0x430a,(%esp)
+    15ef:	c7 04 24 c2 43 00 00 	movl   $0x43c2,(%esp)
     15f6:	e8 28 23 00 00       	call   3923 <unlink>
   fd = open("lf1", O_CREATE|O_RDWR);
     15fb:	58                   	pop    %eax
     15fc:	5a                   	pop    %edx
     15fd:	68 02 02 00 00       	push   $0x202
-    1602:	68 06 43 00 00       	push   $0x4306
+    1602:	68 be 43 00 00       	push   $0x43be
     1607:	e8 07 23 00 00       	call   3913 <open>
   if(fd < 0){
     160c:	83 c4 10             	add    $0x10,%esp
@@ -2271,7 +2271,7 @@ main(int argc, char *argv[])
     1617:	83 ec 04             	sub    $0x4,%esp
     161a:	89 c3                	mov    %eax,%ebx
     161c:	6a 05                	push   $0x5
-    161e:	68 6a 42 00 00       	push   $0x426a
+    161e:	68 22 43 00 00       	push   $0x4322
     1623:	50                   	push   %eax
     1624:	e8 ca 22 00 00       	call   38f3 <write>
     1629:	83 c4 10             	add    $0x10,%esp
@@ -2284,21 +2284,21 @@ main(int argc, char *argv[])
   if(link("lf1", "lf2") < 0){
     163e:	5b                   	pop    %ebx
     163f:	58                   	pop    %eax
-    1640:	68 0a 43 00 00       	push   $0x430a
-    1645:	68 06 43 00 00       	push   $0x4306
+    1640:	68 c2 43 00 00       	push   $0x43c2
+    1645:	68 be 43 00 00       	push   $0x43be
     164a:	e8 e4 22 00 00       	call   3933 <link>
     164f:	83 c4 10             	add    $0x10,%esp
     1652:	85 c0                	test   %eax,%eax
     1654:	0f 88 60 01 00 00    	js     17ba <linktest+0x1ea>
   unlink("lf1");
     165a:	83 ec 0c             	sub    $0xc,%esp
-    165d:	68 06 43 00 00       	push   $0x4306
+    165d:	68 be 43 00 00       	push   $0x43be
     1662:	e8 bc 22 00 00       	call   3923 <unlink>
   if(open("lf1", 0) >= 0){
     1667:	58                   	pop    %eax
     1668:	5a                   	pop    %edx
     1669:	6a 00                	push   $0x0
-    166b:	68 06 43 00 00       	push   $0x4306
+    166b:	68 be 43 00 00       	push   $0x43be
     1670:	e8 9e 22 00 00       	call   3913 <open>
     1675:	83 c4 10             	add    $0x10,%esp
     1678:	85 c0                	test   %eax,%eax
@@ -2306,7 +2306,7 @@ main(int argc, char *argv[])
   fd = open("lf2", 0);
     1680:	83 ec 08             	sub    $0x8,%esp
     1683:	6a 00                	push   $0x0
-    1685:	68 0a 43 00 00       	push   $0x430a
+    1685:	68 c2 43 00 00       	push   $0x43c2
     168a:	e8 84 22 00 00       	call   3913 <open>
   if(fd < 0){
     168f:	83 c4 10             	add    $0x10,%esp
@@ -2318,7 +2318,7 @@ main(int argc, char *argv[])
   if(read(fd, buf, sizeof(buf)) != 5){
     169c:	83 ec 04             	sub    $0x4,%esp
     169f:	68 00 20 00 00       	push   $0x2000
-    16a4:	68 80 85 00 00       	push   $0x8580
+    16a4:	68 a0 86 00 00       	push   $0x86a0
     16a9:	50                   	push   %eax
     16aa:	e8 3c 22 00 00       	call   38eb <read>
     16af:	83 c4 10             	add    $0x10,%esp
@@ -2331,36 +2331,36 @@ main(int argc, char *argv[])
   if(link("lf2", "lf2") >= 0){
     16c4:	58                   	pop    %eax
     16c5:	5a                   	pop    %edx
-    16c6:	68 0a 43 00 00       	push   $0x430a
-    16cb:	68 0a 43 00 00       	push   $0x430a
+    16c6:	68 c2 43 00 00       	push   $0x43c2
+    16cb:	68 c2 43 00 00       	push   $0x43c2
     16d0:	e8 5e 22 00 00       	call   3933 <link>
     16d5:	83 c4 10             	add    $0x10,%esp
     16d8:	85 c0                	test   %eax,%eax
     16da:	0f 89 8e 00 00 00    	jns    176e <linktest+0x19e>
   unlink("lf2");
     16e0:	83 ec 0c             	sub    $0xc,%esp
-    16e3:	68 0a 43 00 00       	push   $0x430a
+    16e3:	68 c2 43 00 00       	push   $0x43c2
     16e8:	e8 36 22 00 00       	call   3923 <unlink>
   if(link("lf2", "lf1") >= 0){
     16ed:	59                   	pop    %ecx
     16ee:	5b                   	pop    %ebx
-    16ef:	68 06 43 00 00       	push   $0x4306
-    16f4:	68 0a 43 00 00       	push   $0x430a
+    16ef:	68 be 43 00 00       	push   $0x43be
+    16f4:	68 c2 43 00 00       	push   $0x43c2
     16f9:	e8 35 22 00 00       	call   3933 <link>
     16fe:	83 c4 10             	add    $0x10,%esp
     1701:	85 c0                	test   %eax,%eax
     1703:	79 56                	jns    175b <linktest+0x18b>
   if(link(".", "lf1") >= 0){
     1705:	83 ec 08             	sub    $0x8,%esp
-    1708:	68 06 43 00 00       	push   $0x4306
-    170d:	68 ce 45 00 00       	push   $0x45ce
+    1708:	68 be 43 00 00       	push   $0x43be
+    170d:	68 86 46 00 00       	push   $0x4686
     1712:	e8 1c 22 00 00       	call   3933 <link>
     1717:	83 c4 10             	add    $0x10,%esp
     171a:	85 c0                	test   %eax,%eax
     171c:	79 2a                	jns    1748 <linktest+0x178>
   printf(1, "linktest ok\n");
     171e:	83 ec 08             	sub    $0x8,%esp
-    1721:	68 a4 43 00 00       	push   $0x43a4
+    1721:	68 5c 44 00 00       	push   $0x445c
     1726:	6a 01                	push   $0x1
     1728:	e8 03 23 00 00       	call   3a30 <printf>
 }
@@ -2371,7 +2371,7 @@ main(int argc, char *argv[])
     printf(1, "create lf1 failed\n");
     1735:	50                   	push   %eax
     1736:	50                   	push   %eax
-    1737:	68 0e 43 00 00       	push   $0x430e
+    1737:	68 c6 43 00 00       	push   $0x43c6
     173c:	6a 01                	push   $0x1
     173e:	e8 ed 22 00 00       	call   3a30 <printf>
     exit();
@@ -2379,7 +2379,7 @@ main(int argc, char *argv[])
     printf(1, "link . lf1 succeeded! oops\n");
     1748:	50                   	push   %eax
     1749:	50                   	push   %eax
-    174a:	68 88 43 00 00       	push   $0x4388
+    174a:	68 40 44 00 00       	push   $0x4440
     174f:	6a 01                	push   $0x1
     1751:	e8 da 22 00 00       	call   3a30 <printf>
     exit();
@@ -2387,7 +2387,7 @@ main(int argc, char *argv[])
     printf(1, "link non-existant succeeded! oops\n");
     175b:	52                   	push   %edx
     175c:	52                   	push   %edx
-    175d:	68 3c 4f 00 00       	push   $0x4f3c
+    175d:	68 f4 4f 00 00       	push   $0x4ff4
     1762:	6a 01                	push   $0x1
     1764:	e8 c7 22 00 00       	call   3a30 <printf>
     exit();
@@ -2395,7 +2395,7 @@ main(int argc, char *argv[])
     printf(1, "link lf2 lf2 succeeded! oops\n");
     176e:	50                   	push   %eax
     176f:	50                   	push   %eax
-    1770:	68 6a 43 00 00       	push   $0x436a
+    1770:	68 22 44 00 00       	push   $0x4422
     1775:	6a 01                	push   $0x1
     1777:	e8 b4 22 00 00       	call   3a30 <printf>
     exit();
@@ -2403,7 +2403,7 @@ main(int argc, char *argv[])
     printf(1, "read lf2 failed\n");
     1781:	51                   	push   %ecx
     1782:	51                   	push   %ecx
-    1783:	68 59 43 00 00       	push   $0x4359
+    1783:	68 11 44 00 00       	push   $0x4411
     1788:	6a 01                	push   $0x1
     178a:	e8 a1 22 00 00       	call   3a30 <printf>
     exit();
@@ -2411,7 +2411,7 @@ main(int argc, char *argv[])
     printf(1, "open lf2 failed\n");
     1794:	53                   	push   %ebx
     1795:	53                   	push   %ebx
-    1796:	68 48 43 00 00       	push   $0x4348
+    1796:	68 00 44 00 00       	push   $0x4400
     179b:	6a 01                	push   $0x1
     179d:	e8 8e 22 00 00       	call   3a30 <printf>
     exit();
@@ -2419,7 +2419,7 @@ main(int argc, char *argv[])
     printf(1, "unlinked lf1 but it is still there!\n");
     17a7:	50                   	push   %eax
     17a8:	50                   	push   %eax
-    17a9:	68 14 4f 00 00       	push   $0x4f14
+    17a9:	68 cc 4f 00 00       	push   $0x4fcc
     17ae:	6a 01                	push   $0x1
     17b0:	e8 7b 22 00 00       	call   3a30 <printf>
     exit();
@@ -2427,7 +2427,7 @@ main(int argc, char *argv[])
     printf(1, "link lf1 lf2 failed\n");
     17ba:	51                   	push   %ecx
     17bb:	51                   	push   %ecx
-    17bc:	68 33 43 00 00       	push   $0x4333
+    17bc:	68 eb 43 00 00       	push   $0x43eb
     17c1:	6a 01                	push   $0x1
     17c3:	e8 68 22 00 00       	call   3a30 <printf>
     exit();
@@ -2435,7 +2435,7 @@ main(int argc, char *argv[])
     printf(1, "write lf1 failed\n");
     17cd:	50                   	push   %eax
     17ce:	50                   	push   %eax
-    17cf:	68 21 43 00 00       	push   $0x4321
+    17cf:	68 d9 43 00 00       	push   $0x43d9
     17d4:	6a 01                	push   $0x1
     17d6:	e8 55 22 00 00       	call   3a30 <printf>
     exit();
@@ -2454,7 +2454,7 @@ main(int argc, char *argv[])
     17e8:	8d 5d ad             	lea    -0x53(%ebp),%ebx
     17eb:	83 ec 64             	sub    $0x64,%esp
   printf(1, "concreate test\n");
-    17ee:	68 b1 43 00 00       	push   $0x43b1
+    17ee:	68 69 44 00 00       	push   $0x4469
     17f3:	6a 01                	push   $0x1
     17f5:	e8 36 22 00 00       	call   3a30 <printf>
   file[0] = 'C';
@@ -2525,7 +2525,7 @@ main(int argc, char *argv[])
         printf(1, "concreate create %s failed\n", file);
     1895:	83 ec 04             	sub    $0x4,%esp
     1898:	53                   	push   %ebx
-    1899:	68 c4 43 00 00       	push   $0x43c4
+    1899:	68 7c 44 00 00       	push   $0x447c
     189e:	6a 01                	push   $0x1
     18a0:	e8 8b 21 00 00       	call   3a30 <printf>
         exit();
@@ -2534,7 +2534,7 @@ main(int argc, char *argv[])
       link("C0", file);
     18b0:	83 ec 08             	sub    $0x8,%esp
     18b3:	53                   	push   %ebx
-    18b4:	68 c1 43 00 00       	push   $0x43c1
+    18b4:	68 79 44 00 00       	push   $0x4479
     18b9:	e8 75 20 00 00       	call   3933 <link>
     18be:	83 c4 10             	add    $0x10,%esp
       exit();
@@ -2547,7 +2547,7 @@ main(int argc, char *argv[])
     18d3:	83 c6 01             	add    $0x1,%esi
       link("C0", file);
     18d6:	53                   	push   %ebx
-    18d7:	68 c1 43 00 00       	push   $0x43c1
+    18d7:	68 79 44 00 00       	push   $0x4479
     18dc:	e8 52 20 00 00       	call   3933 <link>
     18e1:	83 c4 10             	add    $0x10,%esp
       wait();
@@ -2566,7 +2566,7 @@ main(int argc, char *argv[])
     1902:	5e                   	pop    %esi
     1903:	5f                   	pop    %edi
     1904:	6a 00                	push   $0x0
-    1906:	68 ce 45 00 00       	push   $0x45ce
+    1906:	68 86 46 00 00       	push   $0x4686
     190b:	8d 7d b0             	lea    -0x50(%ebp),%edi
     190e:	e8 00 20 00 00       	call   3913 <open>
   n = 0;
@@ -2707,7 +2707,7 @@ main(int argc, char *argv[])
     1a5d:	8d 76 00             	lea    0x0(%esi),%esi
   printf(1, "concreate ok\n");
     1a60:	83 ec 08             	sub    $0x8,%esp
-    1a63:	68 16 44 00 00       	push   $0x4416
+    1a63:	68 ce 44 00 00       	push   $0x44ce
     1a68:	6a 01                	push   $0x1
     1a6a:	e8 c1 1f 00 00       	call   3a30 <printf>
 }
@@ -2719,7 +2719,7 @@ main(int argc, char *argv[])
     1a76:	c3                   	ret    
       printf(1, "fork failed\n");
     1a77:	83 ec 08             	sub    $0x8,%esp
-    1a7a:	68 99 4c 00 00       	push   $0x4c99
+    1a7a:	68 51 4d 00 00       	push   $0x4d51
     1a7f:	6a 01                	push   $0x1
     1a81:	e8 aa 1f 00 00       	call   3a30 <printf>
       exit();
@@ -2727,7 +2727,7 @@ main(int argc, char *argv[])
     printf(1, "concreate not enough files in directory listing\n");
     1a8b:	51                   	push   %ecx
     1a8c:	51                   	push   %ecx
-    1a8d:	68 60 4f 00 00       	push   $0x4f60
+    1a8d:	68 18 50 00 00       	push   $0x5018
     1a92:	6a 01                	push   $0x1
     1a94:	e8 97 1f 00 00       	call   3a30 <printf>
     exit();
@@ -2736,7 +2736,7 @@ main(int argc, char *argv[])
     1a9e:	83 ec 04             	sub    $0x4,%esp
     1aa1:	8d 45 b2             	lea    -0x4e(%ebp),%eax
     1aa4:	50                   	push   %eax
-    1aa5:	68 f9 43 00 00       	push   $0x43f9
+    1aa5:	68 b1 44 00 00       	push   $0x44b1
     1aaa:	6a 01                	push   $0x1
     1aac:	e8 7f 1f 00 00       	call   3a30 <printf>
         exit();
@@ -2745,7 +2745,7 @@ main(int argc, char *argv[])
     1ab6:	83 ec 04             	sub    $0x4,%esp
     1ab9:	8d 45 b2             	lea    -0x4e(%ebp),%eax
     1abc:	50                   	push   %eax
-    1abd:	68 e0 43 00 00       	push   $0x43e0
+    1abd:	68 98 44 00 00       	push   $0x4498
     1ac2:	6a 01                	push   $0x1
     1ac4:	e8 67 1f 00 00       	call   3a30 <printf>
         exit();
@@ -2767,11 +2767,11 @@ main(int argc, char *argv[])
     1ae5:	53                   	push   %ebx
     1ae6:	83 ec 24             	sub    $0x24,%esp
   printf(1, "linkunlink test\n");
-    1ae9:	68 24 44 00 00       	push   $0x4424
+    1ae9:	68 dc 44 00 00       	push   $0x44dc
     1aee:	6a 01                	push   $0x1
     1af0:	e8 3b 1f 00 00       	call   3a30 <printf>
   unlink("x");
-    1af5:	c7 04 24 b1 46 00 00 	movl   $0x46b1,(%esp)
+    1af5:	c7 04 24 69 47 00 00 	movl   $0x4769,(%esp)
     1afc:	e8 22 1e 00 00       	call   3923 <unlink>
   pid = fork();
     1b01:	e8 c5 1d 00 00       	call   38cb <fork>
@@ -2798,7 +2798,7 @@ main(int argc, char *argv[])
     1b33:	74 7b                	je     1bb0 <linkunlink+0xd0>
       unlink("x");
     1b35:	83 ec 0c             	sub    $0xc,%esp
-    1b38:	68 b1 46 00 00       	push   $0x46b1
+    1b38:	68 69 47 00 00       	push   $0x4769
     1b3d:	e8 e1 1d 00 00       	call   3923 <unlink>
     1b42:	83 c4 10             	add    $0x10,%esp
   for(i = 0; i < 100; i++){
@@ -2820,7 +2820,7 @@ main(int argc, char *argv[])
       close(open("x", O_RDWR | O_CREATE));
     1b69:	83 ec 08             	sub    $0x8,%esp
     1b6c:	68 02 02 00 00       	push   $0x202
-    1b71:	68 b1 46 00 00       	push   $0x46b1
+    1b71:	68 69 47 00 00       	push   $0x4769
     1b76:	e8 98 1d 00 00       	call   3913 <open>
     1b7b:	89 04 24             	mov    %eax,(%esp)
     1b7e:	e8 78 1d 00 00       	call   38fb <close>
@@ -2836,7 +2836,7 @@ main(int argc, char *argv[])
     1b92:	e8 44 1d 00 00       	call   38db <wait>
   printf(1, "linkunlink ok\n");
     1b97:	83 ec 08             	sub    $0x8,%esp
-    1b9a:	68 39 44 00 00       	push   $0x4439
+    1b9a:	68 f1 44 00 00       	push   $0x44f1
     1b9f:	6a 01                	push   $0x1
     1ba1:	e8 8a 1e 00 00       	call   3a30 <printf>
 }
@@ -2849,15 +2849,15 @@ main(int argc, char *argv[])
     1bae:	66 90                	xchg   %ax,%ax
       link("cat", "x");
     1bb0:	83 ec 08             	sub    $0x8,%esp
-    1bb3:	68 b1 46 00 00       	push   $0x46b1
-    1bb8:	68 35 44 00 00       	push   $0x4435
+    1bb3:	68 69 47 00 00       	push   $0x4769
+    1bb8:	68 ed 44 00 00       	push   $0x44ed
     1bbd:	e8 71 1d 00 00       	call   3933 <link>
     1bc2:	83 c4 10             	add    $0x10,%esp
     1bc5:	e9 7b ff ff ff       	jmp    1b45 <linkunlink+0x65>
     printf(1, "fork failed\n");
     1bca:	52                   	push   %edx
     1bcb:	52                   	push   %edx
-    1bcc:	68 99 4c 00 00       	push   $0x4c99
+    1bcc:	68 51 4d 00 00       	push   $0x4d51
     1bd1:	6a 01                	push   $0x1
     1bd3:	e8 58 1e 00 00       	call   3a30 <printf>
     exit();
@@ -2876,17 +2876,17 @@ main(int argc, char *argv[])
     1bf5:	53                   	push   %ebx
     1bf6:	83 ec 24             	sub    $0x24,%esp
   printf(1, "bigdir test\n");
-    1bf9:	68 48 44 00 00       	push   $0x4448
+    1bf9:	68 00 45 00 00       	push   $0x4500
     1bfe:	6a 01                	push   $0x1
     1c00:	e8 2b 1e 00 00       	call   3a30 <printf>
   unlink("bd");
-    1c05:	c7 04 24 55 44 00 00 	movl   $0x4455,(%esp)
+    1c05:	c7 04 24 0d 45 00 00 	movl   $0x450d,(%esp)
     1c0c:	e8 12 1d 00 00       	call   3923 <unlink>
   fd = open("bd", O_CREATE);
     1c11:	5a                   	pop    %edx
     1c12:	59                   	pop    %ecx
     1c13:	68 00 02 00 00       	push   $0x200
-    1c18:	68 55 44 00 00       	push   $0x4455
+    1c18:	68 0d 45 00 00       	push   $0x450d
     1c1d:	e8 f1 1c 00 00       	call   3913 <open>
   if(fd < 0){
     1c22:	83 c4 10             	add    $0x10,%esp
@@ -2915,7 +2915,7 @@ main(int argc, char *argv[])
     name[1] = '0' + (i / 64);
     1c4d:	83 c0 30             	add    $0x30,%eax
     if(link("bd", name) != 0){
-    1c50:	68 55 44 00 00       	push   $0x4455
+    1c50:	68 0d 45 00 00       	push   $0x450d
     name[1] = '0' + (i / 64);
     1c55:	88 45 df             	mov    %al,-0x21(%ebp)
     name[2] = '0' + (i % 64);
@@ -2938,7 +2938,7 @@ main(int argc, char *argv[])
     1c7e:	75 c0                	jne    1c40 <bigdir+0x50>
   unlink("bd");
     1c80:	83 ec 0c             	sub    $0xc,%esp
-    1c83:	68 55 44 00 00       	push   $0x4455
+    1c83:	68 0d 45 00 00       	push   $0x450d
     1c88:	e8 96 1c 00 00       	call   3923 <unlink>
     1c8d:	83 c4 10             	add    $0x10,%esp
     name[1] = '0' + (i / 64);
@@ -2973,7 +2973,7 @@ main(int argc, char *argv[])
     1cc7:	75 c7                	jne    1c90 <bigdir+0xa0>
   printf(1, "bigdir ok\n");
     1cc9:	83 ec 08             	sub    $0x8,%esp
-    1ccc:	68 97 44 00 00       	push   $0x4497
+    1ccc:	68 4f 45 00 00       	push   $0x454f
     1cd1:	6a 01                	push   $0x1
     1cd3:	e8 58 1d 00 00       	call   3a30 <printf>
     1cd8:	83 c4 10             	add    $0x10,%esp
@@ -2986,14 +2986,14 @@ main(int argc, char *argv[])
     1ce2:	c3                   	ret    
       printf(1, "bigdir link failed\n");
     1ce3:	83 ec 08             	sub    $0x8,%esp
-    1ce6:	68 6e 44 00 00       	push   $0x446e
+    1ce6:	68 26 45 00 00       	push   $0x4526
     1ceb:	6a 01                	push   $0x1
     1ced:	e8 3e 1d 00 00       	call   3a30 <printf>
       exit();
     1cf2:	e8 dc 1b 00 00       	call   38d3 <exit>
       printf(1, "bigdir unlink failed");
     1cf7:	83 ec 08             	sub    $0x8,%esp
-    1cfa:	68 82 44 00 00       	push   $0x4482
+    1cfa:	68 3a 45 00 00       	push   $0x453a
     1cff:	6a 01                	push   $0x1
     1d01:	e8 2a 1d 00 00       	call   3a30 <printf>
       exit();
@@ -3001,7 +3001,7 @@ main(int argc, char *argv[])
     printf(1, "bigdir create failed\n");
     1d0b:	50                   	push   %eax
     1d0c:	50                   	push   %eax
-    1d0d:	68 58 44 00 00       	push   $0x4458
+    1d0d:	68 10 45 00 00       	push   $0x4510
     1d12:	6a 01                	push   $0x1
     1d14:	e8 17 1d 00 00       	call   3a30 <printf>
     exit();
@@ -3015,14 +3015,14 @@ main(int argc, char *argv[])
     1d23:	53                   	push   %ebx
     1d24:	83 ec 0c             	sub    $0xc,%esp
   printf(1, "subdir test\n");
-    1d27:	68 a2 44 00 00       	push   $0x44a2
+    1d27:	68 5a 45 00 00       	push   $0x455a
     1d2c:	6a 01                	push   $0x1
     1d2e:	e8 fd 1c 00 00       	call   3a30 <printf>
   unlink("ff");
-    1d33:	c7 04 24 2b 45 00 00 	movl   $0x452b,(%esp)
+    1d33:	c7 04 24 e3 45 00 00 	movl   $0x45e3,(%esp)
     1d3a:	e8 e4 1b 00 00       	call   3923 <unlink>
   if(mkdir("dd") != 0){
-    1d3f:	c7 04 24 c8 45 00 00 	movl   $0x45c8,(%esp)
+    1d3f:	c7 04 24 80 46 00 00 	movl   $0x4680,(%esp)
     1d46:	e8 f0 1b 00 00       	call   393b <mkdir>
     1d4b:	83 c4 10             	add    $0x10,%esp
     1d4e:	85 c0                	test   %eax,%eax
@@ -3030,7 +3030,7 @@ main(int argc, char *argv[])
   fd = open("dd/ff", O_CREATE | O_RDWR);
     1d56:	83 ec 08             	sub    $0x8,%esp
     1d59:	68 02 02 00 00       	push   $0x202
-    1d5e:	68 01 45 00 00       	push   $0x4501
+    1d5e:	68 b9 45 00 00       	push   $0x45b9
     1d63:	e8 ab 1b 00 00       	call   3913 <open>
   if(fd < 0){
     1d68:	83 c4 10             	add    $0x10,%esp
@@ -3042,21 +3042,21 @@ main(int argc, char *argv[])
   write(fd, "ff", 2);
     1d75:	83 ec 04             	sub    $0x4,%esp
     1d78:	6a 02                	push   $0x2
-    1d7a:	68 2b 45 00 00       	push   $0x452b
+    1d7a:	68 e3 45 00 00       	push   $0x45e3
     1d7f:	50                   	push   %eax
     1d80:	e8 6e 1b 00 00       	call   38f3 <write>
   close(fd);
     1d85:	89 1c 24             	mov    %ebx,(%esp)
     1d88:	e8 6e 1b 00 00       	call   38fb <close>
   if(unlink("dd") >= 0){
-    1d8d:	c7 04 24 c8 45 00 00 	movl   $0x45c8,(%esp)
+    1d8d:	c7 04 24 80 46 00 00 	movl   $0x4680,(%esp)
     1d94:	e8 8a 1b 00 00       	call   3923 <unlink>
     1d99:	83 c4 10             	add    $0x10,%esp
     1d9c:	85 c0                	test   %eax,%eax
     1d9e:	0f 89 3f 05 00 00    	jns    22e3 <subdir+0x5c3>
   if(mkdir("/dd/dd") != 0){
     1da4:	83 ec 0c             	sub    $0xc,%esp
-    1da7:	68 dc 44 00 00       	push   $0x44dc
+    1da7:	68 94 45 00 00       	push   $0x4594
     1dac:	e8 8a 1b 00 00       	call   393b <mkdir>
     1db1:	83 c4 10             	add    $0x10,%esp
     1db4:	85 c0                	test   %eax,%eax
@@ -3064,7 +3064,7 @@ main(int argc, char *argv[])
   fd = open("dd/dd/ff", O_CREATE | O_RDWR);
     1dbc:	83 ec 08             	sub    $0x8,%esp
     1dbf:	68 02 02 00 00       	push   $0x202
-    1dc4:	68 fe 44 00 00       	push   $0x44fe
+    1dc4:	68 b6 45 00 00       	push   $0x45b6
     1dc9:	e8 45 1b 00 00       	call   3913 <open>
   if(fd < 0){
     1dce:	83 c4 10             	add    $0x10,%esp
@@ -3076,7 +3076,7 @@ main(int argc, char *argv[])
   write(fd, "FF", 2);
     1ddb:	83 ec 04             	sub    $0x4,%esp
     1dde:	6a 02                	push   $0x2
-    1de0:	68 1f 45 00 00       	push   $0x451f
+    1de0:	68 d7 45 00 00       	push   $0x45d7
     1de5:	50                   	push   %eax
     1de6:	e8 08 1b 00 00       	call   38f3 <write>
   close(fd);
@@ -3086,7 +3086,7 @@ main(int argc, char *argv[])
     1df3:	58                   	pop    %eax
     1df4:	5a                   	pop    %edx
     1df5:	6a 00                	push   $0x0
-    1df7:	68 22 45 00 00       	push   $0x4522
+    1df7:	68 da 45 00 00       	push   $0x45da
     1dfc:	e8 12 1b 00 00       	call   3913 <open>
   if(fd < 0){
     1e01:	83 c4 10             	add    $0x10,%esp
@@ -3098,14 +3098,14 @@ main(int argc, char *argv[])
   cc = read(fd, buf, sizeof(buf));
     1e0e:	83 ec 04             	sub    $0x4,%esp
     1e11:	68 00 20 00 00       	push   $0x2000
-    1e16:	68 80 85 00 00       	push   $0x8580
+    1e16:	68 a0 86 00 00       	push   $0x86a0
     1e1b:	50                   	push   %eax
     1e1c:	e8 ca 1a 00 00       	call   38eb <read>
   if(cc != 2 || buf[0] != 'f'){
     1e21:	83 c4 10             	add    $0x10,%esp
     1e24:	83 f8 02             	cmp    $0x2,%eax
     1e27:	0f 85 3a 03 00 00    	jne    2167 <subdir+0x447>
-    1e2d:	80 3d 80 85 00 00 66 	cmpb   $0x66,0x8580
+    1e2d:	80 3d a0 86 00 00 66 	cmpb   $0x66,0x86a0
     1e34:	0f 85 2d 03 00 00    	jne    2167 <subdir+0x447>
   close(fd);
     1e3a:	83 ec 0c             	sub    $0xc,%esp
@@ -3114,15 +3114,15 @@ main(int argc, char *argv[])
   if(link("dd/dd/ff", "dd/dd/ffff") != 0){
     1e43:	59                   	pop    %ecx
     1e44:	5b                   	pop    %ebx
-    1e45:	68 62 45 00 00       	push   $0x4562
-    1e4a:	68 fe 44 00 00       	push   $0x44fe
+    1e45:	68 1a 46 00 00       	push   $0x461a
+    1e4a:	68 b6 45 00 00       	push   $0x45b6
     1e4f:	e8 df 1a 00 00       	call   3933 <link>
     1e54:	83 c4 10             	add    $0x10,%esp
     1e57:	85 c0                	test   %eax,%eax
     1e59:	0f 85 c6 03 00 00    	jne    2225 <subdir+0x505>
   if(unlink("dd/dd/ff") != 0){
     1e5f:	83 ec 0c             	sub    $0xc,%esp
-    1e62:	68 fe 44 00 00       	push   $0x44fe
+    1e62:	68 b6 45 00 00       	push   $0x45b6
     1e67:	e8 b7 1a 00 00       	call   3923 <unlink>
     1e6c:	83 c4 10             	add    $0x10,%esp
     1e6f:	85 c0                	test   %eax,%eax
@@ -3130,35 +3130,35 @@ main(int argc, char *argv[])
   if(open("dd/dd/ff", O_RDONLY) >= 0){
     1e77:	83 ec 08             	sub    $0x8,%esp
     1e7a:	6a 00                	push   $0x0
-    1e7c:	68 fe 44 00 00       	push   $0x44fe
+    1e7c:	68 b6 45 00 00       	push   $0x45b6
     1e81:	e8 8d 1a 00 00       	call   3913 <open>
     1e86:	83 c4 10             	add    $0x10,%esp
     1e89:	85 c0                	test   %eax,%eax
     1e8b:	0f 89 2c 04 00 00    	jns    22bd <subdir+0x59d>
   if(chdir("dd") != 0){
     1e91:	83 ec 0c             	sub    $0xc,%esp
-    1e94:	68 c8 45 00 00       	push   $0x45c8
+    1e94:	68 80 46 00 00       	push   $0x4680
     1e99:	e8 a5 1a 00 00       	call   3943 <chdir>
     1e9e:	83 c4 10             	add    $0x10,%esp
     1ea1:	85 c0                	test   %eax,%eax
     1ea3:	0f 85 01 04 00 00    	jne    22aa <subdir+0x58a>
   if(chdir("dd/../../dd") != 0){
     1ea9:	83 ec 0c             	sub    $0xc,%esp
-    1eac:	68 96 45 00 00       	push   $0x4596
+    1eac:	68 4e 46 00 00       	push   $0x464e
     1eb1:	e8 8d 1a 00 00       	call   3943 <chdir>
     1eb6:	83 c4 10             	add    $0x10,%esp
     1eb9:	85 c0                	test   %eax,%eax
     1ebb:	0f 85 b9 02 00 00    	jne    217a <subdir+0x45a>
   if(chdir("dd/../../../dd") != 0){
     1ec1:	83 ec 0c             	sub    $0xc,%esp
-    1ec4:	68 bc 45 00 00       	push   $0x45bc
+    1ec4:	68 74 46 00 00       	push   $0x4674
     1ec9:	e8 75 1a 00 00       	call   3943 <chdir>
     1ece:	83 c4 10             	add    $0x10,%esp
     1ed1:	85 c0                	test   %eax,%eax
     1ed3:	0f 85 a1 02 00 00    	jne    217a <subdir+0x45a>
   if(chdir("./..") != 0){
     1ed9:	83 ec 0c             	sub    $0xc,%esp
-    1edc:	68 cb 45 00 00       	push   $0x45cb
+    1edc:	68 83 46 00 00       	push   $0x4683
     1ee1:	e8 5d 1a 00 00       	call   3943 <chdir>
     1ee6:	83 c4 10             	add    $0x10,%esp
     1ee9:	85 c0                	test   %eax,%eax
@@ -3166,7 +3166,7 @@ main(int argc, char *argv[])
   fd = open("dd/dd/ffff", 0);
     1ef1:	83 ec 08             	sub    $0x8,%esp
     1ef4:	6a 00                	push   $0x0
-    1ef6:	68 62 45 00 00       	push   $0x4562
+    1ef6:	68 1a 46 00 00       	push   $0x461a
     1efb:	e8 13 1a 00 00       	call   3913 <open>
   if(fd < 0){
     1f00:	83 c4 10             	add    $0x10,%esp
@@ -3178,7 +3178,7 @@ main(int argc, char *argv[])
   if(read(fd, buf, sizeof(buf)) != 2){
     1f0d:	83 ec 04             	sub    $0x4,%esp
     1f10:	68 00 20 00 00       	push   $0x2000
-    1f15:	68 80 85 00 00       	push   $0x8580
+    1f15:	68 a0 86 00 00       	push   $0x86a0
     1f1a:	50                   	push   %eax
     1f1b:	e8 cb 19 00 00       	call   38eb <read>
     1f20:	83 c4 10             	add    $0x10,%esp
@@ -3192,7 +3192,7 @@ main(int argc, char *argv[])
     1f35:	58                   	pop    %eax
     1f36:	5a                   	pop    %edx
     1f37:	6a 00                	push   $0x0
-    1f39:	68 fe 44 00 00       	push   $0x44fe
+    1f39:	68 b6 45 00 00       	push   $0x45b6
     1f3e:	e8 d0 19 00 00       	call   3913 <open>
     1f43:	83 c4 10             	add    $0x10,%esp
     1f46:	85 c0                	test   %eax,%eax
@@ -3200,7 +3200,7 @@ main(int argc, char *argv[])
   if(open("dd/ff/ff", O_CREATE|O_RDWR) >= 0){
     1f4e:	83 ec 08             	sub    $0x8,%esp
     1f51:	68 02 02 00 00       	push   $0x202
-    1f56:	68 16 46 00 00       	push   $0x4616
+    1f56:	68 ce 46 00 00       	push   $0x46ce
     1f5b:	e8 b3 19 00 00       	call   3913 <open>
     1f60:	83 c4 10             	add    $0x10,%esp
     1f63:	85 c0                	test   %eax,%eax
@@ -3208,7 +3208,7 @@ main(int argc, char *argv[])
   if(open("dd/xx/ff", O_CREATE|O_RDWR) >= 0){
     1f6b:	83 ec 08             	sub    $0x8,%esp
     1f6e:	68 02 02 00 00       	push   $0x202
-    1f73:	68 3b 46 00 00       	push   $0x463b
+    1f73:	68 f3 46 00 00       	push   $0x46f3
     1f78:	e8 96 19 00 00       	call   3913 <open>
     1f7d:	83 c4 10             	add    $0x10,%esp
     1f80:	85 c0                	test   %eax,%eax
@@ -3216,7 +3216,7 @@ main(int argc, char *argv[])
   if(open("dd", O_CREATE) >= 0){
     1f88:	83 ec 08             	sub    $0x8,%esp
     1f8b:	68 00 02 00 00       	push   $0x200
-    1f90:	68 c8 45 00 00       	push   $0x45c8
+    1f90:	68 80 46 00 00       	push   $0x4680
     1f95:	e8 79 19 00 00       	call   3913 <open>
     1f9a:	83 c4 10             	add    $0x10,%esp
     1f9d:	85 c0                	test   %eax,%eax
@@ -3224,7 +3224,7 @@ main(int argc, char *argv[])
   if(open("dd", O_RDWR) >= 0){
     1fa5:	83 ec 08             	sub    $0x8,%esp
     1fa8:	6a 02                	push   $0x2
-    1faa:	68 c8 45 00 00       	push   $0x45c8
+    1faa:	68 80 46 00 00       	push   $0x4680
     1faf:	e8 5f 19 00 00       	call   3913 <open>
     1fb4:	83 c4 10             	add    $0x10,%esp
     1fb7:	85 c0                	test   %eax,%eax
@@ -3232,122 +3232,122 @@ main(int argc, char *argv[])
   if(open("dd", O_WRONLY) >= 0){
     1fbf:	83 ec 08             	sub    $0x8,%esp
     1fc2:	6a 01                	push   $0x1
-    1fc4:	68 c8 45 00 00       	push   $0x45c8
+    1fc4:	68 80 46 00 00       	push   $0x4680
     1fc9:	e8 45 19 00 00       	call   3913 <open>
     1fce:	83 c4 10             	add    $0x10,%esp
     1fd1:	85 c0                	test   %eax,%eax
     1fd3:	0f 89 85 02 00 00    	jns    225e <subdir+0x53e>
   if(link("dd/ff/ff", "dd/dd/xx") == 0){
     1fd9:	83 ec 08             	sub    $0x8,%esp
-    1fdc:	68 aa 46 00 00       	push   $0x46aa
-    1fe1:	68 16 46 00 00       	push   $0x4616
+    1fdc:	68 62 47 00 00       	push   $0x4762
+    1fe1:	68 ce 46 00 00       	push   $0x46ce
     1fe6:	e8 48 19 00 00       	call   3933 <link>
     1feb:	83 c4 10             	add    $0x10,%esp
     1fee:	85 c0                	test   %eax,%eax
     1ff0:	0f 84 55 02 00 00    	je     224b <subdir+0x52b>
   if(link("dd/xx/ff", "dd/dd/xx") == 0){
     1ff6:	83 ec 08             	sub    $0x8,%esp
-    1ff9:	68 aa 46 00 00       	push   $0x46aa
-    1ffe:	68 3b 46 00 00       	push   $0x463b
+    1ff9:	68 62 47 00 00       	push   $0x4762
+    1ffe:	68 f3 46 00 00       	push   $0x46f3
     2003:	e8 2b 19 00 00       	call   3933 <link>
     2008:	83 c4 10             	add    $0x10,%esp
     200b:	85 c0                	test   %eax,%eax
     200d:	0f 84 25 02 00 00    	je     2238 <subdir+0x518>
   if(link("dd/ff", "dd/dd/ffff") == 0){
     2013:	83 ec 08             	sub    $0x8,%esp
-    2016:	68 62 45 00 00       	push   $0x4562
-    201b:	68 01 45 00 00       	push   $0x4501
+    2016:	68 1a 46 00 00       	push   $0x461a
+    201b:	68 b9 45 00 00       	push   $0x45b9
     2020:	e8 0e 19 00 00       	call   3933 <link>
     2025:	83 c4 10             	add    $0x10,%esp
     2028:	85 c0                	test   %eax,%eax
     202a:	0f 84 a9 01 00 00    	je     21d9 <subdir+0x4b9>
   if(mkdir("dd/ff/ff") == 0){
     2030:	83 ec 0c             	sub    $0xc,%esp
-    2033:	68 16 46 00 00       	push   $0x4616
+    2033:	68 ce 46 00 00       	push   $0x46ce
     2038:	e8 fe 18 00 00       	call   393b <mkdir>
     203d:	83 c4 10             	add    $0x10,%esp
     2040:	85 c0                	test   %eax,%eax
     2042:	0f 84 7e 01 00 00    	je     21c6 <subdir+0x4a6>
   if(mkdir("dd/xx/ff") == 0){
     2048:	83 ec 0c             	sub    $0xc,%esp
-    204b:	68 3b 46 00 00       	push   $0x463b
+    204b:	68 f3 46 00 00       	push   $0x46f3
     2050:	e8 e6 18 00 00       	call   393b <mkdir>
     2055:	83 c4 10             	add    $0x10,%esp
     2058:	85 c0                	test   %eax,%eax
     205a:	0f 84 67 03 00 00    	je     23c7 <subdir+0x6a7>
   if(mkdir("dd/dd/ffff") == 0){
     2060:	83 ec 0c             	sub    $0xc,%esp
-    2063:	68 62 45 00 00       	push   $0x4562
+    2063:	68 1a 46 00 00       	push   $0x461a
     2068:	e8 ce 18 00 00       	call   393b <mkdir>
     206d:	83 c4 10             	add    $0x10,%esp
     2070:	85 c0                	test   %eax,%eax
     2072:	0f 84 3c 03 00 00    	je     23b4 <subdir+0x694>
   if(unlink("dd/xx/ff") == 0){
     2078:	83 ec 0c             	sub    $0xc,%esp
-    207b:	68 3b 46 00 00       	push   $0x463b
+    207b:	68 f3 46 00 00       	push   $0x46f3
     2080:	e8 9e 18 00 00       	call   3923 <unlink>
     2085:	83 c4 10             	add    $0x10,%esp
     2088:	85 c0                	test   %eax,%eax
     208a:	0f 84 11 03 00 00    	je     23a1 <subdir+0x681>
   if(unlink("dd/ff/ff") == 0){
     2090:	83 ec 0c             	sub    $0xc,%esp
-    2093:	68 16 46 00 00       	push   $0x4616
+    2093:	68 ce 46 00 00       	push   $0x46ce
     2098:	e8 86 18 00 00       	call   3923 <unlink>
     209d:	83 c4 10             	add    $0x10,%esp
     20a0:	85 c0                	test   %eax,%eax
     20a2:	0f 84 e6 02 00 00    	je     238e <subdir+0x66e>
   if(chdir("dd/ff") == 0){
     20a8:	83 ec 0c             	sub    $0xc,%esp
-    20ab:	68 01 45 00 00       	push   $0x4501
+    20ab:	68 b9 45 00 00       	push   $0x45b9
     20b0:	e8 8e 18 00 00       	call   3943 <chdir>
     20b5:	83 c4 10             	add    $0x10,%esp
     20b8:	85 c0                	test   %eax,%eax
     20ba:	0f 84 bb 02 00 00    	je     237b <subdir+0x65b>
   if(chdir("dd/xx") == 0){
     20c0:	83 ec 0c             	sub    $0xc,%esp
-    20c3:	68 ad 46 00 00       	push   $0x46ad
+    20c3:	68 65 47 00 00       	push   $0x4765
     20c8:	e8 76 18 00 00       	call   3943 <chdir>
     20cd:	83 c4 10             	add    $0x10,%esp
     20d0:	85 c0                	test   %eax,%eax
     20d2:	0f 84 90 02 00 00    	je     2368 <subdir+0x648>
   if(unlink("dd/dd/ffff") != 0){
     20d8:	83 ec 0c             	sub    $0xc,%esp
-    20db:	68 62 45 00 00       	push   $0x4562
+    20db:	68 1a 46 00 00       	push   $0x461a
     20e0:	e8 3e 18 00 00       	call   3923 <unlink>
     20e5:	83 c4 10             	add    $0x10,%esp
     20e8:	85 c0                	test   %eax,%eax
     20ea:	0f 85 9d 00 00 00    	jne    218d <subdir+0x46d>
   if(unlink("dd/ff") != 0){
     20f0:	83 ec 0c             	sub    $0xc,%esp
-    20f3:	68 01 45 00 00       	push   $0x4501
+    20f3:	68 b9 45 00 00       	push   $0x45b9
     20f8:	e8 26 18 00 00       	call   3923 <unlink>
     20fd:	83 c4 10             	add    $0x10,%esp
     2100:	85 c0                	test   %eax,%eax
     2102:	0f 85 4d 02 00 00    	jne    2355 <subdir+0x635>
   if(unlink("dd") == 0){
     2108:	83 ec 0c             	sub    $0xc,%esp
-    210b:	68 c8 45 00 00       	push   $0x45c8
+    210b:	68 80 46 00 00       	push   $0x4680
     2110:	e8 0e 18 00 00       	call   3923 <unlink>
     2115:	83 c4 10             	add    $0x10,%esp
     2118:	85 c0                	test   %eax,%eax
     211a:	0f 84 22 02 00 00    	je     2342 <subdir+0x622>
   if(unlink("dd/dd") < 0){
     2120:	83 ec 0c             	sub    $0xc,%esp
-    2123:	68 dd 44 00 00       	push   $0x44dd
+    2123:	68 95 45 00 00       	push   $0x4595
     2128:	e8 f6 17 00 00       	call   3923 <unlink>
     212d:	83 c4 10             	add    $0x10,%esp
     2130:	85 c0                	test   %eax,%eax
     2132:	0f 88 f7 01 00 00    	js     232f <subdir+0x60f>
   if(unlink("dd") < 0){
     2138:	83 ec 0c             	sub    $0xc,%esp
-    213b:	68 c8 45 00 00       	push   $0x45c8
+    213b:	68 80 46 00 00       	push   $0x4680
     2140:	e8 de 17 00 00       	call   3923 <unlink>
     2145:	83 c4 10             	add    $0x10,%esp
     2148:	85 c0                	test   %eax,%eax
     214a:	0f 88 cc 01 00 00    	js     231c <subdir+0x5fc>
   printf(1, "subdir ok\n");
     2150:	83 ec 08             	sub    $0x8,%esp
-    2153:	68 aa 47 00 00       	push   $0x47aa
+    2153:	68 62 48 00 00       	push   $0x4862
     2158:	6a 01                	push   $0x1
     215a:	e8 d1 18 00 00       	call   3a30 <printf>
 }
@@ -3358,7 +3358,7 @@ main(int argc, char *argv[])
     printf(1, "dd/dd/../ff wrong content\n");
     2167:	50                   	push   %eax
     2168:	50                   	push   %eax
-    2169:	68 47 45 00 00       	push   $0x4547
+    2169:	68 ff 45 00 00       	push   $0x45ff
     216e:	6a 01                	push   $0x1
     2170:	e8 bb 18 00 00       	call   3a30 <printf>
     exit();
@@ -3366,7 +3366,7 @@ main(int argc, char *argv[])
     printf(1, "chdir dd/../../dd failed\n");
     217a:	50                   	push   %eax
     217b:	50                   	push   %eax
-    217c:	68 a2 45 00 00       	push   $0x45a2
+    217c:	68 5a 46 00 00       	push   $0x465a
     2181:	6a 01                	push   $0x1
     2183:	e8 a8 18 00 00       	call   3a30 <printf>
     exit();
@@ -3374,7 +3374,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd/dd/ff failed\n");
     218d:	50                   	push   %eax
     218e:	50                   	push   %eax
-    218f:	68 6d 45 00 00       	push   $0x456d
+    218f:	68 25 46 00 00       	push   $0x4625
     2194:	6a 01                	push   $0x1
     2196:	e8 95 18 00 00       	call   3a30 <printf>
     exit();
@@ -3382,7 +3382,7 @@ main(int argc, char *argv[])
     printf(1, "create dd/ff/ff succeeded!\n");
     21a0:	51                   	push   %ecx
     21a1:	51                   	push   %ecx
-    21a2:	68 1f 46 00 00       	push   $0x461f
+    21a2:	68 d7 46 00 00       	push   $0x46d7
     21a7:	6a 01                	push   $0x1
     21a9:	e8 82 18 00 00       	call   3a30 <printf>
     exit();
@@ -3390,7 +3390,7 @@ main(int argc, char *argv[])
     printf(1, "open (unlinked) dd/dd/ff succeeded!\n");
     21b3:	53                   	push   %ebx
     21b4:	53                   	push   %ebx
-    21b5:	68 04 50 00 00       	push   $0x5004
+    21b5:	68 bc 50 00 00       	push   $0x50bc
     21ba:	6a 01                	push   $0x1
     21bc:	e8 6f 18 00 00       	call   3a30 <printf>
     exit();
@@ -3398,7 +3398,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir dd/ff/ff succeeded!\n");
     21c6:	51                   	push   %ecx
     21c7:	51                   	push   %ecx
-    21c8:	68 b3 46 00 00       	push   $0x46b3
+    21c8:	68 6b 47 00 00       	push   $0x476b
     21cd:	6a 01                	push   $0x1
     21cf:	e8 5c 18 00 00       	call   3a30 <printf>
     exit();
@@ -3406,7 +3406,7 @@ main(int argc, char *argv[])
     printf(1, "link dd/ff dd/dd/ffff succeeded!\n");
     21d9:	53                   	push   %ebx
     21da:	53                   	push   %ebx
-    21db:	68 74 50 00 00       	push   $0x5074
+    21db:	68 2c 51 00 00       	push   $0x512c
     21e0:	6a 01                	push   $0x1
     21e2:	e8 49 18 00 00       	call   3a30 <printf>
     exit();
@@ -3414,7 +3414,7 @@ main(int argc, char *argv[])
     printf(1, "open dd/dd/../ff failed\n");
     21ec:	50                   	push   %eax
     21ed:	50                   	push   %eax
-    21ee:	68 2e 45 00 00       	push   $0x452e
+    21ee:	68 e6 45 00 00       	push   $0x45e6
     21f3:	6a 01                	push   $0x1
     21f5:	e8 36 18 00 00       	call   3a30 <printf>
     exit();
@@ -3422,7 +3422,7 @@ main(int argc, char *argv[])
     printf(1, "create dd/dd/ff failed\n");
     21ff:	51                   	push   %ecx
     2200:	51                   	push   %ecx
-    2201:	68 07 45 00 00       	push   $0x4507
+    2201:	68 bf 45 00 00       	push   $0x45bf
     2206:	6a 01                	push   $0x1
     2208:	e8 23 18 00 00       	call   3a30 <printf>
     exit();
@@ -3430,7 +3430,7 @@ main(int argc, char *argv[])
     printf(1, "chdir ./.. failed\n");
     2212:	50                   	push   %eax
     2213:	50                   	push   %eax
-    2214:	68 d0 45 00 00       	push   $0x45d0
+    2214:	68 88 46 00 00       	push   $0x4688
     2219:	6a 01                	push   $0x1
     221b:	e8 10 18 00 00       	call   3a30 <printf>
     exit();
@@ -3438,7 +3438,7 @@ main(int argc, char *argv[])
     printf(1, "link dd/dd/ff dd/dd/ffff failed\n");
     2225:	52                   	push   %edx
     2226:	52                   	push   %edx
-    2227:	68 bc 4f 00 00       	push   $0x4fbc
+    2227:	68 74 50 00 00       	push   $0x5074
     222c:	6a 01                	push   $0x1
     222e:	e8 fd 17 00 00       	call   3a30 <printf>
     exit();
@@ -3446,7 +3446,7 @@ main(int argc, char *argv[])
     printf(1, "link dd/xx/ff dd/dd/xx succeeded!\n");
     2238:	50                   	push   %eax
     2239:	50                   	push   %eax
-    223a:	68 50 50 00 00       	push   $0x5050
+    223a:	68 08 51 00 00       	push   $0x5108
     223f:	6a 01                	push   $0x1
     2241:	e8 ea 17 00 00       	call   3a30 <printf>
     exit();
@@ -3454,7 +3454,7 @@ main(int argc, char *argv[])
     printf(1, "link dd/ff/ff dd/dd/xx succeeded!\n");
     224b:	50                   	push   %eax
     224c:	50                   	push   %eax
-    224d:	68 2c 50 00 00       	push   $0x502c
+    224d:	68 e4 50 00 00       	push   $0x50e4
     2252:	6a 01                	push   $0x1
     2254:	e8 d7 17 00 00       	call   3a30 <printf>
     exit();
@@ -3462,7 +3462,7 @@ main(int argc, char *argv[])
     printf(1, "open dd wronly succeeded!\n");
     225e:	50                   	push   %eax
     225f:	50                   	push   %eax
-    2260:	68 8f 46 00 00       	push   $0x468f
+    2260:	68 47 47 00 00       	push   $0x4747
     2265:	6a 01                	push   $0x1
     2267:	e8 c4 17 00 00       	call   3a30 <printf>
     exit();
@@ -3470,7 +3470,7 @@ main(int argc, char *argv[])
     printf(1, "open dd rdwr succeeded!\n");
     2271:	50                   	push   %eax
     2272:	50                   	push   %eax
-    2273:	68 76 46 00 00       	push   $0x4676
+    2273:	68 2e 47 00 00       	push   $0x472e
     2278:	6a 01                	push   $0x1
     227a:	e8 b1 17 00 00       	call   3a30 <printf>
     exit();
@@ -3478,7 +3478,7 @@ main(int argc, char *argv[])
     printf(1, "create dd succeeded!\n");
     2284:	50                   	push   %eax
     2285:	50                   	push   %eax
-    2286:	68 60 46 00 00       	push   $0x4660
+    2286:	68 18 47 00 00       	push   $0x4718
     228b:	6a 01                	push   $0x1
     228d:	e8 9e 17 00 00       	call   3a30 <printf>
     exit();
@@ -3486,7 +3486,7 @@ main(int argc, char *argv[])
     printf(1, "create dd/xx/ff succeeded!\n");
     2297:	52                   	push   %edx
     2298:	52                   	push   %edx
-    2299:	68 44 46 00 00       	push   $0x4644
+    2299:	68 fc 46 00 00       	push   $0x46fc
     229e:	6a 01                	push   $0x1
     22a0:	e8 8b 17 00 00       	call   3a30 <printf>
     exit();
@@ -3494,7 +3494,7 @@ main(int argc, char *argv[])
     printf(1, "chdir dd failed\n");
     22aa:	50                   	push   %eax
     22ab:	50                   	push   %eax
-    22ac:	68 85 45 00 00       	push   $0x4585
+    22ac:	68 3d 46 00 00       	push   $0x463d
     22b1:	6a 01                	push   $0x1
     22b3:	e8 78 17 00 00       	call   3a30 <printf>
     exit();
@@ -3502,7 +3502,7 @@ main(int argc, char *argv[])
     printf(1, "open (unlinked) dd/dd/ff succeeded\n");
     22bd:	50                   	push   %eax
     22be:	50                   	push   %eax
-    22bf:	68 e0 4f 00 00       	push   $0x4fe0
+    22bf:	68 98 50 00 00       	push   $0x5098
     22c4:	6a 01                	push   $0x1
     22c6:	e8 65 17 00 00       	call   3a30 <printf>
     exit();
@@ -3510,7 +3510,7 @@ main(int argc, char *argv[])
     printf(1, "subdir mkdir dd/dd failed\n");
     22d0:	53                   	push   %ebx
     22d1:	53                   	push   %ebx
-    22d2:	68 e3 44 00 00       	push   $0x44e3
+    22d2:	68 9b 45 00 00       	push   $0x459b
     22d7:	6a 01                	push   $0x1
     22d9:	e8 52 17 00 00       	call   3a30 <printf>
     exit();
@@ -3518,7 +3518,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd (non-empty dir) succeeded!\n");
     22e3:	50                   	push   %eax
     22e4:	50                   	push   %eax
-    22e5:	68 94 4f 00 00       	push   $0x4f94
+    22e5:	68 4c 50 00 00       	push   $0x504c
     22ea:	6a 01                	push   $0x1
     22ec:	e8 3f 17 00 00       	call   3a30 <printf>
     exit();
@@ -3526,7 +3526,7 @@ main(int argc, char *argv[])
     printf(1, "create dd/ff failed\n");
     22f6:	50                   	push   %eax
     22f7:	50                   	push   %eax
-    22f8:	68 c7 44 00 00       	push   $0x44c7
+    22f8:	68 7f 45 00 00       	push   $0x457f
     22fd:	6a 01                	push   $0x1
     22ff:	e8 2c 17 00 00       	call   3a30 <printf>
     exit();
@@ -3534,7 +3534,7 @@ main(int argc, char *argv[])
     printf(1, "subdir mkdir dd failed\n");
     2309:	50                   	push   %eax
     230a:	50                   	push   %eax
-    230b:	68 af 44 00 00       	push   $0x44af
+    230b:	68 67 45 00 00       	push   $0x4567
     2310:	6a 01                	push   $0x1
     2312:	e8 19 17 00 00       	call   3a30 <printf>
     exit();
@@ -3542,7 +3542,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd failed\n");
     231c:	50                   	push   %eax
     231d:	50                   	push   %eax
-    231e:	68 98 47 00 00       	push   $0x4798
+    231e:	68 50 48 00 00       	push   $0x4850
     2323:	6a 01                	push   $0x1
     2325:	e8 06 17 00 00       	call   3a30 <printf>
     exit();
@@ -3550,7 +3550,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd/dd failed\n");
     232f:	52                   	push   %edx
     2330:	52                   	push   %edx
-    2331:	68 83 47 00 00       	push   $0x4783
+    2331:	68 3b 48 00 00       	push   $0x483b
     2336:	6a 01                	push   $0x1
     2338:	e8 f3 16 00 00       	call   3a30 <printf>
     exit();
@@ -3558,7 +3558,7 @@ main(int argc, char *argv[])
     printf(1, "unlink non-empty dd succeeded!\n");
     2342:	51                   	push   %ecx
     2343:	51                   	push   %ecx
-    2344:	68 98 50 00 00       	push   $0x5098
+    2344:	68 50 51 00 00       	push   $0x5150
     2349:	6a 01                	push   $0x1
     234b:	e8 e0 16 00 00       	call   3a30 <printf>
     exit();
@@ -3566,7 +3566,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd/ff failed\n");
     2355:	53                   	push   %ebx
     2356:	53                   	push   %ebx
-    2357:	68 6e 47 00 00       	push   $0x476e
+    2357:	68 26 48 00 00       	push   $0x4826
     235c:	6a 01                	push   $0x1
     235e:	e8 cd 16 00 00       	call   3a30 <printf>
     exit();
@@ -3574,7 +3574,7 @@ main(int argc, char *argv[])
     printf(1, "chdir dd/xx succeeded!\n");
     2368:	50                   	push   %eax
     2369:	50                   	push   %eax
-    236a:	68 56 47 00 00       	push   $0x4756
+    236a:	68 0e 48 00 00       	push   $0x480e
     236f:	6a 01                	push   $0x1
     2371:	e8 ba 16 00 00       	call   3a30 <printf>
     exit();
@@ -3582,7 +3582,7 @@ main(int argc, char *argv[])
     printf(1, "chdir dd/ff succeeded!\n");
     237b:	50                   	push   %eax
     237c:	50                   	push   %eax
-    237d:	68 3e 47 00 00       	push   $0x473e
+    237d:	68 f6 47 00 00       	push   $0x47f6
     2382:	6a 01                	push   $0x1
     2384:	e8 a7 16 00 00       	call   3a30 <printf>
     exit();
@@ -3590,7 +3590,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd/ff/ff succeeded!\n");
     238e:	50                   	push   %eax
     238f:	50                   	push   %eax
-    2390:	68 22 47 00 00       	push   $0x4722
+    2390:	68 da 47 00 00       	push   $0x47da
     2395:	6a 01                	push   $0x1
     2397:	e8 94 16 00 00       	call   3a30 <printf>
     exit();
@@ -3598,7 +3598,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dd/xx/ff succeeded!\n");
     23a1:	50                   	push   %eax
     23a2:	50                   	push   %eax
-    23a3:	68 06 47 00 00       	push   $0x4706
+    23a3:	68 be 47 00 00       	push   $0x47be
     23a8:	6a 01                	push   $0x1
     23aa:	e8 81 16 00 00       	call   3a30 <printf>
     exit();
@@ -3606,7 +3606,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir dd/dd/ffff succeeded!\n");
     23b4:	50                   	push   %eax
     23b5:	50                   	push   %eax
-    23b6:	68 e9 46 00 00       	push   $0x46e9
+    23b6:	68 a1 47 00 00       	push   $0x47a1
     23bb:	6a 01                	push   $0x1
     23bd:	e8 6e 16 00 00       	call   3a30 <printf>
     exit();
@@ -3614,7 +3614,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir dd/xx/ff succeeded!\n");
     23c7:	52                   	push   %edx
     23c8:	52                   	push   %edx
-    23c9:	68 ce 46 00 00       	push   $0x46ce
+    23c9:	68 86 47 00 00       	push   $0x4786
     23ce:	6a 01                	push   $0x1
     23d0:	e8 5b 16 00 00       	call   3a30 <printf>
     exit();
@@ -3622,7 +3622,7 @@ main(int argc, char *argv[])
     printf(1, "read dd/dd/ffff wrong len\n");
     23da:	51                   	push   %ecx
     23db:	51                   	push   %ecx
-    23dc:	68 fb 45 00 00       	push   $0x45fb
+    23dc:	68 b3 46 00 00       	push   $0x46b3
     23e1:	6a 01                	push   $0x1
     23e3:	e8 48 16 00 00       	call   3a30 <printf>
     exit();
@@ -3630,7 +3630,7 @@ main(int argc, char *argv[])
     printf(1, "open dd/dd/ffff failed\n");
     23ed:	53                   	push   %ebx
     23ee:	53                   	push   %ebx
-    23ef:	68 e3 45 00 00       	push   $0x45e3
+    23ef:	68 9b 46 00 00       	push   $0x469b
     23f4:	6a 01                	push   $0x1
     23f6:	e8 35 16 00 00       	call   3a30 <printf>
     exit();
@@ -3646,11 +3646,11 @@ main(int argc, char *argv[])
     2405:	bb f3 01 00 00       	mov    $0x1f3,%ebx
   printf(1, "bigwrite test\n");
     240a:	83 ec 08             	sub    $0x8,%esp
-    240d:	68 b5 47 00 00       	push   $0x47b5
+    240d:	68 6d 48 00 00       	push   $0x486d
     2412:	6a 01                	push   $0x1
     2414:	e8 17 16 00 00       	call   3a30 <printf>
   unlink("bigwrite");
-    2419:	c7 04 24 c4 47 00 00 	movl   $0x47c4,(%esp)
+    2419:	c7 04 24 7c 48 00 00 	movl   $0x487c,(%esp)
     2420:	e8 fe 14 00 00       	call   3923 <unlink>
     2425:	83 c4 10             	add    $0x10,%esp
     2428:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
@@ -3658,7 +3658,7 @@ main(int argc, char *argv[])
     fd = open("bigwrite", O_CREATE | O_RDWR);
     2430:	83 ec 08             	sub    $0x8,%esp
     2433:	68 02 02 00 00       	push   $0x202
-    2438:	68 c4 47 00 00       	push   $0x47c4
+    2438:	68 7c 48 00 00       	push   $0x487c
     243d:	e8 d1 14 00 00       	call   3913 <open>
     if(fd < 0){
     2442:	83 c4 10             	add    $0x10,%esp
@@ -3670,7 +3670,7 @@ main(int argc, char *argv[])
       int cc = write(fd, buf, sz);
     244b:	83 ec 04             	sub    $0x4,%esp
     244e:	53                   	push   %ebx
-    244f:	68 80 85 00 00       	push   $0x8580
+    244f:	68 a0 86 00 00       	push   $0x86a0
     2454:	50                   	push   %eax
     2455:	e8 99 14 00 00       	call   38f3 <write>
       if(cc != sz){
@@ -3680,7 +3680,7 @@ main(int argc, char *argv[])
       int cc = write(fd, buf, sz);
     2461:	83 ec 04             	sub    $0x4,%esp
     2464:	53                   	push   %ebx
-    2465:	68 80 85 00 00       	push   $0x8580
+    2465:	68 a0 86 00 00       	push   $0x86a0
     246a:	56                   	push   %esi
     246b:	e8 83 14 00 00       	call   38f3 <write>
       if(cc != sz){
@@ -3695,7 +3695,7 @@ main(int argc, char *argv[])
     2480:	56                   	push   %esi
     2481:	e8 75 14 00 00       	call   38fb <close>
     unlink("bigwrite");
-    2486:	c7 04 24 c4 47 00 00 	movl   $0x47c4,(%esp)
+    2486:	c7 04 24 7c 48 00 00 	movl   $0x487c,(%esp)
     248d:	e8 91 14 00 00       	call   3923 <unlink>
   for(sz = 499; sz < 12*512; sz += 471){
     2492:	83 c4 10             	add    $0x10,%esp
@@ -3703,7 +3703,7 @@ main(int argc, char *argv[])
     249b:	75 93                	jne    2430 <bigwrite+0x30>
   printf(1, "bigwrite ok\n");
     249d:	83 ec 08             	sub    $0x8,%esp
-    24a0:	68 f7 47 00 00       	push   $0x47f7
+    24a0:	68 af 48 00 00       	push   $0x48af
     24a5:	6a 01                	push   $0x1
     24a7:	e8 84 15 00 00       	call   3a30 <printf>
 }
@@ -3716,14 +3716,14 @@ main(int argc, char *argv[])
         printf(1, "write(%d) ret %d\n", sz, cc);
     24b6:	50                   	push   %eax
     24b7:	53                   	push   %ebx
-    24b8:	68 e5 47 00 00       	push   $0x47e5
+    24b8:	68 9d 48 00 00       	push   $0x489d
     24bd:	6a 01                	push   $0x1
     24bf:	e8 6c 15 00 00       	call   3a30 <printf>
         exit();
     24c4:	e8 0a 14 00 00       	call   38d3 <exit>
       printf(1, "cannot create bigwrite\n");
     24c9:	83 ec 08             	sub    $0x8,%esp
-    24cc:	68 cd 47 00 00       	push   $0x47cd
+    24cc:	68 85 48 00 00       	push   $0x4885
     24d1:	6a 01                	push   $0x1
     24d3:	e8 58 15 00 00       	call   3a30 <printf>
       exit();
@@ -3739,17 +3739,17 @@ main(int argc, char *argv[])
     24e5:	53                   	push   %ebx
     24e6:	83 ec 14             	sub    $0x14,%esp
   printf(1, "bigfile test\n");
-    24e9:	68 04 48 00 00       	push   $0x4804
+    24e9:	68 bc 48 00 00       	push   $0x48bc
     24ee:	6a 01                	push   $0x1
     24f0:	e8 3b 15 00 00       	call   3a30 <printf>
   unlink("bigfile");
-    24f5:	c7 04 24 20 48 00 00 	movl   $0x4820,(%esp)
+    24f5:	c7 04 24 d8 48 00 00 	movl   $0x48d8,(%esp)
     24fc:	e8 22 14 00 00       	call   3923 <unlink>
   fd = open("bigfile", O_CREATE | O_RDWR);
     2501:	58                   	pop    %eax
     2502:	5a                   	pop    %edx
     2503:	68 02 02 00 00       	push   $0x202
-    2508:	68 20 48 00 00       	push   $0x4820
+    2508:	68 d8 48 00 00       	push   $0x48d8
     250d:	e8 01 14 00 00       	call   3913 <open>
   if(fd < 0){
     2512:	83 c4 10             	add    $0x10,%esp
@@ -3763,12 +3763,12 @@ main(int argc, char *argv[])
     2528:	83 ec 04             	sub    $0x4,%esp
     252b:	68 58 02 00 00       	push   $0x258
     2530:	53                   	push   %ebx
-    2531:	68 80 85 00 00       	push   $0x8580
+    2531:	68 a0 86 00 00       	push   $0x86a0
     2536:	e8 05 12 00 00       	call   3740 <memset>
     if(write(fd, buf, 600) != 600){
     253b:	83 c4 0c             	add    $0xc,%esp
     253e:	68 58 02 00 00       	push   $0x258
-    2543:	68 80 85 00 00       	push   $0x8580
+    2543:	68 a0 86 00 00       	push   $0x86a0
     2548:	56                   	push   %esi
     2549:	e8 a5 13 00 00       	call   38f3 <write>
     254e:	83 c4 10             	add    $0x10,%esp
@@ -3786,7 +3786,7 @@ main(int argc, char *argv[])
     256d:	5e                   	pop    %esi
     256e:	5f                   	pop    %edi
     256f:	6a 00                	push   $0x0
-    2571:	68 20 48 00 00       	push   $0x4820
+    2571:	68 d8 48 00 00       	push   $0x48d8
     2576:	e8 98 13 00 00       	call   3913 <open>
   if(fd < 0){
     257b:	83 c4 10             	add    $0x10,%esp
@@ -3806,11 +3806,11 @@ main(int argc, char *argv[])
     2595:	0f 85 91 00 00 00    	jne    262c <bigfile+0x14c>
     if(buf[0] != i/2 || buf[299] != i/2){
     259b:	89 fa                	mov    %edi,%edx
-    259d:	0f be 05 80 85 00 00 	movsbl 0x8580,%eax
+    259d:	0f be 05 a0 86 00 00 	movsbl 0x86a0,%eax
     25a4:	d1 fa                	sar    %edx
     25a6:	39 d0                	cmp    %edx,%eax
     25a8:	75 6e                	jne    2618 <bigfile+0x138>
-    25aa:	0f be 15 ab 86 00 00 	movsbl 0x86ab,%edx
+    25aa:	0f be 15 cb 87 00 00 	movsbl 0x87cb,%edx
     25b1:	39 d0                	cmp    %edx,%eax
     25b3:	75 63                	jne    2618 <bigfile+0x138>
     total += cc;
@@ -3820,7 +3820,7 @@ main(int argc, char *argv[])
     cc = read(fd, buf, 300);
     25be:	83 ec 04             	sub    $0x4,%esp
     25c1:	68 2c 01 00 00       	push   $0x12c
-    25c6:	68 80 85 00 00       	push   $0x8580
+    25c6:	68 a0 86 00 00       	push   $0x86a0
     25cb:	56                   	push   %esi
     25cc:	e8 1a 13 00 00       	call   38eb <read>
     if(cc < 0){
@@ -3839,12 +3839,12 @@ main(int argc, char *argv[])
     25ec:	0f 85 9c 00 00 00    	jne    268e <bigfile+0x1ae>
   unlink("bigfile");
     25f2:	83 ec 0c             	sub    $0xc,%esp
-    25f5:	68 20 48 00 00       	push   $0x4820
+    25f5:	68 d8 48 00 00       	push   $0x48d8
     25fa:	e8 24 13 00 00       	call   3923 <unlink>
   printf(1, "bigfile test ok\n");
     25ff:	58                   	pop    %eax
     2600:	5a                   	pop    %edx
-    2601:	68 af 48 00 00       	push   $0x48af
+    2601:	68 67 49 00 00       	push   $0x4967
     2606:	6a 01                	push   $0x1
     2608:	e8 23 14 00 00       	call   3a30 <printf>
 }
@@ -3857,28 +3857,28 @@ main(int argc, char *argv[])
     2617:	c3                   	ret    
       printf(1, "read bigfile wrong data\n");
     2618:	83 ec 08             	sub    $0x8,%esp
-    261b:	68 7c 48 00 00       	push   $0x487c
+    261b:	68 34 49 00 00       	push   $0x4934
     2620:	6a 01                	push   $0x1
     2622:	e8 09 14 00 00       	call   3a30 <printf>
       exit();
     2627:	e8 a7 12 00 00       	call   38d3 <exit>
       printf(1, "short read bigfile\n");
     262c:	83 ec 08             	sub    $0x8,%esp
-    262f:	68 68 48 00 00       	push   $0x4868
+    262f:	68 20 49 00 00       	push   $0x4920
     2634:	6a 01                	push   $0x1
     2636:	e8 f5 13 00 00       	call   3a30 <printf>
       exit();
     263b:	e8 93 12 00 00       	call   38d3 <exit>
       printf(1, "read bigfile failed\n");
     2640:	83 ec 08             	sub    $0x8,%esp
-    2643:	68 53 48 00 00       	push   $0x4853
+    2643:	68 0b 49 00 00       	push   $0x490b
     2648:	6a 01                	push   $0x1
     264a:	e8 e1 13 00 00       	call   3a30 <printf>
       exit();
     264f:	e8 7f 12 00 00       	call   38d3 <exit>
       printf(1, "write bigfile failed\n");
     2654:	83 ec 08             	sub    $0x8,%esp
-    2657:	68 28 48 00 00       	push   $0x4828
+    2657:	68 e0 48 00 00       	push   $0x48e0
     265c:	6a 01                	push   $0x1
     265e:	e8 cd 13 00 00       	call   3a30 <printf>
       exit();
@@ -3886,7 +3886,7 @@ main(int argc, char *argv[])
     printf(1, "cannot open bigfile\n");
     2668:	53                   	push   %ebx
     2669:	53                   	push   %ebx
-    266a:	68 3e 48 00 00       	push   $0x483e
+    266a:	68 f6 48 00 00       	push   $0x48f6
     266f:	6a 01                	push   $0x1
     2671:	e8 ba 13 00 00       	call   3a30 <printf>
     exit();
@@ -3894,7 +3894,7 @@ main(int argc, char *argv[])
     printf(1, "cannot create bigfile");
     267b:	50                   	push   %eax
     267c:	50                   	push   %eax
-    267d:	68 12 48 00 00       	push   $0x4812
+    267d:	68 ca 48 00 00       	push   $0x48ca
     2682:	6a 01                	push   $0x1
     2684:	e8 a7 13 00 00       	call   3a30 <printf>
     exit();
@@ -3902,7 +3902,7 @@ main(int argc, char *argv[])
     printf(1, "read bigfile wrong total\n");
     268e:	51                   	push   %ecx
     268f:	51                   	push   %ecx
-    2690:	68 95 48 00 00       	push   $0x4895
+    2690:	68 4d 49 00 00       	push   $0x494d
     2695:	6a 01                	push   $0x1
     2697:	e8 94 13 00 00       	call   3a30 <printf>
     exit();
@@ -3917,18 +3917,18 @@ main(int argc, char *argv[])
     26b1:	89 e5                	mov    %esp,%ebp
     26b3:	83 ec 10             	sub    $0x10,%esp
   printf(1, "fourteen test\n");
-    26b6:	68 c0 48 00 00       	push   $0x48c0
+    26b6:	68 78 49 00 00       	push   $0x4978
     26bb:	6a 01                	push   $0x1
     26bd:	e8 6e 13 00 00       	call   3a30 <printf>
   if(mkdir("12345678901234") != 0){
-    26c2:	c7 04 24 fb 48 00 00 	movl   $0x48fb,(%esp)
+    26c2:	c7 04 24 b3 49 00 00 	movl   $0x49b3,(%esp)
     26c9:	e8 6d 12 00 00       	call   393b <mkdir>
     26ce:	83 c4 10             	add    $0x10,%esp
     26d1:	85 c0                	test   %eax,%eax
     26d3:	0f 85 97 00 00 00    	jne    2770 <fourteen+0xc0>
   if(mkdir("12345678901234/123456789012345") != 0){
     26d9:	83 ec 0c             	sub    $0xc,%esp
-    26dc:	68 b8 50 00 00       	push   $0x50b8
+    26dc:	68 70 51 00 00       	push   $0x5170
     26e1:	e8 55 12 00 00       	call   393b <mkdir>
     26e6:	83 c4 10             	add    $0x10,%esp
     26e9:	85 c0                	test   %eax,%eax
@@ -3936,7 +3936,7 @@ main(int argc, char *argv[])
   fd = open("123456789012345/123456789012345/123456789012345", O_CREATE);
     26f1:	83 ec 08             	sub    $0x8,%esp
     26f4:	68 00 02 00 00       	push   $0x200
-    26f9:	68 08 51 00 00       	push   $0x5108
+    26f9:	68 c0 51 00 00       	push   $0x51c0
     26fe:	e8 10 12 00 00       	call   3913 <open>
   if(fd < 0){
     2703:	83 c4 10             	add    $0x10,%esp
@@ -3950,7 +3950,7 @@ main(int argc, char *argv[])
     2717:	58                   	pop    %eax
     2718:	5a                   	pop    %edx
     2719:	6a 00                	push   $0x0
-    271b:	68 78 51 00 00       	push   $0x5178
+    271b:	68 30 52 00 00       	push   $0x5230
     2720:	e8 ee 11 00 00       	call   3913 <open>
   if(fd < 0){
     2725:	83 c4 10             	add    $0x10,%esp
@@ -3961,21 +3961,21 @@ main(int argc, char *argv[])
     272f:	50                   	push   %eax
     2730:	e8 c6 11 00 00       	call   38fb <close>
   if(mkdir("12345678901234/12345678901234") == 0){
-    2735:	c7 04 24 ec 48 00 00 	movl   $0x48ec,(%esp)
+    2735:	c7 04 24 a4 49 00 00 	movl   $0x49a4,(%esp)
     273c:	e8 fa 11 00 00       	call   393b <mkdir>
     2741:	83 c4 10             	add    $0x10,%esp
     2744:	85 c0                	test   %eax,%eax
     2746:	74 4e                	je     2796 <fourteen+0xe6>
   if(mkdir("123456789012345/12345678901234") == 0){
     2748:	83 ec 0c             	sub    $0xc,%esp
-    274b:	68 14 52 00 00       	push   $0x5214
+    274b:	68 cc 52 00 00       	push   $0x52cc
     2750:	e8 e6 11 00 00       	call   393b <mkdir>
     2755:	83 c4 10             	add    $0x10,%esp
     2758:	85 c0                	test   %eax,%eax
     275a:	74 27                	je     2783 <fourteen+0xd3>
   printf(1, "fourteen ok\n");
     275c:	83 ec 08             	sub    $0x8,%esp
-    275f:	68 0a 49 00 00       	push   $0x490a
+    275f:	68 c2 49 00 00       	push   $0x49c2
     2764:	6a 01                	push   $0x1
     2766:	e8 c5 12 00 00       	call   3a30 <printf>
 }
@@ -3985,7 +3985,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir 12345678901234 failed\n");
     2770:	50                   	push   %eax
     2771:	50                   	push   %eax
-    2772:	68 cf 48 00 00       	push   $0x48cf
+    2772:	68 87 49 00 00       	push   $0x4987
     2777:	6a 01                	push   $0x1
     2779:	e8 b2 12 00 00       	call   3a30 <printf>
     exit();
@@ -3993,7 +3993,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir 12345678901234/123456789012345 succeeded!\n");
     2783:	50                   	push   %eax
     2784:	50                   	push   %eax
-    2785:	68 34 52 00 00       	push   $0x5234
+    2785:	68 ec 52 00 00       	push   $0x52ec
     278a:	6a 01                	push   $0x1
     278c:	e8 9f 12 00 00       	call   3a30 <printf>
     exit();
@@ -4001,7 +4001,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir 12345678901234/12345678901234 succeeded!\n");
     2796:	52                   	push   %edx
     2797:	52                   	push   %edx
-    2798:	68 e4 51 00 00       	push   $0x51e4
+    2798:	68 9c 52 00 00       	push   $0x529c
     279d:	6a 01                	push   $0x1
     279f:	e8 8c 12 00 00       	call   3a30 <printf>
     exit();
@@ -4009,7 +4009,7 @@ main(int argc, char *argv[])
     printf(1, "open 12345678901234/12345678901234/12345678901234 failed\n");
     27a9:	51                   	push   %ecx
     27aa:	51                   	push   %ecx
-    27ab:	68 a8 51 00 00       	push   $0x51a8
+    27ab:	68 60 52 00 00       	push   $0x5260
     27b0:	6a 01                	push   $0x1
     27b2:	e8 79 12 00 00       	call   3a30 <printf>
     exit();
@@ -4017,7 +4017,7 @@ main(int argc, char *argv[])
     printf(1, "create 123456789012345/123456789012345/123456789012345 failed\n");
     27bc:	51                   	push   %ecx
     27bd:	51                   	push   %ecx
-    27be:	68 38 51 00 00       	push   $0x5138
+    27be:	68 f0 51 00 00       	push   $0x51f0
     27c3:	6a 01                	push   $0x1
     27c5:	e8 66 12 00 00       	call   3a30 <printf>
     exit();
@@ -4025,7 +4025,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir 12345678901234/123456789012345 failed\n");
     27cf:	50                   	push   %eax
     27d0:	50                   	push   %eax
-    27d1:	68 d8 50 00 00       	push   $0x50d8
+    27d1:	68 90 51 00 00       	push   $0x5190
     27d6:	6a 01                	push   $0x1
     27d8:	e8 53 12 00 00       	call   3a30 <printf>
     exit();
@@ -4039,67 +4039,67 @@ main(int argc, char *argv[])
     27f1:	89 e5                	mov    %esp,%ebp
     27f3:	83 ec 10             	sub    $0x10,%esp
   printf(1, "rmdot test\n");
-    27f6:	68 17 49 00 00       	push   $0x4917
+    27f6:	68 cf 49 00 00       	push   $0x49cf
     27fb:	6a 01                	push   $0x1
     27fd:	e8 2e 12 00 00       	call   3a30 <printf>
   if(mkdir("dots") != 0){
-    2802:	c7 04 24 23 49 00 00 	movl   $0x4923,(%esp)
+    2802:	c7 04 24 db 49 00 00 	movl   $0x49db,(%esp)
     2809:	e8 2d 11 00 00       	call   393b <mkdir>
     280e:	83 c4 10             	add    $0x10,%esp
     2811:	85 c0                	test   %eax,%eax
     2813:	0f 85 b0 00 00 00    	jne    28c9 <rmdot+0xd9>
   if(chdir("dots") != 0){
     2819:	83 ec 0c             	sub    $0xc,%esp
-    281c:	68 23 49 00 00       	push   $0x4923
+    281c:	68 db 49 00 00       	push   $0x49db
     2821:	e8 1d 11 00 00       	call   3943 <chdir>
     2826:	83 c4 10             	add    $0x10,%esp
     2829:	85 c0                	test   %eax,%eax
     282b:	0f 85 1d 01 00 00    	jne    294e <rmdot+0x15e>
   if(unlink(".") == 0){
     2831:	83 ec 0c             	sub    $0xc,%esp
-    2834:	68 ce 45 00 00       	push   $0x45ce
+    2834:	68 86 46 00 00       	push   $0x4686
     2839:	e8 e5 10 00 00       	call   3923 <unlink>
     283e:	83 c4 10             	add    $0x10,%esp
     2841:	85 c0                	test   %eax,%eax
     2843:	0f 84 f2 00 00 00    	je     293b <rmdot+0x14b>
   if(unlink("..") == 0){
     2849:	83 ec 0c             	sub    $0xc,%esp
-    284c:	68 cd 45 00 00       	push   $0x45cd
+    284c:	68 85 46 00 00       	push   $0x4685
     2851:	e8 cd 10 00 00       	call   3923 <unlink>
     2856:	83 c4 10             	add    $0x10,%esp
     2859:	85 c0                	test   %eax,%eax
     285b:	0f 84 c7 00 00 00    	je     2928 <rmdot+0x138>
   if(chdir("/") != 0){
     2861:	83 ec 0c             	sub    $0xc,%esp
-    2864:	68 a1 3d 00 00       	push   $0x3da1
+    2864:	68 59 3e 00 00       	push   $0x3e59
     2869:	e8 d5 10 00 00       	call   3943 <chdir>
     286e:	83 c4 10             	add    $0x10,%esp
     2871:	85 c0                	test   %eax,%eax
     2873:	0f 85 9c 00 00 00    	jne    2915 <rmdot+0x125>
   if(unlink("dots/.") == 0){
     2879:	83 ec 0c             	sub    $0xc,%esp
-    287c:	68 6b 49 00 00       	push   $0x496b
+    287c:	68 23 4a 00 00       	push   $0x4a23
     2881:	e8 9d 10 00 00       	call   3923 <unlink>
     2886:	83 c4 10             	add    $0x10,%esp
     2889:	85 c0                	test   %eax,%eax
     288b:	74 75                	je     2902 <rmdot+0x112>
   if(unlink("dots/..") == 0){
     288d:	83 ec 0c             	sub    $0xc,%esp
-    2890:	68 89 49 00 00       	push   $0x4989
+    2890:	68 41 4a 00 00       	push   $0x4a41
     2895:	e8 89 10 00 00       	call   3923 <unlink>
     289a:	83 c4 10             	add    $0x10,%esp
     289d:	85 c0                	test   %eax,%eax
     289f:	74 4e                	je     28ef <rmdot+0xff>
   if(unlink("dots") != 0){
     28a1:	83 ec 0c             	sub    $0xc,%esp
-    28a4:	68 23 49 00 00       	push   $0x4923
+    28a4:	68 db 49 00 00       	push   $0x49db
     28a9:	e8 75 10 00 00       	call   3923 <unlink>
     28ae:	83 c4 10             	add    $0x10,%esp
     28b1:	85 c0                	test   %eax,%eax
     28b3:	75 27                	jne    28dc <rmdot+0xec>
   printf(1, "rmdot ok\n");
     28b5:	83 ec 08             	sub    $0x8,%esp
-    28b8:	68 be 49 00 00       	push   $0x49be
+    28b8:	68 76 4a 00 00       	push   $0x4a76
     28bd:	6a 01                	push   $0x1
     28bf:	e8 6c 11 00 00       	call   3a30 <printf>
 }
@@ -4109,7 +4109,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir dots failed\n");
     28c9:	50                   	push   %eax
     28ca:	50                   	push   %eax
-    28cb:	68 28 49 00 00       	push   $0x4928
+    28cb:	68 e0 49 00 00       	push   $0x49e0
     28d0:	6a 01                	push   $0x1
     28d2:	e8 59 11 00 00       	call   3a30 <printf>
     exit();
@@ -4117,7 +4117,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dots failed!\n");
     28dc:	50                   	push   %eax
     28dd:	50                   	push   %eax
-    28de:	68 a9 49 00 00       	push   $0x49a9
+    28de:	68 61 4a 00 00       	push   $0x4a61
     28e3:	6a 01                	push   $0x1
     28e5:	e8 46 11 00 00       	call   3a30 <printf>
     exit();
@@ -4125,7 +4125,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dots/.. worked!\n");
     28ef:	52                   	push   %edx
     28f0:	52                   	push   %edx
-    28f1:	68 91 49 00 00       	push   $0x4991
+    28f1:	68 49 4a 00 00       	push   $0x4a49
     28f6:	6a 01                	push   $0x1
     28f8:	e8 33 11 00 00       	call   3a30 <printf>
     exit();
@@ -4133,7 +4133,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dots/. worked!\n");
     2902:	51                   	push   %ecx
     2903:	51                   	push   %ecx
-    2904:	68 72 49 00 00       	push   $0x4972
+    2904:	68 2a 4a 00 00       	push   $0x4a2a
     2909:	6a 01                	push   $0x1
     290b:	e8 20 11 00 00       	call   3a30 <printf>
     exit();
@@ -4141,7 +4141,7 @@ main(int argc, char *argv[])
     printf(1, "chdir / failed\n");
     2915:	50                   	push   %eax
     2916:	50                   	push   %eax
-    2917:	68 a3 3d 00 00       	push   $0x3da3
+    2917:	68 5b 3e 00 00       	push   $0x3e5b
     291c:	6a 01                	push   $0x1
     291e:	e8 0d 11 00 00       	call   3a30 <printf>
     exit();
@@ -4149,7 +4149,7 @@ main(int argc, char *argv[])
     printf(1, "rm .. worked!\n");
     2928:	50                   	push   %eax
     2929:	50                   	push   %eax
-    292a:	68 5c 49 00 00       	push   $0x495c
+    292a:	68 14 4a 00 00       	push   $0x4a14
     292f:	6a 01                	push   $0x1
     2931:	e8 fa 10 00 00       	call   3a30 <printf>
     exit();
@@ -4157,7 +4157,7 @@ main(int argc, char *argv[])
     printf(1, "rm . worked!\n");
     293b:	50                   	push   %eax
     293c:	50                   	push   %eax
-    293d:	68 4e 49 00 00       	push   $0x494e
+    293d:	68 06 4a 00 00       	push   $0x4a06
     2942:	6a 01                	push   $0x1
     2944:	e8 e7 10 00 00       	call   3a30 <printf>
     exit();
@@ -4165,7 +4165,7 @@ main(int argc, char *argv[])
     printf(1, "chdir dots failed\n");
     294e:	50                   	push   %eax
     294f:	50                   	push   %eax
-    2950:	68 3b 49 00 00       	push   $0x493b
+    2950:	68 f3 49 00 00       	push   $0x49f3
     2955:	6a 01                	push   $0x1
     2957:	e8 d4 10 00 00       	call   3a30 <printf>
     exit();
@@ -4181,14 +4181,14 @@ main(int argc, char *argv[])
     2973:	53                   	push   %ebx
     2974:	83 ec 0c             	sub    $0xc,%esp
   printf(1, "dir vs file\n");
-    2977:	68 c8 49 00 00       	push   $0x49c8
+    2977:	68 80 4a 00 00       	push   $0x4a80
     297c:	6a 01                	push   $0x1
     297e:	e8 ad 10 00 00       	call   3a30 <printf>
   fd = open("dirfile", O_CREATE);
     2983:	5b                   	pop    %ebx
     2984:	58                   	pop    %eax
     2985:	68 00 02 00 00       	push   $0x200
-    298a:	68 d5 49 00 00       	push   $0x49d5
+    298a:	68 8d 4a 00 00       	push   $0x4a8d
     298f:	e8 7f 0f 00 00       	call   3913 <open>
   if(fd < 0){
     2994:	83 c4 10             	add    $0x10,%esp
@@ -4199,7 +4199,7 @@ main(int argc, char *argv[])
     29a2:	50                   	push   %eax
     29a3:	e8 53 0f 00 00       	call   38fb <close>
   if(chdir("dirfile") == 0){
-    29a8:	c7 04 24 d5 49 00 00 	movl   $0x49d5,(%esp)
+    29a8:	c7 04 24 8d 4a 00 00 	movl   $0x4a8d,(%esp)
     29af:	e8 8f 0f 00 00       	call   3943 <chdir>
     29b4:	83 c4 10             	add    $0x10,%esp
     29b7:	85 c0                	test   %eax,%eax
@@ -4207,7 +4207,7 @@ main(int argc, char *argv[])
   fd = open("dirfile/xx", 0);
     29bf:	83 ec 08             	sub    $0x8,%esp
     29c2:	6a 00                	push   $0x0
-    29c4:	68 0e 4a 00 00       	push   $0x4a0e
+    29c4:	68 c6 4a 00 00       	push   $0x4ac6
     29c9:	e8 45 0f 00 00       	call   3913 <open>
   if(fd >= 0){
     29ce:	83 c4 10             	add    $0x10,%esp
@@ -4216,7 +4216,7 @@ main(int argc, char *argv[])
   fd = open("dirfile/xx", O_CREATE);
     29d9:	83 ec 08             	sub    $0x8,%esp
     29dc:	68 00 02 00 00       	push   $0x200
-    29e1:	68 0e 4a 00 00       	push   $0x4a0e
+    29e1:	68 c6 4a 00 00       	push   $0x4ac6
     29e6:	e8 28 0f 00 00       	call   3913 <open>
   if(fd >= 0){
     29eb:	83 c4 10             	add    $0x10,%esp
@@ -4224,29 +4224,29 @@ main(int argc, char *argv[])
     29f0:	0f 89 c6 00 00 00    	jns    2abc <dirfile+0x14c>
   if(mkdir("dirfile/xx") == 0){
     29f6:	83 ec 0c             	sub    $0xc,%esp
-    29f9:	68 0e 4a 00 00       	push   $0x4a0e
+    29f9:	68 c6 4a 00 00       	push   $0x4ac6
     29fe:	e8 38 0f 00 00       	call   393b <mkdir>
     2a03:	83 c4 10             	add    $0x10,%esp
     2a06:	85 c0                	test   %eax,%eax
     2a08:	0f 84 46 01 00 00    	je     2b54 <dirfile+0x1e4>
   if(unlink("dirfile/xx") == 0){
     2a0e:	83 ec 0c             	sub    $0xc,%esp
-    2a11:	68 0e 4a 00 00       	push   $0x4a0e
+    2a11:	68 c6 4a 00 00       	push   $0x4ac6
     2a16:	e8 08 0f 00 00       	call   3923 <unlink>
     2a1b:	83 c4 10             	add    $0x10,%esp
     2a1e:	85 c0                	test   %eax,%eax
     2a20:	0f 84 1b 01 00 00    	je     2b41 <dirfile+0x1d1>
   if(link("README", "dirfile/xx") == 0){
     2a26:	83 ec 08             	sub    $0x8,%esp
-    2a29:	68 0e 4a 00 00       	push   $0x4a0e
-    2a2e:	68 72 4a 00 00       	push   $0x4a72
+    2a29:	68 c6 4a 00 00       	push   $0x4ac6
+    2a2e:	68 2a 4b 00 00       	push   $0x4b2a
     2a33:	e8 fb 0e 00 00       	call   3933 <link>
     2a38:	83 c4 10             	add    $0x10,%esp
     2a3b:	85 c0                	test   %eax,%eax
     2a3d:	0f 84 eb 00 00 00    	je     2b2e <dirfile+0x1be>
   if(unlink("dirfile") != 0){
     2a43:	83 ec 0c             	sub    $0xc,%esp
-    2a46:	68 d5 49 00 00       	push   $0x49d5
+    2a46:	68 8d 4a 00 00       	push   $0x4a8d
     2a4b:	e8 d3 0e 00 00       	call   3923 <unlink>
     2a50:	83 c4 10             	add    $0x10,%esp
     2a53:	85 c0                	test   %eax,%eax
@@ -4254,7 +4254,7 @@ main(int argc, char *argv[])
   fd = open(".", O_RDWR);
     2a5b:	83 ec 08             	sub    $0x8,%esp
     2a5e:	6a 02                	push   $0x2
-    2a60:	68 ce 45 00 00       	push   $0x45ce
+    2a60:	68 86 46 00 00       	push   $0x4686
     2a65:	e8 a9 0e 00 00       	call   3913 <open>
   if(fd >= 0){
     2a6a:	83 c4 10             	add    $0x10,%esp
@@ -4263,7 +4263,7 @@ main(int argc, char *argv[])
   fd = open(".", 0);
     2a75:	83 ec 08             	sub    $0x8,%esp
     2a78:	6a 00                	push   $0x0
-    2a7a:	68 ce 45 00 00       	push   $0x45ce
+    2a7a:	68 86 46 00 00       	push   $0x4686
     2a7f:	e8 8f 0e 00 00       	call   3913 <open>
   if(write(fd, "x", 1) > 0){
     2a84:	83 c4 0c             	add    $0xc,%esp
@@ -4271,7 +4271,7 @@ main(int argc, char *argv[])
   fd = open(".", 0);
     2a89:	89 c3                	mov    %eax,%ebx
   if(write(fd, "x", 1) > 0){
-    2a8b:	68 b1 46 00 00       	push   $0x46b1
+    2a8b:	68 69 47 00 00       	push   $0x4769
     2a90:	50                   	push   %eax
     2a91:	e8 5d 0e 00 00       	call   38f3 <write>
     2a96:	83 c4 10             	add    $0x10,%esp
@@ -4284,7 +4284,7 @@ main(int argc, char *argv[])
   printf(1, "dir vs file OK\n");
     2aa6:	58                   	pop    %eax
     2aa7:	5a                   	pop    %edx
-    2aa8:	68 a5 4a 00 00       	push   $0x4aa5
+    2aa8:	68 5d 4b 00 00       	push   $0x4b5d
     2aad:	6a 01                	push   $0x1
     2aaf:	e8 7c 0f 00 00       	call   3a30 <printf>
 }
@@ -4295,7 +4295,7 @@ main(int argc, char *argv[])
     printf(1, "create dirfile/xx succeeded!\n");
     2abc:	50                   	push   %eax
     2abd:	50                   	push   %eax
-    2abe:	68 19 4a 00 00       	push   $0x4a19
+    2abe:	68 d1 4a 00 00       	push   $0x4ad1
     2ac3:	6a 01                	push   $0x1
     2ac5:	e8 66 0f 00 00       	call   3a30 <printf>
     exit();
@@ -4303,7 +4303,7 @@ main(int argc, char *argv[])
     printf(1, "chdir dirfile succeeded!\n");
     2acf:	52                   	push   %edx
     2ad0:	52                   	push   %edx
-    2ad1:	68 f4 49 00 00       	push   $0x49f4
+    2ad1:	68 ac 4a 00 00       	push   $0x4aac
     2ad6:	6a 01                	push   $0x1
     2ad8:	e8 53 0f 00 00       	call   3a30 <printf>
     exit();
@@ -4311,7 +4311,7 @@ main(int argc, char *argv[])
     printf(1, "create dirfile failed\n");
     2ae2:	51                   	push   %ecx
     2ae3:	51                   	push   %ecx
-    2ae4:	68 dd 49 00 00       	push   $0x49dd
+    2ae4:	68 95 4a 00 00       	push   $0x4a95
     2ae9:	6a 01                	push   $0x1
     2aeb:	e8 40 0f 00 00       	call   3a30 <printf>
     exit();
@@ -4319,7 +4319,7 @@ main(int argc, char *argv[])
     printf(1, "write . succeeded!\n");
     2af5:	51                   	push   %ecx
     2af6:	51                   	push   %ecx
-    2af7:	68 91 4a 00 00       	push   $0x4a91
+    2af7:	68 49 4b 00 00       	push   $0x4b49
     2afc:	6a 01                	push   $0x1
     2afe:	e8 2d 0f 00 00       	call   3a30 <printf>
     exit();
@@ -4327,7 +4327,7 @@ main(int argc, char *argv[])
     printf(1, "open . for writing succeeded!\n");
     2b08:	53                   	push   %ebx
     2b09:	53                   	push   %ebx
-    2b0a:	68 88 52 00 00       	push   $0x5288
+    2b0a:	68 40 53 00 00       	push   $0x5340
     2b0f:	6a 01                	push   $0x1
     2b11:	e8 1a 0f 00 00       	call   3a30 <printf>
     exit();
@@ -4335,7 +4335,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dirfile failed!\n");
     2b1b:	50                   	push   %eax
     2b1c:	50                   	push   %eax
-    2b1d:	68 79 4a 00 00       	push   $0x4a79
+    2b1d:	68 31 4b 00 00       	push   $0x4b31
     2b22:	6a 01                	push   $0x1
     2b24:	e8 07 0f 00 00       	call   3a30 <printf>
     exit();
@@ -4343,7 +4343,7 @@ main(int argc, char *argv[])
     printf(1, "link to dirfile/xx succeeded!\n");
     2b2e:	50                   	push   %eax
     2b2f:	50                   	push   %eax
-    2b30:	68 68 52 00 00       	push   $0x5268
+    2b30:	68 20 53 00 00       	push   $0x5320
     2b35:	6a 01                	push   $0x1
     2b37:	e8 f4 0e 00 00       	call   3a30 <printf>
     exit();
@@ -4351,7 +4351,7 @@ main(int argc, char *argv[])
     printf(1, "unlink dirfile/xx succeeded!\n");
     2b41:	50                   	push   %eax
     2b42:	50                   	push   %eax
-    2b43:	68 54 4a 00 00       	push   $0x4a54
+    2b43:	68 0c 4b 00 00       	push   $0x4b0c
     2b48:	6a 01                	push   $0x1
     2b4a:	e8 e1 0e 00 00       	call   3a30 <printf>
     exit();
@@ -4359,7 +4359,7 @@ main(int argc, char *argv[])
     printf(1, "mkdir dirfile/xx succeeded!\n");
     2b54:	50                   	push   %eax
     2b55:	50                   	push   %eax
-    2b56:	68 37 4a 00 00       	push   $0x4a37
+    2b56:	68 ef 4a 00 00       	push   $0x4aef
     2b5b:	6a 01                	push   $0x1
     2b5d:	e8 ce 0e 00 00       	call   3a30 <printf>
     exit();
@@ -4377,7 +4377,7 @@ main(int argc, char *argv[])
 {
     2b79:	83 ec 0c             	sub    $0xc,%esp
   printf(1, "empty file name\n");
-    2b7c:	68 b5 4a 00 00       	push   $0x4ab5
+    2b7c:	68 6d 4b 00 00       	push   $0x4b6d
     2b81:	6a 01                	push   $0x1
     2b83:	e8 a8 0e 00 00       	call   3a30 <printf>
     2b88:	83 c4 10             	add    $0x10,%esp
@@ -4385,33 +4385,33 @@ main(int argc, char *argv[])
     2b8f:	90                   	nop
     if(mkdir("irefd") != 0){
     2b90:	83 ec 0c             	sub    $0xc,%esp
-    2b93:	68 c6 4a 00 00       	push   $0x4ac6
+    2b93:	68 7e 4b 00 00       	push   $0x4b7e
     2b98:	e8 9e 0d 00 00       	call   393b <mkdir>
     2b9d:	83 c4 10             	add    $0x10,%esp
     2ba0:	85 c0                	test   %eax,%eax
     2ba2:	0f 85 bb 00 00 00    	jne    2c63 <iref+0xf3>
     if(chdir("irefd") != 0){
     2ba8:	83 ec 0c             	sub    $0xc,%esp
-    2bab:	68 c6 4a 00 00       	push   $0x4ac6
+    2bab:	68 7e 4b 00 00       	push   $0x4b7e
     2bb0:	e8 8e 0d 00 00       	call   3943 <chdir>
     2bb5:	83 c4 10             	add    $0x10,%esp
     2bb8:	85 c0                	test   %eax,%eax
     2bba:	0f 85 b7 00 00 00    	jne    2c77 <iref+0x107>
     mkdir("");
     2bc0:	83 ec 0c             	sub    $0xc,%esp
-    2bc3:	68 7b 41 00 00       	push   $0x417b
+    2bc3:	68 33 42 00 00       	push   $0x4233
     2bc8:	e8 6e 0d 00 00       	call   393b <mkdir>
     link("README", "");
     2bcd:	59                   	pop    %ecx
     2bce:	58                   	pop    %eax
-    2bcf:	68 7b 41 00 00       	push   $0x417b
-    2bd4:	68 72 4a 00 00       	push   $0x4a72
+    2bcf:	68 33 42 00 00       	push   $0x4233
+    2bd4:	68 2a 4b 00 00       	push   $0x4b2a
     2bd9:	e8 55 0d 00 00       	call   3933 <link>
     fd = open("", O_CREATE);
     2bde:	58                   	pop    %eax
     2bdf:	5a                   	pop    %edx
     2be0:	68 00 02 00 00       	push   $0x200
-    2be5:	68 7b 41 00 00       	push   $0x417b
+    2be5:	68 33 42 00 00       	push   $0x4233
     2bea:	e8 24 0d 00 00       	call   3913 <open>
     if(fd >= 0)
     2bef:	83 c4 10             	add    $0x10,%esp
@@ -4425,7 +4425,7 @@ main(int argc, char *argv[])
     fd = open("xx", O_CREATE);
     2c02:	83 ec 08             	sub    $0x8,%esp
     2c05:	68 00 02 00 00       	push   $0x200
-    2c0a:	68 b0 46 00 00       	push   $0x46b0
+    2c0a:	68 68 47 00 00       	push   $0x4768
     2c0f:	e8 ff 0c 00 00       	call   3913 <open>
     if(fd >= 0)
     2c14:	83 c4 10             	add    $0x10,%esp
@@ -4438,7 +4438,7 @@ main(int argc, char *argv[])
     2c24:	83 c4 10             	add    $0x10,%esp
     unlink("xx");
     2c27:	83 ec 0c             	sub    $0xc,%esp
-    2c2a:	68 b0 46 00 00       	push   $0x46b0
+    2c2a:	68 68 47 00 00       	push   $0x4768
     2c2f:	e8 ef 0c 00 00       	call   3923 <unlink>
   for(i = 0; i < 50 + 1; i++){
     2c34:	83 c4 10             	add    $0x10,%esp
@@ -4446,12 +4446,12 @@ main(int argc, char *argv[])
     2c3a:	0f 85 50 ff ff ff    	jne    2b90 <iref+0x20>
   chdir("/");
     2c40:	83 ec 0c             	sub    $0xc,%esp
-    2c43:	68 a1 3d 00 00       	push   $0x3da1
+    2c43:	68 59 3e 00 00       	push   $0x3e59
     2c48:	e8 f6 0c 00 00       	call   3943 <chdir>
   printf(1, "empty file name OK\n");
     2c4d:	58                   	pop    %eax
     2c4e:	5a                   	pop    %edx
-    2c4f:	68 f4 4a 00 00       	push   $0x4af4
+    2c4f:	68 ac 4b 00 00       	push   $0x4bac
     2c54:	6a 01                	push   $0x1
     2c56:	e8 d5 0d 00 00       	call   3a30 <printf>
 }
@@ -4461,14 +4461,14 @@ main(int argc, char *argv[])
     2c62:	c3                   	ret    
       printf(1, "mkdir irefd failed\n");
     2c63:	83 ec 08             	sub    $0x8,%esp
-    2c66:	68 cc 4a 00 00       	push   $0x4acc
+    2c66:	68 84 4b 00 00       	push   $0x4b84
     2c6b:	6a 01                	push   $0x1
     2c6d:	e8 be 0d 00 00       	call   3a30 <printf>
       exit();
     2c72:	e8 5c 0c 00 00       	call   38d3 <exit>
       printf(1, "chdir irefd failed\n");
     2c77:	83 ec 08             	sub    $0x8,%esp
-    2c7a:	68 e0 4a 00 00       	push   $0x4ae0
+    2c7a:	68 98 4b 00 00       	push   $0x4b98
     2c7f:	6a 01                	push   $0x1
     2c81:	e8 aa 0d 00 00       	call   3a30 <printf>
       exit();
@@ -4486,7 +4486,7 @@ main(int argc, char *argv[])
 {
     2c96:	83 ec 0c             	sub    $0xc,%esp
   printf(1, "fork test\n");
-    2c99:	68 08 4b 00 00       	push   $0x4b08
+    2c99:	68 c0 4b 00 00       	push   $0x4bc0
     2c9e:	6a 01                	push   $0x1
     2ca0:	e8 8b 0d 00 00       	call   3a30 <printf>
     2ca5:	83 c4 10             	add    $0x10,%esp
@@ -4520,7 +4520,7 @@ main(int argc, char *argv[])
     2ce6:	75 2d                	jne    2d15 <forktest+0x85>
   printf(1, "fork test OK\n");
     2ce8:	83 ec 08             	sub    $0x8,%esp
-    2ceb:	68 3a 4b 00 00       	push   $0x4b3a
+    2ceb:	68 f2 4b 00 00       	push   $0x4bf2
     2cf0:	6a 01                	push   $0x1
     2cf2:	e8 39 0d 00 00       	call   3a30 <printf>
 }
@@ -4531,7 +4531,7 @@ main(int argc, char *argv[])
     2cfc:	e8 d2 0b 00 00       	call   38d3 <exit>
       printf(1, "wait stopped early\n");
     2d01:	83 ec 08             	sub    $0x8,%esp
-    2d04:	68 13 4b 00 00       	push   $0x4b13
+    2d04:	68 cb 4b 00 00       	push   $0x4bcb
     2d09:	6a 01                	push   $0x1
     2d0b:	e8 20 0d 00 00       	call   3a30 <printf>
       exit();
@@ -4539,7 +4539,7 @@ main(int argc, char *argv[])
     printf(1, "wait got too many\n");
     2d15:	52                   	push   %edx
     2d16:	52                   	push   %edx
-    2d17:	68 27 4b 00 00       	push   $0x4b27
+    2d17:	68 df 4b 00 00       	push   $0x4bdf
     2d1c:	6a 01                	push   $0x1
     2d1e:	e8 0d 0d 00 00       	call   3a30 <printf>
     exit();
@@ -4547,7 +4547,7 @@ main(int argc, char *argv[])
     printf(1, "fork claimed to work 1000 times!\n");
     2d28:	50                   	push   %eax
     2d29:	50                   	push   %eax
-    2d2a:	68 a8 52 00 00       	push   $0x52a8
+    2d2a:	68 60 53 00 00       	push   $0x5360
     2d2f:	6a 01                	push   $0x1
     2d31:	e8 fa 0c 00 00       	call   3a30 <printf>
     exit();
@@ -4567,8 +4567,8 @@ main(int argc, char *argv[])
     2d47:	53                   	push   %ebx
     2d48:	83 ec 64             	sub    $0x64,%esp
   printf(stdout, "sbrk test\n");
-    2d4b:	68 48 4b 00 00       	push   $0x4b48
-    2d50:	ff 35 48 5e 00 00    	push   0x5e48
+    2d4b:	68 00 4c 00 00       	push   $0x4c00
+    2d50:	ff 35 64 5f 00 00    	push   0x5f64
     2d56:	e8 d5 0c 00 00       	call   3a30 <printf>
   oldbrk = sbrk(0);
     2d5b:	c7 04 24 00 00 00 00 	movl   $0x0,(%esp)
@@ -4802,8 +4802,8 @@ main(int argc, char *argv[])
     2fb0:	72 60                	jb     3012 <sbrktest+0x2d2>
   printf(stdout, "sbrk test OK\n");
     2fb2:	83 ec 08             	sub    $0x8,%esp
-    2fb5:	68 f0 4b 00 00       	push   $0x4bf0
-    2fba:	ff 35 48 5e 00 00    	push   0x5e48
+    2fb5:	68 a8 4c 00 00       	push   $0x4ca8
+    2fba:	ff 35 64 5f 00 00    	push   0x5f64
     2fc0:	e8 6b 0a 00 00       	call   3a30 <printf>
 }
     2fc5:	83 c4 10             	add    $0x10,%esp
@@ -4825,7 +4825,7 @@ main(int argc, char *argv[])
       write(fds[1], "x", 1);
     2feb:	83 c4 0c             	add    $0xc,%esp
     2fee:	6a 01                	push   $0x1
-    2ff0:	68 b1 46 00 00       	push   $0x46b1
+    2ff0:	68 69 47 00 00       	push   $0x4769
     2ff5:	ff 75 bc             	push   -0x44(%ebp)
     2ff8:	e8 f6 08 00 00       	call   38f3 <write>
     2ffd:	83 c4 10             	add    $0x10,%esp
@@ -4851,16 +4851,16 @@ main(int argc, char *argv[])
     3036:	50                   	push   %eax
     3037:	53                   	push   %ebx
     3038:	56                   	push   %esi
-    3039:	68 53 4b 00 00       	push   $0x4b53
-    303e:	ff 35 48 5e 00 00    	push   0x5e48
+    3039:	68 0b 4c 00 00       	push   $0x4c0b
+    303e:	ff 35 64 5f 00 00    	push   0x5f64
     3044:	e8 e7 09 00 00       	call   3a30 <printf>
       exit();
     3049:	83 c4 20             	add    $0x20,%esp
     304c:	e8 82 08 00 00       	call   38d3 <exit>
       printf(stdout, "fork failed\n");
     3051:	83 ec 08             	sub    $0x8,%esp
-    3054:	68 99 4c 00 00       	push   $0x4c99
-    3059:	ff 35 48 5e 00 00    	push   0x5e48
+    3054:	68 51 4d 00 00       	push   $0x4d51
+    3059:	ff 35 64 5f 00 00    	push   0x5f64
     305f:	e8 cc 09 00 00       	call   3a30 <printf>
       exit();
     3064:	e8 6a 08 00 00       	call   38d3 <exit>
@@ -4868,8 +4868,8 @@ main(int argc, char *argv[])
     3069:	0f be 03             	movsbl (%ebx),%eax
     306c:	50                   	push   %eax
     306d:	53                   	push   %ebx
-    306e:	68 bc 4b 00 00       	push   $0x4bbc
-    3073:	ff 35 48 5e 00 00    	push   0x5e48
+    306e:	68 74 4c 00 00       	push   $0x4c74
+    3073:	ff 35 64 5f 00 00    	push   0x5f64
     3079:	e8 b2 09 00 00       	call   3a30 <printf>
       kill(ppid);
     307e:	89 34 24             	mov    %esi,(%esp)
@@ -4879,47 +4879,47 @@ main(int argc, char *argv[])
     printf(stdout, "sbrk downsize failed, a %x c %x\n", a, c);
     308b:	50                   	push   %eax
     308c:	53                   	push   %ebx
-    308d:	68 9c 53 00 00       	push   $0x539c
-    3092:	ff 35 48 5e 00 00    	push   0x5e48
+    308d:	68 54 54 00 00       	push   $0x5454
+    3092:	ff 35 64 5f 00 00    	push   0x5f64
     3098:	e8 93 09 00 00       	call   3a30 <printf>
     exit();
     309d:	e8 31 08 00 00       	call   38d3 <exit>
     printf(stdout, "sbrk test failed to grow big address space; enough phys mem?\n");
     30a2:	56                   	push   %esi
     30a3:	56                   	push   %esi
-    30a4:	68 cc 52 00 00       	push   $0x52cc
-    30a9:	ff 35 48 5e 00 00    	push   0x5e48
+    30a4:	68 84 53 00 00       	push   $0x5384
+    30a9:	ff 35 64 5f 00 00    	push   0x5f64
     30af:	e8 7c 09 00 00       	call   3a30 <printf>
     exit();
     30b4:	e8 1a 08 00 00       	call   38d3 <exit>
     printf(stdout, "sbrk test fork failed\n");
     30b9:	50                   	push   %eax
     30ba:	50                   	push   %eax
-    30bb:	68 6e 4b 00 00       	push   $0x4b6e
-    30c0:	ff 35 48 5e 00 00    	push   0x5e48
+    30bb:	68 26 4c 00 00       	push   $0x4c26
+    30c0:	ff 35 64 5f 00 00    	push   0x5f64
     30c6:	e8 65 09 00 00       	call   3a30 <printf>
     exit();
     30cb:	e8 03 08 00 00       	call   38d3 <exit>
     printf(stdout, "sbrk de-allocation didn't really deallocate\n");
     30d0:	51                   	push   %ecx
     30d1:	51                   	push   %ecx
-    30d2:	68 6c 53 00 00       	push   $0x536c
-    30d7:	ff 35 48 5e 00 00    	push   0x5e48
+    30d2:	68 24 54 00 00       	push   $0x5424
+    30d7:	ff 35 64 5f 00 00    	push   0x5f64
     30dd:	e8 4e 09 00 00       	call   3a30 <printf>
     exit();
     30e2:	e8 ec 07 00 00       	call   38d3 <exit>
     printf(stdout, "failed sbrk leaked memory\n");
     30e7:	50                   	push   %eax
     30e8:	50                   	push   %eax
-    30e9:	68 d5 4b 00 00       	push   $0x4bd5
-    30ee:	ff 35 48 5e 00 00    	push   0x5e48
+    30e9:	68 8d 4c 00 00       	push   $0x4c8d
+    30ee:	ff 35 64 5f 00 00    	push   0x5f64
     30f4:	e8 37 09 00 00       	call   3a30 <printf>
     exit();
     30f9:	e8 d5 07 00 00       	call   38d3 <exit>
     printf(1, "pipe() failed\n");
     30fe:	52                   	push   %edx
     30ff:	52                   	push   %edx
-    3100:	68 91 40 00 00       	push   $0x4091
+    3100:	68 49 41 00 00       	push   $0x4149
     3105:	6a 01                	push   $0x1
     3107:	e8 24 09 00 00       	call   3a30 <printf>
     exit();
@@ -4929,32 +4929,32 @@ main(int argc, char *argv[])
     printf(stdout, "sbrk test failed post-fork\n");
     3116:	57                   	push   %edi
     3117:	57                   	push   %edi
-    3118:	68 85 4b 00 00       	push   $0x4b85
-    311d:	ff 35 48 5e 00 00    	push   0x5e48
+    3118:	68 3d 4c 00 00       	push   $0x4c3d
+    311d:	ff 35 64 5f 00 00    	push   0x5f64
     3123:	e8 08 09 00 00       	call   3a30 <printf>
     exit();
     3128:	e8 a6 07 00 00       	call   38d3 <exit>
     printf(stdout, "sbrk re-allocation failed, a %x c %x\n", a, c);
     312d:	56                   	push   %esi
     312e:	53                   	push   %ebx
-    312f:	68 44 53 00 00       	push   $0x5344
-    3134:	ff 35 48 5e 00 00    	push   0x5e48
+    312f:	68 fc 53 00 00       	push   $0x53fc
+    3134:	ff 35 64 5f 00 00    	push   0x5f64
     313a:	e8 f1 08 00 00       	call   3a30 <printf>
     exit();
     313f:	e8 8f 07 00 00       	call   38d3 <exit>
     printf(stdout, "sbrk deallocation produced wrong address, a %x c %x\n", a, c);
     3144:	50                   	push   %eax
     3145:	53                   	push   %ebx
-    3146:	68 0c 53 00 00       	push   $0x530c
-    314b:	ff 35 48 5e 00 00    	push   0x5e48
+    3146:	68 c4 53 00 00       	push   $0x53c4
+    314b:	ff 35 64 5f 00 00    	push   0x5f64
     3151:	e8 da 08 00 00       	call   3a30 <printf>
     exit();
     3156:	e8 78 07 00 00       	call   38d3 <exit>
     printf(stdout, "sbrk could not deallocate\n");
     315b:	53                   	push   %ebx
     315c:	53                   	push   %ebx
-    315d:	68 a1 4b 00 00       	push   $0x4ba1
-    3162:	ff 35 48 5e 00 00    	push   0x5e48
+    315d:	68 59 4c 00 00       	push   $0x4c59
+    3162:	ff 35 64 5f 00 00    	push   0x5f64
     3168:	e8 c3 08 00 00       	call   3a30 <printf>
     exit();
     316d:	e8 61 07 00 00       	call   38d3 <exit>
@@ -4979,8 +4979,8 @@ main(int argc, char *argv[])
     3196:	53                   	push   %ebx
   printf(stdout, "validate test\n");
     3197:	83 ec 08             	sub    $0x8,%esp
-    319a:	68 fe 4b 00 00       	push   $0x4bfe
-    319f:	ff 35 48 5e 00 00    	push   0x5e48
+    319a:	68 b6 4c 00 00       	push   $0x4cb6
+    319f:	ff 35 64 5f 00 00    	push   0x5f64
     31a5:	e8 86 08 00 00       	call   3a30 <printf>
     31aa:	83 c4 10             	add    $0x10,%esp
     31ad:	8d 76 00             	lea    0x0(%esi),%esi
@@ -5005,7 +5005,7 @@ main(int argc, char *argv[])
     31de:	58                   	pop    %eax
     31df:	5a                   	pop    %edx
     31e0:	56                   	push   %esi
-    31e1:	68 0d 4c 00 00       	push   $0x4c0d
+    31e1:	68 c5 4c 00 00       	push   $0x4cc5
     31e6:	e8 48 07 00 00       	call   3933 <link>
     31eb:	83 c4 10             	add    $0x10,%esp
     31ee:	83 f8 ff             	cmp    $0xffffffff,%eax
@@ -5016,8 +5016,8 @@ main(int argc, char *argv[])
     31ff:	75 af                	jne    31b0 <validatetest+0x20>
   printf(stdout, "validate ok\n");
     3201:	83 ec 08             	sub    $0x8,%esp
-    3204:	68 31 4c 00 00       	push   $0x4c31
-    3209:	ff 35 48 5e 00 00    	push   0x5e48
+    3204:	68 e9 4c 00 00       	push   $0x4ce9
+    3209:	ff 35 64 5f 00 00    	push   0x5f64
     320f:	e8 1c 08 00 00       	call   3a30 <printf>
 }
     3214:	83 c4 10             	add    $0x10,%esp
@@ -5030,8 +5030,8 @@ main(int argc, char *argv[])
     321e:	e8 b0 06 00 00       	call   38d3 <exit>
       printf(stdout, "link should not succeed\n");
     3223:	83 ec 08             	sub    $0x8,%esp
-    3226:	68 18 4c 00 00       	push   $0x4c18
-    322b:	ff 35 48 5e 00 00    	push   0x5e48
+    3226:	68 d0 4c 00 00       	push   $0x4cd0
+    322b:	ff 35 64 5f 00 00    	push   0x5f64
     3231:	e8 fa 07 00 00       	call   3a30 <printf>
       exit();
     3236:	e8 98 06 00 00       	call   38d3 <exit>
@@ -5044,8 +5044,8 @@ main(int argc, char *argv[])
     3241:	89 e5                	mov    %esp,%ebp
     3243:	83 ec 10             	sub    $0x10,%esp
   printf(stdout, "bss test\n");
-    3246:	68 3e 4c 00 00       	push   $0x4c3e
-    324b:	ff 35 48 5e 00 00    	push   0x5e48
+    3246:	68 f6 4c 00 00       	push   $0x4cf6
+    324b:	ff 35 64 5f 00 00    	push   0x5f64
     3251:	e8 da 07 00 00       	call   3a30 <printf>
     3256:	83 c4 10             	add    $0x10,%esp
   for(i = 0; i < sizeof(uninit); i++){
@@ -5053,7 +5053,7 @@ main(int argc, char *argv[])
     325b:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
     325f:	90                   	nop
     if(uninit[i] != '\0'){
-    3260:	80 b8 60 5e 00 00 00 	cmpb   $0x0,0x5e60(%eax)
+    3260:	80 b8 80 5f 00 00 00 	cmpb   $0x0,0x5f80(%eax)
     3267:	75 22                	jne    328b <bsstest+0x4b>
   for(i = 0; i < sizeof(uninit); i++){
     3269:	83 c0 01             	add    $0x1,%eax
@@ -5061,8 +5061,8 @@ main(int argc, char *argv[])
     3271:	75 ed                	jne    3260 <bsstest+0x20>
   printf(stdout, "bss test ok\n");
     3273:	83 ec 08             	sub    $0x8,%esp
-    3276:	68 59 4c 00 00       	push   $0x4c59
-    327b:	ff 35 48 5e 00 00    	push   0x5e48
+    3276:	68 11 4d 00 00       	push   $0x4d11
+    327b:	ff 35 64 5f 00 00    	push   0x5f64
     3281:	e8 aa 07 00 00       	call   3a30 <printf>
 }
     3286:	83 c4 10             	add    $0x10,%esp
@@ -5070,8 +5070,8 @@ main(int argc, char *argv[])
     328a:	c3                   	ret    
       printf(stdout, "bss test failed\n");
     328b:	83 ec 08             	sub    $0x8,%esp
-    328e:	68 48 4c 00 00       	push   $0x4c48
-    3293:	ff 35 48 5e 00 00    	push   0x5e48
+    328e:	68 00 4d 00 00       	push   $0x4d00
+    3293:	ff 35 64 5f 00 00    	push   0x5f64
     3299:	e8 92 07 00 00       	call   3a30 <printf>
       exit();
     329e:	e8 30 06 00 00       	call   38d3 <exit>
@@ -5084,7 +5084,7 @@ main(int argc, char *argv[])
     32b1:	89 e5                	mov    %esp,%ebp
     32b3:	83 ec 14             	sub    $0x14,%esp
   unlink("bigarg-ok");
-    32b6:	68 66 4c 00 00       	push   $0x4c66
+    32b6:	68 1e 4d 00 00       	push   $0x4d1e
     32bb:	e8 63 06 00 00       	call   3923 <unlink>
   pid = fork();
     32c0:	e8 06 06 00 00       	call   38cb <fork>
@@ -5099,7 +5099,7 @@ main(int argc, char *argv[])
   fd = open("bigarg-ok", 0);
     32d7:	83 ec 08             	sub    $0x8,%esp
     32da:	6a 00                	push   $0x0
-    32dc:	68 66 4c 00 00       	push   $0x4c66
+    32dc:	68 1e 4d 00 00       	push   $0x4d1e
     32e1:	e8 2d 06 00 00       	call   3913 <open>
   if(fd < 0){
     32e6:	83 c4 10             	add    $0x10,%esp
@@ -5110,7 +5110,7 @@ main(int argc, char *argv[])
     32f4:	50                   	push   %eax
     32f5:	e8 01 06 00 00       	call   38fb <close>
   unlink("bigarg-ok");
-    32fa:	c7 04 24 66 4c 00 00 	movl   $0x4c66,(%esp)
+    32fa:	c7 04 24 1e 4d 00 00 	movl   $0x4d1e,(%esp)
     3301:	e8 1d 06 00 00       	call   3923 <unlink>
 }
     3306:	83 c4 10             	add    $0x10,%esp
@@ -5119,8 +5119,8 @@ main(int argc, char *argv[])
     330b:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
     330f:	90                   	nop
       args[i] = "bigargs test: failed\n                                                                                                                                                                                                       ";
-    3310:	c7 04 85 80 a5 00 00 	movl   $0x53c0,0xa580(,%eax,4)
-    3317:	c0 53 00 00 
+    3310:	c7 04 85 a0 a6 00 00 	movl   $0x5478,0xa6a0(,%eax,4)
+    3317:	78 54 00 00 
     for(i = 0; i < MAXARG-1; i++)
     331b:	83 c0 01             	add    $0x1,%eax
     331e:	83 f8 1f             	cmp    $0x1f,%eax
@@ -5128,30 +5128,30 @@ main(int argc, char *argv[])
     printf(stdout, "bigarg test\n");
     3323:	51                   	push   %ecx
     3324:	51                   	push   %ecx
-    3325:	68 70 4c 00 00       	push   $0x4c70
-    332a:	ff 35 48 5e 00 00    	push   0x5e48
+    3325:	68 28 4d 00 00       	push   $0x4d28
+    332a:	ff 35 64 5f 00 00    	push   0x5f64
     args[MAXARG-1] = 0;
-    3330:	c7 05 fc a5 00 00 00 	movl   $0x0,0xa5fc
+    3330:	c7 05 1c a7 00 00 00 	movl   $0x0,0xa71c
     3337:	00 00 00 
     printf(stdout, "bigarg test\n");
     333a:	e8 f1 06 00 00       	call   3a30 <printf>
     exec("echo", args);
     333f:	58                   	pop    %eax
     3340:	5a                   	pop    %edx
-    3341:	68 80 a5 00 00       	push   $0xa580
-    3346:	68 3d 3e 00 00       	push   $0x3e3d
+    3341:	68 a0 a6 00 00       	push   $0xa6a0
+    3346:	68 f5 3e 00 00       	push   $0x3ef5
     334b:	e8 bb 05 00 00       	call   390b <exec>
     printf(stdout, "bigarg test ok\n");
     3350:	59                   	pop    %ecx
     3351:	58                   	pop    %eax
-    3352:	68 7d 4c 00 00       	push   $0x4c7d
-    3357:	ff 35 48 5e 00 00    	push   0x5e48
+    3352:	68 35 4d 00 00       	push   $0x4d35
+    3357:	ff 35 64 5f 00 00    	push   0x5f64
     335d:	e8 ce 06 00 00       	call   3a30 <printf>
     fd = open("bigarg-ok", O_CREATE);
     3362:	58                   	pop    %eax
     3363:	5a                   	pop    %edx
     3364:	68 00 02 00 00       	push   $0x200
-    3369:	68 66 4c 00 00       	push   $0x4c66
+    3369:	68 1e 4d 00 00       	push   $0x4d1e
     336e:	e8 a0 05 00 00       	call   3913 <open>
     close(fd);
     3373:	89 04 24             	mov    %eax,(%esp)
@@ -5161,16 +5161,16 @@ main(int argc, char *argv[])
     printf(stdout, "bigarg test failed!\n");
     3380:	50                   	push   %eax
     3381:	50                   	push   %eax
-    3382:	68 a6 4c 00 00       	push   $0x4ca6
-    3387:	ff 35 48 5e 00 00    	push   0x5e48
+    3382:	68 5e 4d 00 00       	push   $0x4d5e
+    3387:	ff 35 64 5f 00 00    	push   0x5f64
     338d:	e8 9e 06 00 00       	call   3a30 <printf>
     exit();
     3392:	e8 3c 05 00 00       	call   38d3 <exit>
     printf(stdout, "bigargtest: fork failed\n");
     3397:	52                   	push   %edx
     3398:	52                   	push   %edx
-    3399:	68 8d 4c 00 00       	push   $0x4c8d
-    339e:	ff 35 48 5e 00 00    	push   0x5e48
+    3399:	68 45 4d 00 00       	push   $0x4d45
+    339e:	ff 35 64 5f 00 00    	push   0x5f64
     33a4:	e8 87 06 00 00       	call   3a30 <printf>
     exit();
     33a9:	e8 25 05 00 00       	call   38d3 <exit>
@@ -5188,7 +5188,7 @@ main(int argc, char *argv[])
     33b7:	53                   	push   %ebx
     33b8:	83 ec 54             	sub    $0x54,%esp
   printf(1, "fsfull test\n");
-    33bb:	68 bb 4c 00 00       	push   $0x4cbb
+    33bb:	68 73 4d 00 00       	push   $0x4d73
     33c0:	6a 01                	push   $0x1
     33c2:	e8 69 06 00 00       	call   3a30 <printf>
     33c7:	83 c4 10             	add    $0x10,%esp
@@ -5247,7 +5247,7 @@ main(int argc, char *argv[])
     printf(1, "writing %s\n", name);
     343e:	8d 45 a8             	lea    -0x58(%ebp),%eax
     3441:	50                   	push   %eax
-    3442:	68 c8 4c 00 00       	push   $0x4cc8
+    3442:	68 80 4d 00 00       	push   $0x4d80
     3447:	6a 01                	push   $0x1
     3449:	e8 e2 05 00 00       	call   3a30 <printf>
     int fd = open(name, O_CREATE|O_RDWR);
@@ -5274,7 +5274,7 @@ main(int argc, char *argv[])
       int cc = write(fd, buf, 512);
     3472:	83 ec 04             	sub    $0x4,%esp
     3475:	68 00 02 00 00       	push   $0x200
-    347a:	68 80 85 00 00       	push   $0x8580
+    347a:	68 a0 86 00 00       	push   $0x86a0
     347f:	57                   	push   %edi
     3480:	e8 6e 04 00 00       	call   38f3 <write>
       if(cc < 512)
@@ -5284,7 +5284,7 @@ main(int argc, char *argv[])
     printf(1, "wrote %d bytes\n", total);
     348f:	83 ec 04             	sub    $0x4,%esp
     3492:	53                   	push   %ebx
-    3493:	68 e4 4c 00 00       	push   $0x4ce4
+    3493:	68 9c 4d 00 00       	push   $0x4d9c
     3498:	6a 01                	push   $0x1
     349a:	e8 91 05 00 00       	call   3a30 <printf>
     close(fd);
@@ -5301,7 +5301,7 @@ main(int argc, char *argv[])
     34b6:	83 ec 04             	sub    $0x4,%esp
     34b9:	8d 45 a8             	lea    -0x58(%ebp),%eax
     34bc:	50                   	push   %eax
-    34bd:	68 d4 4c 00 00       	push   $0x4cd4
+    34bd:	68 8c 4d 00 00       	push   $0x4d8c
     34c2:	6a 01                	push   $0x1
     34c4:	e8 67 05 00 00       	call   3a30 <printf>
       break;
@@ -5375,7 +5375,7 @@ main(int argc, char *argv[])
     3557:	75 87                	jne    34e0 <fsfull+0x130>
   printf(1, "fsfull test finished\n");
     3559:	83 ec 08             	sub    $0x8,%esp
-    355c:	68 f4 4c 00 00       	push   $0x4cf4
+    355c:	68 ac 4d 00 00       	push   $0x4dac
     3561:	6a 01                	push   $0x1
     3563:	e8 c8 04 00 00       	call   3a30 <printf>
 }
@@ -5395,7 +5395,7 @@ main(int argc, char *argv[])
     3581:	89 e5                	mov    %esp,%ebp
     3583:	83 ec 10             	sub    $0x10,%esp
   printf(1, "uio test\n");
-    3586:	68 0a 4d 00 00       	push   $0x4d0a
+    3586:	68 c2 4d 00 00       	push   $0x4dc2
     358b:	6a 01                	push   $0x1
     358d:	e8 9e 04 00 00       	call   3a30 <printf>
   pid = fork();
@@ -5410,7 +5410,7 @@ main(int argc, char *argv[])
     35a0:	e8 36 03 00 00       	call   38db <wait>
   printf(1, "uio test done\n");
     35a5:	83 ec 08             	sub    $0x8,%esp
-    35a8:	68 14 4d 00 00       	push   $0x4d14
+    35a8:	68 cc 4d 00 00       	push   $0x4dcc
     35ad:	6a 01                	push   $0x1
     35af:	e8 7c 04 00 00       	call   3a30 <printf>
 }
@@ -5427,7 +5427,7 @@ main(int argc, char *argv[])
     printf(1, "uio: uio succeeded; test FAILED\n");
     35ca:	52                   	push   %edx
     35cb:	52                   	push   %edx
-    35cc:	68 a0 54 00 00       	push   $0x54a0
+    35cc:	68 58 55 00 00       	push   $0x5558
     35d1:	6a 01                	push   $0x1
     35d3:	e8 58 04 00 00       	call   3a30 <printf>
     exit();
@@ -5435,7 +5435,7 @@ main(int argc, char *argv[])
     printf (1, "fork failed\n");
     35dd:	50                   	push   %eax
     35de:	50                   	push   %eax
-    35df:	68 99 4c 00 00       	push   $0x4c99
+    35df:	68 51 4d 00 00       	push   $0x4d51
     35e4:	6a 01                	push   $0x1
     35e6:	e8 45 04 00 00       	call   3a30 <printf>
     exit();
@@ -5449,7 +5449,7 @@ main(int argc, char *argv[])
     35f4:	83 ec 0c             	sub    $0xc,%esp
   fd = open("init", O_RDONLY);
     35f7:	6a 00                	push   $0x0
-    35f9:	68 23 4d 00 00       	push   $0x4d23
+    35f9:	68 db 4d 00 00       	push   $0x4ddb
     35fe:	e8 10 03 00 00       	call   3913 <open>
   if (fd < 0) {
     3603:	83 c4 10             	add    $0x10,%esp
@@ -5472,7 +5472,7 @@ main(int argc, char *argv[])
   printf(1, "arg test passed\n");
     362d:	58                   	pop    %eax
     362e:	5a                   	pop    %edx
-    362f:	68 35 4d 00 00       	push   $0x4d35
+    362f:	68 ed 4d 00 00       	push   $0x4ded
     3634:	6a 01                	push   $0x1
     3636:	e8 f5 03 00 00       	call   3a30 <printf>
 }
@@ -5483,7 +5483,7 @@ main(int argc, char *argv[])
     printf(2, "open failed\n");
     3643:	51                   	push   %ecx
     3644:	51                   	push   %ecx
-    3645:	68 28 4d 00 00       	push   $0x4d28
+    3645:	68 e0 4d 00 00       	push   $0x4de0
     364a:	6a 02                	push   $0x2
     364c:	e8 df 03 00 00       	call   3a30 <printf>
     exit();
@@ -5493,10 +5493,10 @@ main(int argc, char *argv[])
 
 00003660 <rand>:
   randstate = randstate * 1664525 + 1013904223;
-    3660:	69 05 44 5e 00 00 0d 	imul   $0x19660d,0x5e44,%eax
+    3660:	69 05 60 5f 00 00 0d 	imul   $0x19660d,0x5f60,%eax
     3667:	66 19 00 
     366a:	05 5f f3 6e 3c       	add    $0x3c6ef35f,%eax
-    366f:	a3 44 5e 00 00       	mov    %eax,0x5e44
+    366f:	a3 60 5f 00 00       	mov    %eax,0x5f60
 }
     3674:	c3                   	ret    
     3675:	66 90                	xchg   %ax,%ax
@@ -6030,10 +6030,11 @@ SYSCALL(uptime)
     396b:	b8 0e 00 00 00       	mov    $0xe,%eax
     3970:	cd 40                	int    $0x40
     3972:	c3                   	ret    
-    3973:	66 90                	xchg   %ax,%ax
-    3975:	66 90                	xchg   %ax,%ax
-    3977:	66 90                	xchg   %ax,%ax
-    3979:	66 90                	xchg   %ax,%ax
+
+00003973 <pinfo>:
+    3973:	b8 1d 00 00 00       	mov    $0x1d,%eax
+    3978:	cd 40                	int    $0x40
+    397a:	c3                   	ret    
     397b:	66 90                	xchg   %ax,%ax
     397d:	66 90                	xchg   %ax,%ax
     397f:	90                   	nop
@@ -6084,7 +6085,7 @@ printint(int fd, int xx, int base, int sgn)
     39b2:	31 d2                	xor    %edx,%edx
     39b4:	89 cf                	mov    %ecx,%edi
     39b6:	f7 75 c4             	divl   -0x3c(%ebp)
-    39b9:	0f b6 92 50 55 00 00 	movzbl 0x5550(%edx),%edx
+    39b9:	0f b6 92 08 56 00 00 	movzbl 0x5608(%edx),%edx
     39c0:	89 45 c0             	mov    %eax,-0x40(%ebp)
     39c3:	89 d8                	mov    %ebx,%eax
     39c5:	8d 5b 01             	lea    0x1(%ebx),%ebx
@@ -6217,7 +6218,7 @@ printf(int fd, const char *fmt, ...)
     3aa1:	83 e8 63             	sub    $0x63,%eax
     3aa4:	83 f8 15             	cmp    $0x15,%eax
     3aa7:	77 17                	ja     3ac0 <printf+0x90>
-    3aa9:	ff 24 85 f8 54 00 00 	jmp    *0x54f8(,%eax,4)
+    3aa9:	ff 24 85 b0 55 00 00 	jmp    *0x55b0(,%eax,4)
         putc(fd, c);
       }
       state = 0;
@@ -6345,7 +6346,7 @@ printf(int fd, const char *fmt, ...)
     3bb3:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
     3bb7:	90                   	nop
           s = "(null)";
-    3bb8:	ba ee 54 00 00       	mov    $0x54ee,%edx
+    3bb8:	ba a6 55 00 00       	mov    $0x55a6,%edx
         while(*s != 0){
     3bbd:	89 5d d4             	mov    %ebx,-0x2c(%ebp)
     3bc0:	b8 28 00 00 00       	mov    $0x28,%eax
@@ -6366,7 +6367,7 @@ free(void *ap)
 
   bp = (Header*)ap - 1;
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
-    3bd1:	a1 00 a6 00 00       	mov    0xa600,%eax
+    3bd1:	a1 20 a7 00 00       	mov    0xa720,%eax
 {
     3bd6:	89 e5                	mov    %esp,%ebp
     3bd8:	57                   	push   %edi
@@ -6411,7 +6412,7 @@ free(void *ap)
 }
     3c11:	5b                   	pop    %ebx
   freep = p;
-    3c12:	89 15 00 a6 00 00    	mov    %edx,0xa600
+    3c12:	89 15 20 a7 00 00    	mov    %edx,0xa720
 }
     3c18:	5e                   	pop    %esi
     3c19:	5f                   	pop    %edi
@@ -6443,7 +6444,7 @@ free(void *ap)
     p->s.size += bp->s.size;
     3c49:	03 43 fc             	add    -0x4(%ebx),%eax
   freep = p;
-    3c4c:	89 15 00 a6 00 00    	mov    %edx,0xa600
+    3c4c:	89 15 20 a7 00 00    	mov    %edx,0xa720
     p->s.size += bp->s.size;
     3c52:	89 42 04             	mov    %eax,0x4(%edx)
     p->s.ptr = bp->s.ptr;
@@ -6476,7 +6477,7 @@ malloc(uint nbytes)
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
     3c69:	8b 45 08             	mov    0x8(%ebp),%eax
   if((prevp = freep) == 0){
-    3c6c:	8b 3d 00 a6 00 00    	mov    0xa600,%edi
+    3c6c:	8b 3d 20 a7 00 00    	mov    0xa720,%edi
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
     3c72:	8d 70 07             	lea    0x7(%eax),%esi
     3c75:	c1 ee 03             	shr    $0x3,%esi
@@ -6513,7 +6514,7 @@ malloc(uint nbytes)
       return (void*)(p + 1);
     }
     if(p == freep)
-    3cb1:	8b 3d 00 a6 00 00    	mov    0xa600,%edi
+    3cb1:	8b 3d 20 a7 00 00    	mov    0xa720,%edi
     3cb7:	89 c2                	mov    %eax,%edx
     3cb9:	39 d7                	cmp    %edx,%edi
     3cbb:	75 eb                	jne    3ca8 <malloc+0x48>
@@ -6533,7 +6534,7 @@ malloc(uint nbytes)
     3cd9:	50                   	push   %eax
     3cda:	e8 f1 fe ff ff       	call   3bd0 <free>
   return freep;
-    3cdf:	8b 15 00 a6 00 00    	mov    0xa600,%edx
+    3cdf:	8b 15 20 a7 00 00    	mov    0xa720,%edx
       if((p = morecore(nunits)) == 0)
     3ce5:	83 c4 10             	add    $0x10,%esp
     3ce8:	85 d2                	test   %edx,%edx
@@ -6565,7 +6566,7 @@ malloc(uint nbytes)
         p->s.size = nunits;
     3d0c:	89 70 04             	mov    %esi,0x4(%eax)
       freep = prevp;
-    3d0f:	89 15 00 a6 00 00    	mov    %edx,0xa600
+    3d0f:	89 15 20 a7 00 00    	mov    %edx,0xa720
 }
     3d15:	8d 65 f4             	lea    -0xc(%ebp),%esp
       return (void*)(p + 1);
@@ -6577,17 +6578,17 @@ malloc(uint nbytes)
     3d1e:	5d                   	pop    %ebp
     3d1f:	c3                   	ret    
     base.s.ptr = freep = prevp = &base;
-    3d20:	c7 05 00 a6 00 00 04 	movl   $0xa604,0xa600
-    3d27:	a6 00 00 
+    3d20:	c7 05 20 a7 00 00 24 	movl   $0xa724,0xa720
+    3d27:	a7 00 00 
     base.s.size = 0;
-    3d2a:	bf 04 a6 00 00       	mov    $0xa604,%edi
+    3d2a:	bf 24 a7 00 00       	mov    $0xa724,%edi
     base.s.ptr = freep = prevp = &base;
-    3d2f:	c7 05 04 a6 00 00 04 	movl   $0xa604,0xa604
-    3d36:	a6 00 00 
+    3d2f:	c7 05 24 a7 00 00 24 	movl   $0xa724,0xa724
+    3d36:	a7 00 00 
   for(p = prevp->s.ptr; ; prevp = p, p = p->s.ptr){
     3d39:	89 fa                	mov    %edi,%edx
     base.s.size = 0;
-    3d3b:	c7 05 08 a6 00 00 00 	movl   $0x0,0xa608
+    3d3b:	c7 05 28 a7 00 00 00 	movl   $0x0,0xa728
     3d42:	00 00 00 
     if(p->s.size >= nunits){
     3d45:	e9 42 ff ff ff       	jmp    3c8c <malloc+0x2c>
@@ -6596,3 +6597,96 @@ malloc(uint nbytes)
     3d50:	8b 08                	mov    (%eax),%ecx
     3d52:	89 0a                	mov    %ecx,(%edx)
     3d54:	eb b9                	jmp    3d0f <malloc+0xaf>
+    3d56:	66 90                	xchg   %ax,%ax
+    3d58:	66 90                	xchg   %ax,%ax
+    3d5a:	66 90                	xchg   %ax,%ax
+    3d5c:	66 90                	xchg   %ax,%ax
+    3d5e:	66 90                	xchg   %ax,%ax
+
+00003d60 <pinfo_main>:
+#include "stat.h"
+#include "user.h"
+#include "proc_info.h"
+int
+pinfo_main(int argc, char **argv)
+{
+    3d60:	55                   	push   %ebp
+    3d61:	89 e5                	mov    %esp,%ebp
+    3d63:	57                   	push   %edi
+    3d64:	83 ec 34             	sub    $0x34,%esp
+if (argc != 2) {
+    3d67:	83 7d 08 02          	cmpl   $0x2,0x8(%ebp)
+    3d6b:	74 13                	je     3d80 <pinfo_main+0x20>
+printf(2, "Usage: pinfo <pid>\n");
+    3d6d:	50                   	push   %eax
+    3d6e:	50                   	push   %eax
+    3d6f:	68 19 56 00 00       	push   $0x5619
+    3d74:	6a 02                	push   $0x2
+    3d76:	e8 b5 fc ff ff       	call   3a30 <printf>
+exit();
+    3d7b:	e8 53 fb ff ff       	call   38d3 <exit>
+}
+int pid = atoi(argv[1]);
+    3d80:	8b 45 0c             	mov    0xc(%ebp),%eax
+    3d83:	83 ec 0c             	sub    $0xc,%esp
+struct proc_info info = {};
+    3d86:	8d 7d d0             	lea    -0x30(%ebp),%edi
+int pid = atoi(argv[1]);
+    3d89:	ff 70 04             	push   0x4(%eax)
+    3d8c:	e8 cf fa ff ff       	call   3860 <atoi>
+struct proc_info info = {};
+    3d91:	b9 0a 00 00 00       	mov    $0xa,%ecx
+int pid = atoi(argv[1]);
+    3d96:	89 c2                	mov    %eax,%edx
+struct proc_info info = {};
+    3d98:	31 c0                	xor    %eax,%eax
+    3d9a:	f3 ab                	rep stos %eax,%es:(%edi)
+if (pinfo(pid, &info) < 0) {
+    3d9c:	8d 45 d0             	lea    -0x30(%ebp),%eax
+    3d9f:	59                   	pop    %ecx
+    3da0:	5f                   	pop    %edi
+    3da1:	50                   	push   %eax
+    3da2:	52                   	push   %edx
+    3da3:	e8 cb fb ff ff       	call   3973 <pinfo>
+    3da8:	83 c4 10             	add    $0x10,%esp
+    3dab:	85 c0                	test   %eax,%eax
+    3dad:	78 4d                	js     3dfc <pinfo_main+0x9c>
+printf(2, "Invalid PID\n");
+exit();
+}
+printf(1, "PID: %d\n", info.pid);
+    3daf:	50                   	push   %eax
+    3db0:	ff 75 d0             	push   -0x30(%ebp)
+    3db3:	68 3a 56 00 00       	push   $0x563a
+    3db8:	6a 01                	push   $0x1
+    3dba:	e8 71 fc ff ff       	call   3a30 <printf>
+printf(1, "Name: %s\n", info.name);
+    3dbf:	83 c4 0c             	add    $0xc,%esp
+    3dc2:	8d 45 d4             	lea    -0x2c(%ebp),%eax
+    3dc5:	50                   	push   %eax
+    3dc6:	68 43 56 00 00       	push   $0x5643
+    3dcb:	6a 01                	push   $0x1
+    3dcd:	e8 5e fc ff ff       	call   3a30 <printf>
+printf(1, "State: %s\n", info.state);
+    3dd2:	83 c4 0c             	add    $0xc,%esp
+    3dd5:	8d 45 e4             	lea    -0x1c(%ebp),%eax
+    3dd8:	50                   	push   %eax
+    3dd9:	68 4d 56 00 00       	push   $0x564d
+    3dde:	6a 01                	push   $0x1
+    3de0:	e8 4b fc ff ff       	call   3a30 <printf>
+printf(1, "Size: %d\n", (int)info.sz);
+    3de5:	83 c4 0c             	add    $0xc,%esp
+    3de8:	ff 75 f4             	push   -0xc(%ebp)
+    3deb:	68 58 56 00 00       	push   $0x5658
+    3df0:	6a 01                	push   $0x1
+    3df2:	e8 39 fc ff ff       	call   3a30 <printf>
+exit();
+    3df7:	e8 d7 fa ff ff       	call   38d3 <exit>
+printf(2, "Invalid PID\n");
+    3dfc:	52                   	push   %edx
+    3dfd:	52                   	push   %edx
+    3dfe:	68 2d 56 00 00       	push   $0x562d
+    3e03:	6a 02                	push   $0x2
+    3e05:	e8 26 fc ff ff       	call   3a30 <printf>
+exit();
+    3e0a:	e8 c4 fa ff ff       	call   38d3 <exit>

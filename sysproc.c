@@ -89,3 +89,18 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+int
+sys_pinfo(void)
+{
+int pid;
+char *uaddr; // user address for proc_info
+if (argint(0, &pid) < 0 || argptr(1, &uaddr, sizeof(struct proc_info)) < 0)
+return -1;
+struct proc_info info;
+if (get_proc_info_kernel(pid, &info) < 0)
+return -1;
+if (copyout(myproc()->pgdir, (uint)uaddr, (char *)&info, sizeof(info)) < 0)
+return -1;
+return 0;
+}

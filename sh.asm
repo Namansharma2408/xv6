@@ -32,7 +32,7 @@ main(void)
   while((fd = open("console", O_RDWR)) >= 0){
       21:	83 ec 08             	sub    $0x8,%esp
       24:	6a 02                	push   $0x2
-      26:	68 49 13 00 00       	push   $0x1349
+      26:	68 01 14 00 00       	push   $0x1401
       2b:	e8 33 0e 00 00       	call   e63 <open>
       30:	83 c4 10             	add    $0x10,%esp
       33:	85 c0                	test   %eax,%eax
@@ -45,7 +45,7 @@ main(void)
   // Read and run input commands.
   while(getcmd(buf, sizeof(buf)) >= 0){
     if(buf[0] == 'c' && buf[1] == 'd' && buf[2] == ' '){
-      40:	80 3d e2 19 00 00 20 	cmpb   $0x20,0x19e2
+      40:	80 3d 02 1b 00 00 20 	cmpb   $0x20,0x1b02
       47:	0f 84 88 00 00 00    	je     d5 <main+0xd5>
       4d:	8d 76 00             	lea    0x0(%esi),%esi
 int
@@ -65,30 +65,30 @@ fork1(void)
       62:	e8 c4 0d 00 00       	call   e2b <wait>
   printf(2, "$ ");
       67:	83 ec 08             	sub    $0x8,%esp
-      6a:	68 a8 12 00 00       	push   $0x12a8
+      6a:	68 60 13 00 00       	push   $0x1360
       6f:	6a 02                	push   $0x2
       71:	e8 0a 0f 00 00       	call   f80 <printf>
   memset(buf, 0, nbuf);
       76:	83 c4 0c             	add    $0xc,%esp
       79:	6a 64                	push   $0x64
       7b:	6a 00                	push   $0x0
-      7d:	68 e0 19 00 00       	push   $0x19e0
+      7d:	68 00 1b 00 00       	push   $0x1b00
       82:	e8 09 0c 00 00       	call   c90 <memset>
   gets(buf, nbuf);
       87:	58                   	pop    %eax
       88:	5a                   	pop    %edx
       89:	6a 64                	push   $0x64
-      8b:	68 e0 19 00 00       	push   $0x19e0
+      8b:	68 00 1b 00 00       	push   $0x1b00
       90:	e8 5b 0c 00 00       	call   cf0 <gets>
   if(buf[0] == 0) // EOF
-      95:	0f b6 05 e0 19 00 00 	movzbl 0x19e0,%eax
+      95:	0f b6 05 00 1b 00 00 	movzbl 0x1b00,%eax
       9c:	83 c4 10             	add    $0x10,%esp
       9f:	84 c0                	test   %al,%al
       a1:	74 77                	je     11a <main+0x11a>
     if(buf[0] == 'c' && buf[1] == 'd' && buf[2] == ' '){
       a3:	3c 63                	cmp    $0x63,%al
       a5:	75 a9                	jne    50 <main+0x50>
-      a7:	80 3d e1 19 00 00 64 	cmpb   $0x64,0x19e1
+      a7:	80 3d 01 1b 00 00 64 	cmpb   $0x64,0x1b01
       ae:	75 a0                	jne    50 <main+0x50>
       b0:	eb 8e                	jmp    40 <main+0x40>
       close(fd);
@@ -100,18 +100,18 @@ fork1(void)
       be:	eb a7                	jmp    67 <main+0x67>
       runcmd(parsecmd(buf));
       c0:	83 ec 0c             	sub    $0xc,%esp
-      c3:	68 e0 19 00 00       	push   $0x19e0
+      c3:	68 00 1b 00 00       	push   $0x1b00
       c8:	e8 93 0a 00 00       	call   b60 <parsecmd>
       cd:	89 04 24             	mov    %eax,(%esp)
       d0:	e8 db 00 00 00       	call   1b0 <runcmd>
       buf[strlen(buf)-1] = 0;  // chop \n
       d5:	83 ec 0c             	sub    $0xc,%esp
-      d8:	68 e0 19 00 00       	push   $0x19e0
+      d8:	68 00 1b 00 00       	push   $0x1b00
       dd:	e8 7e 0b 00 00       	call   c60 <strlen>
       if(chdir(buf+3) < 0)
-      e2:	c7 04 24 e3 19 00 00 	movl   $0x19e3,(%esp)
+      e2:	c7 04 24 03 1b 00 00 	movl   $0x1b03,(%esp)
       buf[strlen(buf)-1] = 0;  // chop \n
-      e9:	c6 80 df 19 00 00 00 	movb   $0x0,0x19df(%eax)
+      e9:	c6 80 ff 1a 00 00 00 	movb   $0x0,0x1aff(%eax)
       if(chdir(buf+3) < 0)
       f0:	e8 9e 0d 00 00       	call   e93 <chdir>
       f5:	83 c4 10             	add    $0x10,%esp
@@ -119,8 +119,8 @@ fork1(void)
       fa:	0f 89 67 ff ff ff    	jns    67 <main+0x67>
         printf(2, "cannot cd %s\n", buf+3);
      100:	51                   	push   %ecx
-     101:	68 e3 19 00 00       	push   $0x19e3
-     106:	68 51 13 00 00       	push   $0x1351
+     101:	68 03 1b 00 00       	push   $0x1b03
+     106:	68 09 14 00 00       	push   $0x1409
      10b:	6a 02                	push   $0x2
      10d:	e8 6e 0e 00 00       	call   f80 <printf>
      112:	83 c4 10             	add    $0x10,%esp
@@ -129,7 +129,7 @@ fork1(void)
      11a:	e8 04 0d 00 00       	call   e23 <exit>
     panic("fork");
      11f:	83 ec 0c             	sub    $0xc,%esp
-     122:	68 ab 12 00 00       	push   $0x12ab
+     122:	68 63 13 00 00       	push   $0x1363
      127:	e8 44 00 00 00       	call   170 <panic>
      12c:	66 90                	xchg   %ax,%ax
      12e:	66 90                	xchg   %ax,%ax
@@ -144,7 +144,7 @@ fork1(void)
      138:	8b 5d 08             	mov    0x8(%ebp),%ebx
   printf(2, "$ ");
      13b:	83 ec 08             	sub    $0x8,%esp
-     13e:	68 a8 12 00 00       	push   $0x12a8
+     13e:	68 60 13 00 00       	push   $0x1360
      143:	6a 02                	push   $0x2
      145:	e8 36 0e 00 00       	call   f80 <printf>
   memset(buf, 0, nbuf);
@@ -178,7 +178,7 @@ fork1(void)
      173:	83 ec 0c             	sub    $0xc,%esp
   printf(2, "%s\n", s);
      176:	ff 75 08             	push   0x8(%ebp)
-     179:	68 45 13 00 00       	push   $0x1345
+     179:	68 e9 14 00 00       	push   $0x14e9
      17e:	6a 02                	push   $0x2
      180:	e8 fb 0d 00 00       	call   f80 <printf>
   exit();
@@ -201,7 +201,7 @@ fork1(void)
      1a1:	c3                   	ret    
     panic("fork");
      1a2:	83 ec 0c             	sub    $0xc,%esp
-     1a5:	68 ab 12 00 00       	push   $0x12ab
+     1a5:	68 63 13 00 00       	push   $0x1363
      1aa:	e8 c1 ff ff ff       	call   170 <panic>
      1af:	90                   	nop
 
@@ -219,7 +219,7 @@ fork1(void)
      1be:	83 3b 05             	cmpl   $0x5,(%ebx)
      1c1:	0f 87 e3 00 00 00    	ja     2aa <runcmd+0xfa>
      1c7:	8b 03                	mov    (%ebx),%eax
-     1c9:	ff 24 85 60 13 00 00 	jmp    *0x1360(,%eax,4)
+     1c9:	ff 24 85 18 14 00 00 	jmp    *0x1418(,%eax,4)
     if(ecmd->argv[0] == 0)
      1d0:	8b 43 04             	mov    0x4(%ebx),%eax
      1d3:	85 c0                	test   %eax,%eax
@@ -234,7 +234,7 @@ fork1(void)
     printf(2, "exec %s failed\n", ecmd->argv[0]);
      1e3:	83 c4 0c             	add    $0xc,%esp
      1e6:	ff 73 04             	push   0x4(%ebx)
-     1e9:	68 b7 12 00 00       	push   $0x12b7
+     1e9:	68 6f 13 00 00       	push   $0x136f
      1ee:	6a 02                	push   $0x2
      1f0:	e8 8b 0d 00 00       	call   f80 <printf>
     break;
@@ -308,19 +308,19 @@ fork1(void)
      2a5:	e8 06 ff ff ff       	call   1b0 <runcmd>
     panic("runcmd");
      2aa:	83 ec 0c             	sub    $0xc,%esp
-     2ad:	68 b0 12 00 00       	push   $0x12b0
+     2ad:	68 68 13 00 00       	push   $0x1368
      2b2:	e8 b9 fe ff ff       	call   170 <panic>
       printf(2, "open %s failed\n", rcmd->file);
      2b7:	51                   	push   %ecx
      2b8:	ff 73 08             	push   0x8(%ebx)
-     2bb:	68 c7 12 00 00       	push   $0x12c7
+     2bb:	68 7f 13 00 00       	push   $0x137f
      2c0:	6a 02                	push   $0x2
      2c2:	e8 b9 0c 00 00       	call   f80 <printf>
       exit();
      2c7:	e8 57 0b 00 00       	call   e23 <exit>
       panic("pipe");
      2cc:	83 ec 0c             	sub    $0xc,%esp
-     2cf:	68 d7 12 00 00       	push   $0x12d7
+     2cf:	68 8f 13 00 00       	push   $0x138f
      2d4:	e8 97 fe ff ff       	call   170 <panic>
       close(1);
      2d9:	83 ec 0c             	sub    $0xc,%esp
@@ -608,7 +608,7 @@ gettoken(char **ps, char *es, char **q, char **eq)
      497:	0f be 07             	movsbl (%edi),%eax
      49a:	83 ec 08             	sub    $0x8,%esp
      49d:	50                   	push   %eax
-     49e:	68 cc 19 00 00       	push   $0x19cc
+     49e:	68 e8 1a 00 00       	push   $0x1ae8
      4a3:	e8 08 08 00 00       	call   cb0 <strchr>
      4a8:	83 c4 10             	add    $0x10,%esp
      4ab:	85 c0                	test   %eax,%eax
@@ -653,7 +653,7 @@ gettoken(char **ps, char *es, char **q, char **eq)
      4e7:	0f be 07             	movsbl (%edi),%eax
      4ea:	83 ec 08             	sub    $0x8,%esp
      4ed:	50                   	push   %eax
-     4ee:	68 cc 19 00 00       	push   $0x19cc
+     4ee:	68 e8 1a 00 00       	push   $0x1ae8
      4f3:	e8 b8 07 00 00       	call   cb0 <strchr>
      4f8:	83 c4 10             	add    $0x10,%esp
      4fb:	85 c0                	test   %eax,%eax
@@ -687,7 +687,7 @@ gettoken(char **ps, char *es, char **q, char **eq)
      528:	0f be 07             	movsbl (%edi),%eax
      52b:	83 ec 08             	sub    $0x8,%esp
      52e:	50                   	push   %eax
-     52f:	68 c4 19 00 00       	push   $0x19c4
+     52f:	68 e0 1a 00 00       	push   $0x1ae0
      534:	e8 77 07 00 00       	call   cb0 <strchr>
      539:	83 c4 10             	add    $0x10,%esp
      53c:	85 c0                	test   %eax,%eax
@@ -701,7 +701,7 @@ gettoken(char **ps, char *es, char **q, char **eq)
      54a:	83 ec 08             	sub    $0x8,%esp
      54d:	0f be f0             	movsbl %al,%esi
      550:	56                   	push   %esi
-     551:	68 cc 19 00 00       	push   $0x19cc
+     551:	68 e8 1a 00 00       	push   $0x1ae8
      556:	e8 55 07 00 00       	call   cb0 <strchr>
      55b:	83 c4 10             	add    $0x10,%esp
      55e:	85 c0                	test   %eax,%eax
@@ -781,7 +781,7 @@ peek(char **ps, char *es, char *toks)
      5f7:	0f be 03             	movsbl (%ebx),%eax
      5fa:	83 ec 08             	sub    $0x8,%esp
      5fd:	50                   	push   %eax
-     5fe:	68 cc 19 00 00       	push   $0x19cc
+     5fe:	68 e8 1a 00 00       	push   $0x1ae8
      603:	e8 a8 06 00 00       	call   cb0 <strchr>
      608:	83 c4 10             	add    $0x10,%esp
      60b:	85 c0                	test   %eax,%eax
@@ -843,7 +843,7 @@ parseredirs(struct cmd *cmd, char **ps, char *es)
   while(peek(ps, es, "<>")){
      65f:	90                   	nop
      660:	83 ec 04             	sub    $0x4,%esp
-     663:	68 f9 12 00 00       	push   $0x12f9
+     663:	68 b1 13 00 00       	push   $0x13b1
      668:	53                   	push   %ebx
      669:	56                   	push   %esi
      66a:	e8 61 ff ff ff       	call   5d0 <peek>
@@ -986,7 +986,7 @@ parseredirs(struct cmd *cmd, char **ps, char *es)
      77a:	c3                   	ret    
       panic("missing file for redirection");
      77b:	83 ec 0c             	sub    $0xc,%esp
-     77e:	68 dc 12 00 00       	push   $0x12dc
+     77e:	68 94 13 00 00       	push   $0x1394
      783:	e8 e8 f9 ff ff       	call   170 <panic>
      788:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
      78f:	90                   	nop
@@ -1012,7 +1012,7 @@ parseexec(char **ps, char *es)
   struct cmd *ret;
 
   if(peek(ps, es, "("))
-     79f:	68 fc 12 00 00       	push   $0x12fc
+     79f:	68 b4 13 00 00       	push   $0x13b4
      7a4:	57                   	push   %edi
      7a5:	56                   	push   %esi
      7a6:	e8 25 fe ff ff       	call   5d0 <peek>
@@ -1069,7 +1069,7 @@ parseexec(char **ps, char *es)
      800:	89 45 d4             	mov    %eax,-0x2c(%ebp)
   while(!peek(ps, es, "|)&;")){
      803:	83 ec 04             	sub    $0x4,%esp
-     806:	68 13 13 00 00       	push   $0x1313
+     806:	68 cb 13 00 00       	push   $0x13cb
      80b:	57                   	push   %edi
      80c:	56                   	push   %esi
      80d:	e8 be fd ff ff       	call   5d0 <peek>
@@ -1104,7 +1104,7 @@ parseexec(char **ps, char *es)
      84b:	75 a3                	jne    7f0 <parseexec+0x60>
       panic("too many args");
      84d:	83 ec 0c             	sub    $0xc,%esp
-     850:	68 05 13 00 00       	push   $0x1305
+     850:	68 bd 13 00 00       	push   $0x13bd
      855:	e8 16 f9 ff ff       	call   170 <panic>
      85a:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
     return parseblock(ps, es);
@@ -1140,7 +1140,7 @@ parseexec(char **ps, char *es)
      895:	c3                   	ret    
       panic("syntax");
      896:	83 ec 0c             	sub    $0xc,%esp
-     899:	68 fe 12 00 00       	push   $0x12fe
+     899:	68 b6 13 00 00       	push   $0x13b6
      89e:	e8 cd f8 ff ff       	call   170 <panic>
      8a3:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
      8aa:	8d b6 00 00 00 00    	lea    0x0(%esi),%esi
@@ -1161,7 +1161,7 @@ parseexec(char **ps, char *es)
      8c1:	e8 ca fe ff ff       	call   790 <parseexec>
   if(peek(ps, es, "|")){
      8c6:	83 c4 0c             	add    $0xc,%esp
-     8c9:	68 18 13 00 00       	push   $0x1318
+     8c9:	68 d0 13 00 00       	push   $0x13d0
   cmd = parseexec(ps, es);
      8ce:	89 c3                	mov    %eax,%ebx
   if(peek(ps, es, "|")){
@@ -1276,7 +1276,7 @@ parseexec(char **ps, char *es)
      996:	89 d3                	mov    %edx,%ebx
   while(peek(ps, es, "&")){
      998:	83 ec 04             	sub    $0x4,%esp
-     99b:	68 1a 13 00 00       	push   $0x131a
+     99b:	68 d2 13 00 00       	push   $0x13d2
      9a0:	57                   	push   %edi
      9a1:	56                   	push   %esi
      9a2:	e8 29 fc ff ff       	call   5d0 <peek>
@@ -1285,7 +1285,7 @@ parseexec(char **ps, char *es)
      9ac:	75 b2                	jne    960 <parseline+0x20>
   if(peek(ps, es, ";")){
      9ae:	83 ec 04             	sub    $0x4,%esp
-     9b1:	68 16 13 00 00       	push   $0x1316
+     9b1:	68 ce 13 00 00       	push   $0x13ce
      9b6:	57                   	push   %edi
      9b7:	56                   	push   %esi
      9b8:	e8 13 fc ff ff       	call   5d0 <peek>
@@ -1359,7 +1359,7 @@ parseexec(char **ps, char *es)
      a29:	8b 5d 08             	mov    0x8(%ebp),%ebx
      a2c:	8b 75 0c             	mov    0xc(%ebp),%esi
   if(!peek(ps, es, "("))
-     a2f:	68 fc 12 00 00       	push   $0x12fc
+     a2f:	68 b4 13 00 00       	push   $0x13b4
      a34:	56                   	push   %esi
      a35:	53                   	push   %ebx
      a36:	e8 95 fb ff ff       	call   5d0 <peek>
@@ -1380,7 +1380,7 @@ parseexec(char **ps, char *es)
      a51:	e8 ea fe ff ff       	call   940 <parseline>
   if(!peek(ps, es, ")"))
      a56:	83 c4 0c             	add    $0xc,%esp
-     a59:	68 38 13 00 00       	push   $0x1338
+     a59:	68 f0 13 00 00       	push   $0x13f0
   cmd = parseline(ps, es);
      a5e:	89 c7                	mov    %eax,%edi
   if(!peek(ps, es, ")"))
@@ -1411,11 +1411,11 @@ parseexec(char **ps, char *es)
      a8b:	c3                   	ret    
     panic("parseblock");
      a8c:	83 ec 0c             	sub    $0xc,%esp
-     a8f:	68 1c 13 00 00       	push   $0x131c
+     a8f:	68 d4 13 00 00       	push   $0x13d4
      a94:	e8 d7 f6 ff ff       	call   170 <panic>
     panic("syntax - missing )");
      a99:	83 ec 0c             	sub    $0xc,%esp
-     a9c:	68 27 13 00 00       	push   $0x1327
+     a9c:	68 df 13 00 00       	push   $0x13df
      aa1:	e8 ca f6 ff ff       	call   170 <panic>
      aa6:	8d b4 26 00 00 00 00 	lea    0x0(%esi,%eiz,1),%esi
      aad:	8d 76 00             	lea    0x0(%esi),%esi
@@ -1445,7 +1445,7 @@ nulterminate(struct cmd *cmd)
      ac2:	83 3b 05             	cmpl   $0x5,(%ebx)
      ac5:	77 61                	ja     b28 <nulterminate+0x78>
      ac7:	8b 03                	mov    (%ebx),%eax
-     ac9:	ff 24 85 78 13 00 00 	jmp    *0x1378(,%eax,4)
+     ac9:	ff 24 85 30 14 00 00 	jmp    *0x1430(,%eax,4)
     nulterminate(pcmd->right);
     break;
 
@@ -1558,7 +1558,7 @@ nulterminate(struct cmd *cmd)
      b7b:	e8 c0 fd ff ff       	call   940 <parseline>
   peek(&s, es, "");
      b80:	83 c4 0c             	add    $0xc,%esp
-     b83:	68 c6 12 00 00       	push   $0x12c6
+     b83:	68 cc 14 00 00       	push   $0x14cc
   cmd = parseline(&s, es);
      b88:	89 c6                	mov    %eax,%esi
   peek(&s, es, "");
@@ -1585,11 +1585,11 @@ nulterminate(struct cmd *cmd)
     printf(2, "leftovers: %s\n", s);
      bae:	52                   	push   %edx
      baf:	50                   	push   %eax
-     bb0:	68 3a 13 00 00       	push   $0x133a
+     bb0:	68 f2 13 00 00       	push   $0x13f2
      bb5:	6a 02                	push   $0x2
      bb7:	e8 c4 03 00 00       	call   f80 <printf>
     panic("syntax");
-     bbc:	c7 04 24 fe 12 00 00 	movl   $0x12fe,(%esp)
+     bbc:	c7 04 24 b6 13 00 00 	movl   $0x13b6,(%esp)
      bc3:	e8 a8 f5 ff ff       	call   170 <panic>
      bc8:	66 90                	xchg   %ax,%ax
      bca:	66 90                	xchg   %ax,%ax
@@ -2120,10 +2120,11 @@ SYSCALL(uptime)
      ebb:	b8 0e 00 00 00       	mov    $0xe,%eax
      ec0:	cd 40                	int    $0x40
      ec2:	c3                   	ret    
-     ec3:	66 90                	xchg   %ax,%ax
-     ec5:	66 90                	xchg   %ax,%ax
-     ec7:	66 90                	xchg   %ax,%ax
-     ec9:	66 90                	xchg   %ax,%ax
+
+00000ec3 <pinfo>:
+     ec3:	b8 1d 00 00 00       	mov    $0x1d,%eax
+     ec8:	cd 40                	int    $0x40
+     eca:	c3                   	ret    
      ecb:	66 90                	xchg   %ax,%ax
      ecd:	66 90                	xchg   %ax,%ax
      ecf:	90                   	nop
@@ -2174,7 +2175,7 @@ printint(int fd, int xx, int base, int sgn)
      f02:	31 d2                	xor    %edx,%edx
      f04:	89 cf                	mov    %ecx,%edi
      f06:	f7 75 c4             	divl   -0x3c(%ebp)
-     f09:	0f b6 92 f0 13 00 00 	movzbl 0x13f0(%edx),%edx
+     f09:	0f b6 92 a8 14 00 00 	movzbl 0x14a8(%edx),%edx
      f10:	89 45 c0             	mov    %eax,-0x40(%ebp)
      f13:	89 d8                	mov    %ebx,%eax
      f15:	8d 5b 01             	lea    0x1(%ebx),%ebx
@@ -2307,7 +2308,7 @@ printf(int fd, const char *fmt, ...)
      ff1:	83 e8 63             	sub    $0x63,%eax
      ff4:	83 f8 15             	cmp    $0x15,%eax
      ff7:	77 17                	ja     1010 <printf+0x90>
-     ff9:	ff 24 85 98 13 00 00 	jmp    *0x1398(,%eax,4)
+     ff9:	ff 24 85 50 14 00 00 	jmp    *0x1450(,%eax,4)
         putc(fd, c);
       }
       state = 0;
@@ -2435,7 +2436,7 @@ printf(int fd, const char *fmt, ...)
     1103:	8d 74 26 00          	lea    0x0(%esi,%eiz,1),%esi
     1107:	90                   	nop
           s = "(null)";
-    1108:	ba 90 13 00 00       	mov    $0x1390,%edx
+    1108:	ba 48 14 00 00       	mov    $0x1448,%edx
         while(*s != 0){
     110d:	89 5d d4             	mov    %ebx,-0x2c(%ebp)
     1110:	b8 28 00 00 00       	mov    $0x28,%eax
@@ -2456,7 +2457,7 @@ free(void *ap)
 
   bp = (Header*)ap - 1;
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
-    1121:	a1 44 1a 00 00       	mov    0x1a44,%eax
+    1121:	a1 64 1b 00 00       	mov    0x1b64,%eax
 {
     1126:	89 e5                	mov    %esp,%ebp
     1128:	57                   	push   %edi
@@ -2501,7 +2502,7 @@ free(void *ap)
 }
     1161:	5b                   	pop    %ebx
   freep = p;
-    1162:	89 15 44 1a 00 00    	mov    %edx,0x1a44
+    1162:	89 15 64 1b 00 00    	mov    %edx,0x1b64
 }
     1168:	5e                   	pop    %esi
     1169:	5f                   	pop    %edi
@@ -2533,7 +2534,7 @@ free(void *ap)
     p->s.size += bp->s.size;
     1199:	03 43 fc             	add    -0x4(%ebx),%eax
   freep = p;
-    119c:	89 15 44 1a 00 00    	mov    %edx,0x1a44
+    119c:	89 15 64 1b 00 00    	mov    %edx,0x1b64
     p->s.size += bp->s.size;
     11a2:	89 42 04             	mov    %eax,0x4(%edx)
     p->s.ptr = bp->s.ptr;
@@ -2566,7 +2567,7 @@ malloc(uint nbytes)
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
     11b9:	8b 45 08             	mov    0x8(%ebp),%eax
   if((prevp = freep) == 0){
-    11bc:	8b 3d 44 1a 00 00    	mov    0x1a44,%edi
+    11bc:	8b 3d 64 1b 00 00    	mov    0x1b64,%edi
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
     11c2:	8d 70 07             	lea    0x7(%eax),%esi
     11c5:	c1 ee 03             	shr    $0x3,%esi
@@ -2603,7 +2604,7 @@ malloc(uint nbytes)
       return (void*)(p + 1);
     }
     if(p == freep)
-    1201:	8b 3d 44 1a 00 00    	mov    0x1a44,%edi
+    1201:	8b 3d 64 1b 00 00    	mov    0x1b64,%edi
     1207:	89 c2                	mov    %eax,%edx
     1209:	39 d7                	cmp    %edx,%edi
     120b:	75 eb                	jne    11f8 <malloc+0x48>
@@ -2623,7 +2624,7 @@ malloc(uint nbytes)
     1229:	50                   	push   %eax
     122a:	e8 f1 fe ff ff       	call   1120 <free>
   return freep;
-    122f:	8b 15 44 1a 00 00    	mov    0x1a44,%edx
+    122f:	8b 15 64 1b 00 00    	mov    0x1b64,%edx
       if((p = morecore(nunits)) == 0)
     1235:	83 c4 10             	add    $0x10,%esp
     1238:	85 d2                	test   %edx,%edx
@@ -2655,7 +2656,7 @@ malloc(uint nbytes)
         p->s.size = nunits;
     125c:	89 70 04             	mov    %esi,0x4(%eax)
       freep = prevp;
-    125f:	89 15 44 1a 00 00    	mov    %edx,0x1a44
+    125f:	89 15 64 1b 00 00    	mov    %edx,0x1b64
 }
     1265:	8d 65 f4             	lea    -0xc(%ebp),%esp
       return (void*)(p + 1);
@@ -2667,17 +2668,17 @@ malloc(uint nbytes)
     126e:	5d                   	pop    %ebp
     126f:	c3                   	ret    
     base.s.ptr = freep = prevp = &base;
-    1270:	c7 05 44 1a 00 00 48 	movl   $0x1a48,0x1a44
-    1277:	1a 00 00 
+    1270:	c7 05 64 1b 00 00 68 	movl   $0x1b68,0x1b64
+    1277:	1b 00 00 
     base.s.size = 0;
-    127a:	bf 48 1a 00 00       	mov    $0x1a48,%edi
+    127a:	bf 68 1b 00 00       	mov    $0x1b68,%edi
     base.s.ptr = freep = prevp = &base;
-    127f:	c7 05 48 1a 00 00 48 	movl   $0x1a48,0x1a48
-    1286:	1a 00 00 
+    127f:	c7 05 68 1b 00 00 68 	movl   $0x1b68,0x1b68
+    1286:	1b 00 00 
   for(p = prevp->s.ptr; ; prevp = p, p = p->s.ptr){
     1289:	89 fa                	mov    %edi,%edx
     base.s.size = 0;
-    128b:	c7 05 4c 1a 00 00 00 	movl   $0x0,0x1a4c
+    128b:	c7 05 6c 1b 00 00 00 	movl   $0x0,0x1b6c
     1292:	00 00 00 
     if(p->s.size >= nunits){
     1295:	e9 42 ff ff ff       	jmp    11dc <malloc+0x2c>
@@ -2686,3 +2687,96 @@ malloc(uint nbytes)
     12a0:	8b 08                	mov    (%eax),%ecx
     12a2:	89 0a                	mov    %ecx,(%edx)
     12a4:	eb b9                	jmp    125f <malloc+0xaf>
+    12a6:	66 90                	xchg   %ax,%ax
+    12a8:	66 90                	xchg   %ax,%ax
+    12aa:	66 90                	xchg   %ax,%ax
+    12ac:	66 90                	xchg   %ax,%ax
+    12ae:	66 90                	xchg   %ax,%ax
+
+000012b0 <pinfo_main>:
+#include "stat.h"
+#include "user.h"
+#include "proc_info.h"
+int
+pinfo_main(int argc, char **argv)
+{
+    12b0:	55                   	push   %ebp
+    12b1:	89 e5                	mov    %esp,%ebp
+    12b3:	57                   	push   %edi
+    12b4:	83 ec 34             	sub    $0x34,%esp
+if (argc != 2) {
+    12b7:	83 7d 08 02          	cmpl   $0x2,0x8(%ebp)
+    12bb:	74 13                	je     12d0 <pinfo_main+0x20>
+printf(2, "Usage: pinfo <pid>\n");
+    12bd:	50                   	push   %eax
+    12be:	50                   	push   %eax
+    12bf:	68 b9 14 00 00       	push   $0x14b9
+    12c4:	6a 02                	push   $0x2
+    12c6:	e8 b5 fc ff ff       	call   f80 <printf>
+exit();
+    12cb:	e8 53 fb ff ff       	call   e23 <exit>
+}
+int pid = atoi(argv[1]);
+    12d0:	8b 45 0c             	mov    0xc(%ebp),%eax
+    12d3:	83 ec 0c             	sub    $0xc,%esp
+struct proc_info info = {};
+    12d6:	8d 7d d0             	lea    -0x30(%ebp),%edi
+int pid = atoi(argv[1]);
+    12d9:	ff 70 04             	push   0x4(%eax)
+    12dc:	e8 cf fa ff ff       	call   db0 <atoi>
+struct proc_info info = {};
+    12e1:	b9 0a 00 00 00       	mov    $0xa,%ecx
+int pid = atoi(argv[1]);
+    12e6:	89 c2                	mov    %eax,%edx
+struct proc_info info = {};
+    12e8:	31 c0                	xor    %eax,%eax
+    12ea:	f3 ab                	rep stos %eax,%es:(%edi)
+if (pinfo(pid, &info) < 0) {
+    12ec:	8d 45 d0             	lea    -0x30(%ebp),%eax
+    12ef:	59                   	pop    %ecx
+    12f0:	5f                   	pop    %edi
+    12f1:	50                   	push   %eax
+    12f2:	52                   	push   %edx
+    12f3:	e8 cb fb ff ff       	call   ec3 <pinfo>
+    12f8:	83 c4 10             	add    $0x10,%esp
+    12fb:	85 c0                	test   %eax,%eax
+    12fd:	78 4d                	js     134c <pinfo_main+0x9c>
+printf(2, "Invalid PID\n");
+exit();
+}
+printf(1, "PID: %d\n", info.pid);
+    12ff:	50                   	push   %eax
+    1300:	ff 75 d0             	push   -0x30(%ebp)
+    1303:	68 da 14 00 00       	push   $0x14da
+    1308:	6a 01                	push   $0x1
+    130a:	e8 71 fc ff ff       	call   f80 <printf>
+printf(1, "Name: %s\n", info.name);
+    130f:	83 c4 0c             	add    $0xc,%esp
+    1312:	8d 45 d4             	lea    -0x2c(%ebp),%eax
+    1315:	50                   	push   %eax
+    1316:	68 e3 14 00 00       	push   $0x14e3
+    131b:	6a 01                	push   $0x1
+    131d:	e8 5e fc ff ff       	call   f80 <printf>
+printf(1, "State: %s\n", info.state);
+    1322:	83 c4 0c             	add    $0xc,%esp
+    1325:	8d 45 e4             	lea    -0x1c(%ebp),%eax
+    1328:	50                   	push   %eax
+    1329:	68 ed 14 00 00       	push   $0x14ed
+    132e:	6a 01                	push   $0x1
+    1330:	e8 4b fc ff ff       	call   f80 <printf>
+printf(1, "Size: %d\n", (int)info.sz);
+    1335:	83 c4 0c             	add    $0xc,%esp
+    1338:	ff 75 f4             	push   -0xc(%ebp)
+    133b:	68 f8 14 00 00       	push   $0x14f8
+    1340:	6a 01                	push   $0x1
+    1342:	e8 39 fc ff ff       	call   f80 <printf>
+exit();
+    1347:	e8 d7 fa ff ff       	call   e23 <exit>
+printf(2, "Invalid PID\n");
+    134c:	52                   	push   %edx
+    134d:	52                   	push   %edx
+    134e:	68 cd 14 00 00       	push   $0x14cd
+    1353:	6a 02                	push   $0x2
+    1355:	e8 26 fc ff ff       	call   f80 <printf>
+exit();
+    135a:	e8 c4 fa ff ff       	call   e23 <exit>

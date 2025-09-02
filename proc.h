@@ -10,6 +10,14 @@ struct cpu {
   struct proc *proc;           // The process running on this cpu or null
 };
 
+struct proc_info {
+    int pid;
+    char state[16]; 
+    char name[16]; 
+    uint sz; 
+};
+
+
 extern struct cpu cpus[NCPU];
 extern int ncpu;
 
@@ -50,6 +58,9 @@ struct proc {
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
 };
+
+int get_proc_info_kernel(int pid, struct proc_info *info);
+
 
 // Process memory is laid out contiguously, low addresses first:
 //   text
